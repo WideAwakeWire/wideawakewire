@@ -6,16 +6,15 @@
       "id": "usa", "name": "USA Breaking", "enabled": true,
       "feeds": [
         {"name": "ZeroHedge", "kind": "alt", "url": "https://feeds.feedburner.com/zerohedge/feed"},
-        {"name": "Epoch Times", "kind": "alt", "url": "https://www.theepochtimes.com/c-us/feed"},
+        
         {"name": "Gateway Pundit", "kind": "alt", "url": "https://www.thegatewaypundit.com/feed/"},
         {"name": "Breitbart", "kind": "alt", "url": "https://feeds.feedburner.com/breitbart"},
         {"name": "Daily Caller", "kind": "alt", "url": "https://dailycaller.com/feed/"},
         {"name": "The Federalist", "kind": "alt", "url": "https://thefederalist.com/feed/"},
         {"name": "Daily Wire", "kind": "alt", "url": "https://www.dailywire.com/feeds/rss.xml"},
         {"name": "The Blaze", "kind": "alt", "url": "https://www.theblaze.com/feeds/feed.rss"},
-        {"name": "Infowars", "kind": "alt", "url": "https://www.infowars.com/rss.xml"},
-        {"name": "Glenn Greenwald", "kind": "alt", "url": "https://greenwald.substack.com/feed"},
-        {"name": "Public", "kind": "alt", "url": "https://public.substack.com/feed"},
+       
+        
         {"name": "Racket News", "kind": "alt", "url": "https://www.racket.news/feed"},
         {"name": "Fox News", "kind": "mainstream", "url": "https://moxie.foxnews.com/google-publisher/latest.xml"},
         {"name": "NBC News", "kind": "mainstream", "url": "https://feeds.nbcnews.com/nbcnews/public/news"},
