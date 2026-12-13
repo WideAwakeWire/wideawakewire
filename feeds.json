@@ -42,6 +42,7 @@
       ],
       "telegram": []
     },
+    {"id": "rv", "name": "RV", "enabled": true, "feeds": [], "telegram": []},
     {"id": "healing", "name": "Natural Healings", "enabled": false, "feeds": [], "telegram": []},
     {"id": "history", "name": "Hidden History", "enabled": false, "feeds": [], "telegram": []},
     {"id": "documents", "name": "Gov Documents", "enabled": false, "feeds": [], "telegram": []},
