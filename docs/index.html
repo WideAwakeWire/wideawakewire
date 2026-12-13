@@ -81,7 +81,7 @@ function stamp(iso){return new Date(iso).toLocaleString([],{month:"short",day:"n
 function render(){if(!DATA)return;
  $("#upd").textContent="Updated "+ago(DATA.updated);
  const secs=DATA.sections; if(!secs.find(s=>s.id===cur&&s.enabled))cur=(secs.find(s=>s.enabled)||{}).id;
- $("#tabs").innerHTML=secs.map(s=>`<button role="tab" data-id="${s.id}" aria-selected="${s.id===cur}" ${s.enabled?"":"disabled"}>${esc(s.name)}${s.enabled?"":" (soon)"}</button>`).join("");
+ $("#tabs").innerHTML=secs.filter(s=>s.enabled).map(s=>`<button role="tab" data-id="${s.id}" aria-selected="${s.id===cur}" ${s.enabled?"":"disabled"}>${esc(s.name)}${s.enabled?"":" (soon)"}</button>`).join("");
  const all=secs.filter(s=>s.enabled).flatMap(s=>s.groups).sort((a,b)=>b.latest.localeCompare(a.latest)).slice(0,12);
  const line=all.map(g=>`<a href="${esc(g.sources[0].link)}" target="_blank" rel="noopener">${esc(g.headline)}</a>`).join("");
  $("#track").innerHTML=line?line+line:"Waiting for the first update…";
@@ -92,7 +92,7 @@ function render(){if(!DATA)return;
   <div class="when">First seen ${stamp(g.time)} · ${ago(g.time)}${g.sources.length>1?" · "+g.sources.length+" sources":""}${g.big?" · Major story":""}</div>
   <div class="src">${g.sources.map(x=>`<span><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.kind==="mainstream"?" (mainstream)":""} ${stamp(x.time)}</span>`).join("")}</div></article>`;
   if((i+1)%8===0)h+='<aside class="ad">Ad space</aside>'});
- $("#list").innerHTML=h||'<p class="empty">No stories in the last 36 hours for this section.</p>'}
+ $("#list").innerHTML=h||'<p class="empty">No stories yet in this section.</p>'}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){cur=b.dataset.id;store.set("tab",cur);render()}};
 async function load(){try{DATA=await (await fetch("news.json?t="+Date.now())).json();render()}catch{$("#upd").textContent="Could not load news"}}
 function setTheme(m,save){document.documentElement.dataset.theme=m;if(save)store.set("theme",m);$("#mode").textContent=m==="dark"?"☀ Bright mode":"☾ Dark mode"}
