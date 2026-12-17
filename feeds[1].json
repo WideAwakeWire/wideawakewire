@@ -43,13 +43,13 @@
       "telegram": []
     },
     {"id": "rv", "name": "RV", "enabled": true, "keep_hours": 96,
-     "feeds": [
-       {"name": "Bruce's Big Call (audio)", "kind": "alt", "url": "https://dinardetectives.com/dinar-guru/bruce-audio/feed/", "details": true}
-     ],
+     "bruce_notes": {"feed": "https://dinarchronicles.com/tag/the-big-call/feed/", "match_title": "Bruce's Big Call"},
+     "feeds": [],
      "telegram": [
-       {"name": "RVhighlights", "label": "MarkZ via BatDude", "must_contain": ["originalmarkz"], "pages": 6, "title_prefix": "MarkZ: "},
-       {"name": "DailyRvXrpMain", "label": "Mike Bara (via Daily RV & XRP)", "must_contain": ["mike bara"], "pages": 10, "title_prefix": "Mike Bara: "},
-       {"name": "mikebara33", "label": "Mike Bara (own channel)", "must_contain": ["news update", "rv update"], "pages": 4, "title_prefix": "Mike Bara: "}
+       {"name": "RVhighlights", "label": "MarkZ via BatDude", "must_contain": ["originalmarkz", "markz", "bruce's big call", "bruces big call", "big call", "storm's happy hour"], "pages": 6, "rename": [{"if": "storm's happy hour", "title": "Bruce's Big Call (audio)", "note": "Audio from Storm's Happy Hour. Tap the headline to listen in Telegram."}], "title_prefix": "MarkZ: "},
+       {"name": "DailyRvXrpMain", "label": "Mike Bara (via Daily RV & XRP)", "must_contain": ["mike bara", "originalmarkz", "markz", "bruce", "big call", "storm's happy hour"], "pages": 15, "rename": [{"if": "storm's happy hour", "title": "Bruce's Big Call (audio)", "note": "Audio from Storm's Happy Hour. Tap the headline to listen in Telegram."}], "title_prefix": "Mike Bara: "},
+       {"name": "mikebara33", "label": "Mike Bara (own channel)", "must_contain": ["news update", "rv update", "bruce's big call", "bruces big call", "big call"], "pages": 4, "title_prefix": "Mike Bara: "},
+       {"name": "MelaniastasiaRomanov", "label": "Melaniastasia Romanov", "must_contain": ["bruce's big call", "bruces big call", "big call"], "pages": 6}
      ]},
     {"id": "healing", "name": "Natural Healings", "enabled": false, "feeds": [], "telegram": []},
     {"id": "history", "name": "Hidden History", "enabled": false, "feeds": [], "telegram": []},
