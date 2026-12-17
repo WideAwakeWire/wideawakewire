@@ -44,7 +44,7 @@
     },
     {"id": "rv", "name": "RV", "enabled": true, "keep_hours": 96,
      "feeds": [
-       {"name": "Bruce's Big Call (audio)", "kind": "alt", "url": "https://dinardetectives.com/dinar-guru/bruce-audio/feed/", "details": true}
+       {"name": "Bruce's Big Call (audio)", "kind": "alt", "url": "https://dinardetectives.com/dinar-guru/bruce-audio/feed/", "details": true, "fetch_audio": true}
      ],
      "telegram": [
        {"name": "RVhighlights", "label": "MarkZ via BatDude", "must_contain": ["originalmarkz", "markz", "bruce's big call", "bruces big call", "big call"], "pages": 6, "title_prefix": "MarkZ: "},
