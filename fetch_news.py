@@ -19,6 +19,17 @@ def get(url):
 def clean(t):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or ""))).strip()
 
+def lines(text, n=3, cap=300):
+    """First n sentences of a text, shortened. Used for the 2-3 line highlights."""
+    parts = [x for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x]
+    out = " ".join(parts[:n]).strip()
+    return out if len(out) <= cap else out[:cap].rsplit(" ", 1)[0] + "…"
+
+def find_image(block):
+    """Telegram puts photos, video thumbnails and link-preview pictures in a CSS background-image."""
+    m = re.search(r"background-image:url\('([^']+)'\)", block)
+    return html.unescape(m.group(1)) if m else ""
+
 def to_dt(s):
     if not s: return None
     try: d = parsedate_to_datetime(s)
@@ -28,7 +39,7 @@ def to_dt(s):
     if d.tzinfo is None: d = d.replace(tzinfo=timezone.utc)
     return d.astimezone(timezone.utc)
 
-def read_feed(name, url, kind="alt"):
+def read_feed(name, url, kind="alt", details=False):
     out = []
     for it in ET.fromstring(get(url)).iter():
         if it.tag.split("}")[-1] not in ("item", "entry"): continue
@@ -40,18 +51,63 @@ def read_feed(name, url, kind="alt"):
         title = clean(txt("title")).removesuffix(" - " + name)
         link = (f["link"].get("href") or f["link"].text or "").strip() if "link" in f else ""
         when = to_dt(txt("pubDate", "published", "updated", "date"))
-        if title and link and when: out.append({"title": title, "source": name, "link": link, "time": when, "kind": kind})
+        if title and link and when:
+            item = {"title": title, "source": name, "link": link, "time": when, "kind": kind}
+            if details:
+                raw = " ".join((f[k].text or "") for k in ("description", "summary", "encoded", "content") if k in f)
+                item["summary"] = lines(clean(raw)) if clean(raw) != title else ""
+                img = next((f[k].get("url") for k in ("enclosure", "content", "thumbnail") if k in f and f[k].get("url")), "")
+                m = re.search(r'<img[^>]+src="([^"]+)"', raw)
+                item["image"] = img or (html.unescape(m.group(1)) if m else "")
+            out.append(item)
     return out
 
-def read_telegram(chan):
-    out = []
-    for block in get(f"https://t.me/s/{chan}").split("tgme_widget_message_wrap")[1:]:
-        post = re.search(r'data-post="([^"]+)"', block)
-        when = re.search(r'<time[^>]*datetime="([^"]+)"', block)
-        text = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, re.S)
-        if post and when and text and clean(text.group(1)):
-            out.append({"title": clean(text.group(1))[:160], "source": "Telegram: " + chan,
-                        "link": "https://t.me/" + post.group(1), "time": to_dt(when.group(1)), "kind": "alt"})
+def read_telegram(chan, must_contain=None, pages=1, label=None, prefix="", cutoff=None):
+    """Plain channel: every post with text becomes a headline (as before).
+    With must_contain: only posts mentioning one of those words are kept, the headline is
+    taken from the link preview, and the card links to the shared X post (where the video plays)."""
+    out, url, terms = [], f"https://t.me/s/{chan}", [t.lower() for t in (must_contain or [])]
+    for _ in range(max(1, pages)):
+        ids, oldest = [], None
+        for block in get(url).split("tgme_widget_message_wrap")[1:]:
+            post = re.search(r'data-post="([^"]+)"', block)
+            when = re.search(r'<time[^>]*datetime="([^"]+)"', block)
+            if not (post and when): continue
+            ids.append(int(post.group(1).split("/")[-1])); dt = to_dt(when.group(1))
+            oldest = dt if oldest is None or (dt and dt < oldest) else oldest
+            msg = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, re.S)
+            if not terms:
+                if msg and clean(msg.group(1)):
+                    body = clean(msg.group(1)); first = body[:160]
+                    out.append({"title": first, "source": "Telegram: " + chan,
+                                "link": "https://t.me/" + post.group(1), "time": dt, "kind": "alt",
+                                "summary": lines(body[len(first):]), "image": find_image(block)})
+                continue
+            if not any(t in block.lower() for t in terms): continue
+            pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
+            purl = html.unescape(pv.group(1)) if pv else ""
+            desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
+            ptitle = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
+            is_x = bool(re.search(r"//(?:www\.)?(?:x|twitter)\.com/", purl))
+            # drop promo / payment lines that creators add under their videos
+            dtext = re.split(r"Subscribe to|PAYPAL|CashApp|To book a reading", clean(desc.group(1)) if desc else "", flags=re.I)[0].strip()
+            if ptitle and not is_x:                    # video or website link: its own title is the headline
+                title, summary = clean(ptitle.group(1)), lines(dtext)
+            else:                                      # X post or plain text: first sentence is the headline
+                body = dtext or (clean(msg.group(1)) if msg else "")
+                body = re.sub(r"@\w+", " ", body); body = re.sub(r"https?://\S+", " ", body)
+                sents = [x for x in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", body).strip()) if x]
+                title, summary = (sents[0] if sents else "New post"), lines(" ".join(sents[1:]))
+            title = title[:160]
+            x = re.search(r'href="(https?://(?:x|twitter)\.com/[^"]+/status/\d+)', block)
+            link = (purl if purl and "t.me" not in purl else (html.unescape(x.group(1)) if x else "https://t.me/" + post.group(1)))
+            link = link.split("?")[0] if is_x or "rumble.com" in link else link
+            pre = "" if title.lower().startswith(prefix.strip(" :").lower()) else prefix
+            out.append({"title": (pre + title)[:160], "source": label or "Telegram: " + chan,
+                        "link": link, "time": dt, "kind": "alt",
+                        "summary": summary, "image": find_image(block)})
+        if not ids or (cutoff and oldest and oldest < cutoff): break
+        url = f"https://t.me/s/{chan}?before={min(ids)}"
     return out
 
 def words(t): return {w for w in re.findall(r"[a-z0-9']+", t.lower()) if len(w) > 2 and w not in STOP}
@@ -70,7 +126,12 @@ def group(items):
         its = g["items"]
         res.append({"headline": its[0]["title"], "time": its[0]["time"].isoformat(),
                     "latest": its[-1]["time"].isoformat(),
-                    "sources": [{"name": i["source"], "link": i["link"], "time": i["time"].isoformat(), "title": i["title"], "kind": i["kind"]} for i in its]})
+                    "sources": [{"name": i["source"], "link": i["link"], "time": i["time"].isoformat(), "title": i["title"], "kind": i["kind"],
+                     "summary": i.get("summary", ""), "image": i.get("image", ""), "bullets": i.get("bullets", [])} for i in its]})
+    for g in res:
+        g["summary"] = next((x["summary"] for x in g["sources"] if x["summary"]), "")
+        g["image"] = next((x["image"] for x in g["sources"] if x["image"]), "")
+        g["bullets"] = next((x["bullets"] for x in g["sources"] if x["bullets"]), [])
     for g in res:
         g["big"] = len({x["name"] for x in g["sources"] if x["kind"] == "mainstream"}) >= BIG
     res = [g for g in res if g["big"] or any(x["kind"] == "alt" for x in g["sources"])]
@@ -81,19 +142,37 @@ def main():
     cfg = json.load(open("feeds.json", encoding="utf-8"))
     now = datetime.now(timezone.utc)
     BIG = cfg.get("settings", {}).get("big_news_min_mainstream", 3)
+    try: manual = json.load(open("my_summaries.json", encoding="utf-8"))
+    except Exception: manual = []
     sections = []
     for s in cfg["sections"]:
         items = []
-        jobs = [(f["name"], lambda f=f: read_feed(f["name"], f["url"], f.get("kind", "alt"))) for f in s["feeds"]]
-        jobs += [(c, lambda c=c: read_telegram(c)) for c in s["telegram"]]
+        keep = timedelta(hours=s.get("keep_hours", 36))
+        jobs = [(f["name"], lambda f=f: read_feed(f["name"], f["url"], f.get("kind", "alt"), f.get("details", False))) for f in s["feeds"]]
+        for c in s["telegram"]:
+            c = {"name": c} if isinstance(c, str) else c
+            jobs.append((c["name"], lambda c=c: read_telegram(
+                c["name"], c.get("must_contain"), c.get("pages", 1), c.get("label"),
+                c.get("title_prefix", ""), now - keep)))
         for label, job in jobs:
             try:
-                got = [i for i in job() if now - KEEP < i["time"] <= now + timedelta(minutes=5)]
+                got = [i for i in job() if now - keep < i["time"] <= now + timedelta(minutes=5)]
                 items += got; print(f"ok   {s['id']}/{label}: {len(got)}")
             except Exception as e:
                 print(f"FAIL {s['id']}/{label}: {e}")
-        sections.append({"id": s["id"], "name": s["name"], "enabled": s["enabled"], "groups": group(items)})
+        mine = []   # hand-written summary cards (my_summaries.json) sit beside the automatic ones
+        for m in manual:
+            when = to_dt(m["date"])
+            if m.get("section") != s["id"] or not when or now - when > timedelta(days=m.get("keep_days", 14)): continue
+            mine.append({"headline": m["title"], "time": when.isoformat(), "latest": when.isoformat(), "big": False,
+                         "summary": "", "image": m.get("image", ""), "bullets": m.get("bullets", []),
+                         "sources": [{"name": m.get("source", "Summary"), "link": m["link"], "time": when.isoformat(),
+                                      "title": m["title"], "kind": "alt", "summary": "", "image": m.get("image", ""),
+                                      "bullets": m.get("bullets", [])}]})
+        groups = sorted(group(items) + mine, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
+        sections.append({"id": s["id"], "name": s["name"], "enabled": s["enabled"], "groups": groups})
     json.dump({"updated": now.isoformat(), "sections": sections},
               open("docs/news.json", "w", encoding="utf-8"), ensure_ascii=False)
 
-main()
+if __name__ == "__main__":
+    main()
