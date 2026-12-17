@@ -85,11 +85,14 @@ def read_feed(name, url, kind="alt", details=False, fetch_audio=False, channel=N
                 print("  no audio for", it["link"], e)
     return out
 
+def norm(t):
+    return html.unescape(t).lower().replace("\u2019", "'").replace("\u2018", "'")
+
 def read_telegram(chan, must_contain=None, pages=1, label=None, prefix="", cutoff=None, rename=None):
     """Plain channel: every post with text becomes a headline (as before).
     With must_contain: only posts mentioning one of those words are kept, the headline is
     taken from the link preview, and the card links to the shared X post (where the video plays)."""
-    out, url, terms = [], f"https://t.me/s/{chan}", [t.lower() for t in (must_contain or [])]
+    out, url, terms = [], f"https://t.me/s/{chan}", [norm(t) for t in (must_contain or [])]
     for _ in range(max(1, pages)):
         ids, oldest = [], None
         for block in get(url).split("tgme_widget_message_wrap")[1:]:
@@ -107,7 +110,8 @@ def read_telegram(chan, must_contain=None, pages=1, label=None, prefix="", cutof
                                 "summary": lines(body[len(first):]), "image": find_image(block),
                                 "media": find_media(block), "tg": "https://t.me/" + post.group(1)})
                 continue
-            if not any(t in block.lower() for t in terms): continue
+            hay = norm(block)
+            if not any(t in hay for t in terms): continue
             pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
             purl = html.unescape(pv.group(1)) if pv else ""
             desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
@@ -123,7 +127,7 @@ def read_telegram(chan, must_contain=None, pages=1, label=None, prefix="", cutof
                 sents = [x for x in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", body).strip()) if x]
                 title, summary = (sents[0] if sents else "New post"), lines(" ".join(sents[1:]), 6, 600)
             for r in (rename or []):          # e.g. Storm's Happy Hour audio posts are Bruce's Big Call
-                if r["if"].lower() in block.lower():
+                if norm(r["if"]) in hay:
                     day = re.sub(r"(\d)(St|Nd|Rd|Th)\b", lambda m: m.group(1) + m.group(2).lower(), title.rstrip(". ").title())
                     title = r["title"] + (": " + day if day and day != "New Post" else "")
                     summary = r.get("note", summary)
