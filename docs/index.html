@@ -42,6 +42,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .story h2{font:600 19px/1.3 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px}
 .story h2 a{text-decoration:none}.story h2 a:hover{text-decoration:underline}
 .when{font-size:13px;color:var(--mut)}
+.card{display:flex;gap:12px;align-items:flex-start}.card .txt{flex:1;min-width:0}
+.pic{width:84px;height:84px;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
+.bl{margin:6px 0 4px 18px;padding:0;font-size:14px;color:var(--mut)}.bl li{margin:2px 0}
+.hl{margin:4px 0 2px;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .src{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:14px}
 .src a{color:var(--link)}
 .src span{color:var(--mut);font-size:12px}
@@ -88,9 +92,11 @@ function render(){if(!DATA)return;
  const s=secs.find(x=>x.id===cur); if(!s){$("#list").innerHTML='<p class="empty">No news yet. Run the update once (see README).</p>';return}
  $("#meta").textContent=s.groups.length+" stories · newest first · times shown in your local time";
  let h="";s.groups.forEach((g,i)=>{
-  h+=`<article class="story ${g.sources.length>1?"multi":""}"><h2><a href="${esc(g.sources[0].link)}" target="_blank" rel="noopener">${esc(g.headline)}</a></h2>
-  <div class="when">First seen ${stamp(g.time)} · ${ago(g.time)}${g.sources.length>1?" · "+g.sources.length+" sources":""}${g.big?" · Major story":""}</div>
-  <div class="src">${g.sources.map(x=>`<span><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.kind==="mainstream"?" (mainstream)":""} ${stamp(x.time)}</span>`).join("")}</div></article>`;
+  const pic=g.image?`<img class="pic" src="${esc(g.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+  const hl=(g.summary?`<p class="hl">${esc(g.summary)}</p>`:"")+(g.bullets&&g.bullets.length?`<ul class="bl">${g.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:"");
+  h+=`<article class="story ${g.sources.length>1?"multi":""}"><div class="card">${pic}<div class="txt"><h2><a href="${esc(g.sources[0].link)}" target="_blank" rel="noopener">${esc(g.headline)}</a></h2>
+  ${hl}<div class="when">First seen ${stamp(g.time)} · ${ago(g.time)}${g.sources.length>1?" · "+g.sources.length+" sources":""}${g.big?" · Major story":""}</div>
+  <div class="src">${g.sources.map(x=>`<span><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.kind==="mainstream"?" (mainstream)":""} ${stamp(x.time)}</span>`).join("")}</div></div></div></article>`;
   if((i+1)%8===0)h+='<aside class="ad">Ad space</aside>'});
  $("#list").innerHTML=h||'<p class="empty">No stories yet in this section.</p>'}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){cur=b.dataset.id;store.set("tab",cur);render()}};
