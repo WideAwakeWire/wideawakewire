@@ -30,6 +30,21 @@ def find_image(block):
     m = re.search(r"background-image:url\('([^']+)'\)", block)
     return html.unescape(m.group(1)) if m else ""
 
+def find_media(block):
+    """Telegram shows small videos and voice/audio clips with a direct file address."""
+    m = re.search(r'<video[^>]+src="([^"]+)"', block)
+    if m: return {"type": "video", "src": html.unescape(m.group(1))}
+    m = re.search(r'<audio[^>]+src="([^"]+)"', block)
+    if m: return {"type": "audio", "src": html.unescape(m.group(1))}
+    return None
+
+def embed_for(link):
+    """Rumble and X posts can be played in the page through their own embed players."""
+    m = re.search(r"rumble\.com/(v[a-z0-9]+)-", link)
+    if m: return {"type": "rumble", "id": m.group(1)}
+    if re.search(r"//(?:www\.)?(?:x|twitter)\.com/[^/]+/status/\d+", link): return {"type": "x", "url": link}
+    return None
+
 def to_dt(s):
     if not s: return None
     try: d = parsedate_to_datetime(s)
@@ -39,7 +54,7 @@ def to_dt(s):
     if d.tzinfo is None: d = d.replace(tzinfo=timezone.utc)
     return d.astimezone(timezone.utc)
 
-def read_feed(name, url, kind="alt", details=False):
+def read_feed(name, url, kind="alt", details=False, fetch_audio=False, channel=None):
     out = []
     for it in ET.fromstring(get(url)).iter():
         if it.tag.split("}")[-1] not in ("item", "entry"): continue
@@ -59,7 +74,15 @@ def read_feed(name, url, kind="alt", details=False):
                 img = next((f[k].get("url") for k in ("enclosure", "content", "thumbnail") if k in f and f[k].get("url")), "")
                 m = re.search(r'<img[^>]+src="([^"]+)"', raw)
                 item["image"] = img or (html.unescape(m.group(1)) if m else "")
+            if channel: item["tg"] = channel
             out.append(item)
+    if fetch_audio:                                # open the newest posts and pick up the audio file
+        for it in sorted(out, key=lambda x: x["time"], reverse=True)[:3]:
+            try:
+                m = re.search(r"https?://[^\"'\s<>]+?\.mp3", get(it["link"]))
+                if m: it["media"] = {"type": "audio", "src": html.unescape(m.group(0))}
+            except Exception as e:
+                print("  no audio for", it["link"], e)
     return out
 
 def read_telegram(chan, must_contain=None, pages=1, label=None, prefix="", cutoff=None):
@@ -81,7 +104,8 @@ def read_telegram(chan, must_contain=None, pages=1, label=None, prefix="", cutof
                     body = clean(msg.group(1)); first = body[:160]
                     out.append({"title": first, "source": "Telegram: " + chan,
                                 "link": "https://t.me/" + post.group(1), "time": dt, "kind": "alt",
-                                "summary": lines(body[len(first):]), "image": find_image(block)})
+                                "summary": lines(body[len(first):]), "image": find_image(block),
+                                "media": find_media(block), "tg": "https://t.me/" + post.group(1)})
                 continue
             if not any(t in block.lower() for t in terms): continue
             pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
@@ -105,7 +129,8 @@ def read_telegram(chan, must_contain=None, pages=1, label=None, prefix="", cutof
             pre = "" if title.lower().startswith(prefix.strip(" :").lower()) else prefix
             out.append({"title": (pre + title)[:160], "source": label or "Telegram: " + chan,
                         "link": link, "time": dt, "kind": "alt",
-                        "summary": summary, "image": find_image(block)})
+                        "summary": summary, "image": find_image(block),
+                        "media": find_media(block) or embed_for(link), "tg": "https://t.me/" + post.group(1)})
         if not ids or (cutoff and oldest and oldest < cutoff): break
         url = f"https://t.me/s/{chan}?before={min(ids)}"
     return out
@@ -127,11 +152,14 @@ def group(items):
         res.append({"headline": its[0]["title"], "time": its[0]["time"].isoformat(),
                     "latest": its[-1]["time"].isoformat(),
                     "sources": [{"name": i["source"], "link": i["link"], "time": i["time"].isoformat(), "title": i["title"], "kind": i["kind"],
-                     "summary": i.get("summary", ""), "image": i.get("image", ""), "bullets": i.get("bullets", [])} for i in its]})
+                     "summary": i.get("summary", ""), "image": i.get("image", ""), "bullets": i.get("bullets", []),
+                     "media": i.get("media"), "tg": i.get("tg", "")} for i in its]})
     for g in res:
         g["summary"] = next((x["summary"] for x in g["sources"] if x["summary"]), "")
         g["image"] = next((x["image"] for x in g["sources"] if x["image"]), "")
         g["bullets"] = next((x["bullets"] for x in g["sources"] if x["bullets"]), [])
+        g["media"] = next((x["media"] for x in g["sources"] if x["media"]), None)
+        g["tg"] = next((x["tg"] for x in g["sources"] if x["tg"]), "")
     for g in res:
         g["big"] = len({x["name"] for x in g["sources"] if x["kind"] == "mainstream"}) >= BIG
     res = [g for g in res if g["big"] or any(x["kind"] == "alt" for x in g["sources"])]
@@ -148,7 +176,7 @@ def main():
     for s in cfg["sections"]:
         items = []
         keep = timedelta(hours=s.get("keep_hours", 36))
-        jobs = [(f["name"], lambda f=f: read_feed(f["name"], f["url"], f.get("kind", "alt"), f.get("details", False))) for f in s["feeds"]]
+        jobs = [(f["name"], lambda f=f: read_feed(f["name"], f["url"], f.get("kind", "alt"), f.get("details", False), f.get("fetch_audio", False), f.get("channel"))) for f in s["feeds"]]
         for c in s["telegram"]:
             c = {"name": c} if isinstance(c, str) else c
             jobs.append((c["name"], lambda c=c: read_telegram(
@@ -166,9 +194,10 @@ def main():
             if m.get("section") != s["id"] or not when or now - when > timedelta(days=m.get("keep_days", 14)): continue
             mine.append({"headline": m["title"], "time": when.isoformat(), "latest": when.isoformat(), "big": False,
                          "summary": "", "image": m.get("image", ""), "bullets": m.get("bullets", []),
+                         "media": None, "tg": m.get("tg", ""),
                          "sources": [{"name": m.get("source", "Summary"), "link": m["link"], "time": when.isoformat(),
                                       "title": m["title"], "kind": "alt", "summary": "", "image": m.get("image", ""),
-                                      "bullets": m.get("bullets", [])}]})
+                                      "bullets": m.get("bullets", []), "media": None, "tg": m.get("tg", "")}]})
         groups = sorted(group(items) + mine, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
         sections.append({"id": s["id"], "name": s["name"], "enabled": s["enabled"], "groups": groups})
     json.dump({"updated": now.isoformat(), "sections": sections},
