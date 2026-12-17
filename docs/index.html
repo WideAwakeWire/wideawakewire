@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wide Awake Wire – breaking news, refreshed every 15 minutes</title>
 <meta name="description" content="Headlines from mainstream and alternative sources, grouped by story, with the original time and a link to every source.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" content="#12202F"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wide Awake Wire">
@@ -44,6 +45,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .when{font-size:13px;color:var(--mut)}
 .card{display:flex;gap:12px;align-items:flex-start}.card .txt{flex:1;min-width:0}
 .pic{width:84px;height:84px;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
+.med{width:100%;max-height:320px;margin:8px 0}.play{margin:8px 0;padding:8px 14px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:600 14px system-ui;cursor:pointer}.emb iframe{width:100%;height:210px;border:0;margin:8px 0}
 .bl{margin:6px 0 4px 18px;padding:0;font-size:14px;color:var(--mut)}.bl li{margin:2px 0}
 .hl{margin:4px 0 2px;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .src{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:14px}
@@ -94,9 +96,11 @@ function render(){if(!DATA)return;
  let h="";s.groups.forEach((g,i)=>{
   const pic=g.image?`<img class="pic" src="${esc(g.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
   const hl=(g.summary?`<p class="hl">${esc(g.summary)}</p>`:"")+(g.bullets&&g.bullets.length?`<ul class="bl">${g.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:"");
-  h+=`<article class="story ${g.sources.length>1?"multi":""}"><div class="card">${pic}<div class="txt"><h2><a href="${esc(g.sources[0].link)}" target="_blank" rel="noopener">${esc(g.headline)}</a></h2>
-  ${hl}<div class="when">First seen ${stamp(g.time)} · ${ago(g.time)}${g.sources.length>1?" · "+g.sources.length+" sources":""}${g.big?" · Major story":""}</div>
-  <div class="src">${g.sources.map(x=>`<span><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.kind==="mainstream"?" (mainstream)":""} ${stamp(x.time)}</span>`).join("")}</div></div></div></article>`;
+  const m=g.media,med=!m?"":m.type==="audio"?`<audio class="med" controls preload="none" src="${esc(m.src)}"></audio>`:m.type==="video"?`<video class="med" controls preload="none" playsinline src="${esc(m.src)}"></video>`:`<button class="play" data-t="${m.type}" data-v="${esc(m.id||m.url)}">▶ Play here</button><div class="emb"></div>`;
+  const top=g.tg||g.sources[0].link;
+  h+=`<article class="story ${g.sources.length>1?"multi":""}"><div class="card">${pic}<div class="txt"><h2><a href="${esc(top)}" target="_blank" rel="noopener">${esc(g.headline)}</a></h2>
+  ${hl}${med}<div class="when">First seen ${stamp(g.time)} · ${ago(g.time)}${g.sources.length>1?" · "+g.sources.length+" sources":""}${g.big?" · Major story":""}</div>
+  <div class="src">${g.sources.map(x=>`<span><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.tg?` · <a href="${esc(x.tg)}" target="_blank" rel="noopener">Telegram</a>`:""}${x.kind==="mainstream"?" (mainstream)":""} ${stamp(x.time)}</span>`).join("")}</div></div></div></article>`;
   if((i+1)%8===0)h+='<aside class="ad">Ad space</aside>'});
  $("#list").innerHTML=h||'<p class="empty">No stories yet in this section.</p>'}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){cur=b.dataset.id;store.set("tab",cur);render()}};
@@ -105,4 +109,10 @@ function setTheme(m,save){document.documentElement.dataset.theme=m;if(save)store
 $("#mode").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"bright":"dark",true);
 setTheme(store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"bright"),false);
 pickUI();tick();setInterval(tick,1000);setInterval(load,15*60*1000);setInterval(render,60000);load();
+
+document.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const box=b.nextElementSibling,v=b.dataset.v;
+ if(b.dataset.t==="rumble"&&/^v[a-z0-9]+$/.test(v)){box.innerHTML=`<iframe src="https://rumble.com/embed/${v}/" allowfullscreen referrerpolicy="origin"></iframe>`;}
+ else if(b.dataset.t==="x"){const q=document.createElement("blockquote");q.className="twitter-tweet";q.dataset.theme="dark";const a=document.createElement("a");a.href=v;q.appendChild(a);box.appendChild(q);
+  if(window.twttr&&twttr.widgets)twttr.widgets.load(box);else{const s=document.createElement("script");s.src="https://platform.twitter.com/widgets.js";s.async=true;document.body.appendChild(s);}}
+ b.remove();});
 </script></body></html>
