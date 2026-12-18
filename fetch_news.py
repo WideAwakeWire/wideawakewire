@@ -12,8 +12,9 @@ BIG = 3
 UA = {"User-Agent": "Mozilla/5.0 (compatible; WideAwakeWireBot/1.0)"}
 STOP = set("the and for with from after over says amid into new has have will that this its are was not but".split())
 
-def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+def get(url, browser=False):
+    h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"} if browser else UA
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=20) as r:
         return r.read().decode("utf-8", "replace")
 
 def clean(t):
@@ -46,6 +47,8 @@ def embed_for(link):
     """Rumble and X posts can be played in the page through their own embed players."""
     m = re.search(r"rumble\.com/(v[a-z0-9]+)-", link)
     if m: return {"type": "rumble", "id": m.group(1)}
+    m = re.search(r"(?:youtube\.com/(?:watch\?v=|shorts/|embed/)|youtu\.be/)([\w-]{11})", link)
+    if m: return {"type": "yt", "id": m.group(1)}
     if re.search(r"//(?:www\.)?(?:x|twitter)\.com/[^/]+/status/\d+", link): return {"type": "x", "url": link}
     return None
 
@@ -92,11 +95,62 @@ def read_feed(name, url, kind="alt", details=False, fetch_audio=False, channel=N
 def norm(t):
     return html.unescape(t).lower().replace("\u2019", "'").replace("\u2018", "'")
 
-def read_telegram(chan, must_contain=None, pages=1, label=None, prefix="", cutoff=None, rename=None):
-    """Plain channel: every post with text becomes a headline (as before).
-    With must_contain: only posts mentioning one of those words are kept, the headline is
-    taken from the link preview, and the card links to the shared X post (where the video plays)."""
-    out, url, terms = [], f"https://t.me/s/{chan}", [norm(t) for t in (must_contain or [])]
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july",
+          "august", "september", "october", "november", "december"], 1)}
+
+def pretty_day(d):
+    suf = "th" if 11 <= d.day % 100 <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(d.day % 10, "th")
+    return d.strftime("%A %B ") + str(d.day) + suf
+
+def call_date(text, when):
+    """Which Tuesday/Thursday call a post is about: the date written in it, else the latest call before it."""
+    m = re.search(r"\b(%s)\s+(\d{1,2})" % "|".join(MONTHS), text, re.I)
+    if m:
+        try:
+            d = datetime(when.year, MONTHS[m.group(1).lower()], int(m.group(2))).date()
+            return d if (d - when.date()).days < 200 else d.replace(year=d.year - 1)
+        except ValueError: pass
+    d = (when - timedelta(hours=12)).date()          # calls end late evening US time, recaps come hours later
+    for _ in range(7):
+        if d.weekday() in (1, 3): return d           # Tuesday or Thursday
+        d -= timedelta(days=1)
+    return d
+
+def pick_topic(hay, topics):
+    """First topic whose words (or X accounts + keywords) appear in the post."""
+    for t in topics:
+        if any(norm(x) in hay for x in t.get("match", [])): return t
+        accts = t.get("accounts")
+        if accts and any(re.search(r"(?:x|twitter)\.com/%s/status" % re.escape(a.lower()), hay) for a in accts):
+            kw = t.get("keywords")
+            if not kw or any(re.search(r"\b%s\b" % re.escape(norm(k)), hay) for k in kw): return t
+    return None
+
+TG_MEDIA = ("tgme_widget_message_document", "tgme_widget_message_voice", "tgme_widget_message_video",
+            "tgme_widget_message_roundvideo", "tgme_widget_message_audio")
+
+def build_item(topic, body, hay, when, source, link, image, media, tg):
+    body = re.sub(r"@\w+", " ", body); body = re.sub(r"https?://\S+", " ", body)
+    body = re.sub(r"\s+", " ", body).strip()
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", body) if x]
+    title, summary = (sents[0] if sents else "New post")[:160], lines(" ".join(sents[1:]), 6, 600)
+    item = {"title": title, "source": source, "link": link, "time": when, "kind": "alt",
+            "summary": summary, "image": image, "media": media, "tg": tg}
+    if topic.get("per_call"):                          # one card per call, whoever posted it
+        d = call_date(body, when)
+        item["title"] = f"{topic.get('title', topic['name'])}: {pretty_day(d)}"
+        item["summary"] = ("Audio recap from Storm's Happy Hour, posted after the call." if "storm's happy hour" in hay
+                           else lines(body, 6, 600))
+        item["key"] = f"call:{topic['name']}:{d}"; item["call_date"] = d
+    else:
+        pre = topic.get("prefix", "")
+        if pre and pre.strip(" :").lower() not in title[:30].lower(): item["title"] = (pre + title)[:160]
+        if re.search(r"(?:x|twitter|rumble)\.com", link): item["key"] = "link:" + link.split("?")[0]
+    return item
+
+def read_telegram(chan, label, pages, topics, cutoff):
+    """Telegram public channel preview. With topics: keep only posts about them (one item per post)."""
+    out, url = [], f"https://t.me/s/{chan}"
     for _ in range(max(1, pages)):
         ids, oldest = [], None
         for block in get(url).split("tgme_widget_message_wrap")[1:]:
@@ -106,53 +160,69 @@ def read_telegram(chan, must_contain=None, pages=1, label=None, prefix="", cutof
             ids.append(int(post.group(1).split("/")[-1])); dt = to_dt(when.group(1))
             oldest = dt if oldest is None or (dt and dt < oldest) else oldest
             msg = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, re.S)
-            if not terms:
+            tg = "https://t.me/" + post.group(1)
+            if not topics:                              # plain channel: every post with text
                 if msg and clean(msg.group(1)):
                     body = clean(msg.group(1)); first = body[:160]
-                    out.append({"title": first, "source": "Telegram: " + chan,
-                                "link": "https://t.me/" + post.group(1), "time": dt, "kind": "alt",
+                    out.append({"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt, "kind": "alt",
                                 "summary": lines(body[len(first):]), "image": find_image(block),
-                                "media": find_media(block), "tg": "https://t.me/" + post.group(1)})
+                                "media": find_media(block), "tg": tg})
                 continue
             hay = norm(block)
-            if not any(t in hay for t in terms): continue
+            topic = pick_topic(hay, topics)
+            if not topic: continue
             pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
             purl = html.unescape(pv.group(1)) if pv else ""
             desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
             ptitle = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
             is_x = bool(re.search(r"//(?:www\.)?(?:x|twitter)\.com/", purl))
-            # drop promo / payment lines that creators add under their videos
             dtext = re.split(r"Subscribe to|PAYPAL|CashApp|To book a reading", clean(desc.group(1)) if desc else "", flags=re.I)[0].strip()
-            if ptitle and not is_x:                    # video or website link: its own title is the headline
-                title, summary = clean(ptitle.group(1)), lines(dtext)
-            else:                                      # X post or plain text: first sentence is the headline
+            if ptitle and purl and not is_x:            # video / website link: its own title is the headline
+                body = clean(ptitle.group(1)) + ". " + dtext if dtext else clean(ptitle.group(1))
+            else:
                 body = dtext or (clean(msg.group(1)) if msg else "")
-                body = re.sub(r"@\w+", " ", body); body = re.sub(r"https?://\S+", " ", body)
-                sents = [x for x in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", body).strip()) if x]
-                title, summary = (sents[0] if sents else "New post"), lines(" ".join(sents[1:]), 6, 600)
-            renamed = None
-            for r in (rename or []):          # e.g. Storm's Happy Hour audio posts are Bruce's Big Call
-                if norm(r["if"]) in hay:
-                    day = re.sub(r"(\d)(St|Nd|Rd|Th)\b", lambda m: m.group(1) + m.group(2).lower(), title.rstrip(". ").title())
-                    title = r["title"] + (": " + day if day and day != "New Post" else "")
-                    summary = r.get("note", summary); renamed = r
-                    break
-            title = title[:160]
             x = re.search(r'href="(https?://(?:x|twitter)\.com/[^"]+/status/\d+)', block)
-            link = (purl if purl and "t.me" not in purl else (html.unescape(x.group(1)) if x else "https://t.me/" + post.group(1)))
-            link = link.split("?")[0] if is_x or "rumble.com" in link else link
-            pre = "" if renamed or title.lower().startswith(prefix.strip(" :").lower()) else prefix
-            src = (renamed or {}).get("label") or label or "Telegram: " + chan
-            out.append({"title": (pre + title)[:160], "source": src,
-                        "link": link, "time": dt, "kind": "alt",
-                        "summary": summary, "image": "" if renamed else find_image(block),
-                        "media": find_media(block) or embed_for(link), "tg": "https://t.me/" + post.group(1)})
+            link = purl if purl and "t.me" not in purl else (html.unescape(x.group(1)) if x else tg)
+            link = link.split("?")[0] if re.search(r"(?:x|twitter|rumble)\.com", link) else link
+            handle = re.search(r"(?:x|twitter)\.com/([^/]+)/status", link)
+            src = f"X @{handle.group(1)} via {label}" if handle else label
+            media = find_media(block) or embed_for(link) or (
+                {"type": "tg", "post": post.group(1)} if any(k in block for k in TG_MEDIA) else None)
+            it = build_item(topic, body, hay, dt, src, link, find_image(block), media, tg)
+            if ptitle and purl and not is_x and not topic.get("per_call"):
+                t, pre = clean(ptitle.group(1)), topic.get("prefix", "")
+                it["title"] = ((pre if pre.strip(" :").lower() not in t[:30].lower() else "") + t)[:160]
+                it["summary"] = lines(dtext)
+            out.append(it)
         if not ids or (cutoff and oldest and oldest < cutoff): break
         url = f"https://t.me/s/{chan}?before={min(ids)}"
     return out
 
-MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july",
-          "august", "september", "october", "november", "december"], 1)}
+def read_x(handle, topics):
+    """Best effort: X's public embedded-timeline data. If X refuses, this source is skipped."""
+    page = get(f"https://syndication.twitter.com/srv/timeline-profile/screen-name/{handle}?showReplies=false", browser=True)
+    data = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S).group(1))
+    out = []
+    for e in data["props"]["pageProps"]["timeline"]["entries"]:
+        t = (e.get("content") or {}).get("tweet")
+        if not t: continue
+        t = t.get("retweeted_status") or t
+        user = (t.get("user") or {}).get("screen_name", handle)
+        text, link = html.unescape(t.get("full_text") or t.get("text") or ""), f"https://x.com/{user}/status/{t.get('id_str')}"
+        when = datetime.strptime(t["created_at"], "%a %b %d %H:%M:%S %z %Y").astimezone(timezone.utc)
+        hay = norm(text + " " + link)
+        topic = pick_topic(hay, topics)
+        if not topic: continue
+        media, image = embed_for(link), ""
+        for m in (t.get("extended_entities") or t.get("entities") or {}).get("media", []):
+            image = image or m.get("media_url_https", "")
+            vs = [v for v in (m.get("video_info") or {}).get("variants", []) if v.get("content_type") == "video/mp4"]
+            if vs:
+                vs.sort(key=lambda v: v.get("bitrate", 0))
+                good = [v for v in vs if v.get("bitrate", 0) <= 2300000] or vs
+                media = {"type": "video", "src": good[-1]["url"]}; break
+        out.append(build_item(topic, text, hay, when, f"X @{user}", link, image, media, ""))
+    return out
 
 def note_points(url):
     """The short written summary of a call = the 1-2 sentence description in the notes page header."""
@@ -164,30 +234,39 @@ def note_points(url):
     return [x for x in re.split(r"(?<=[.!?])\s+", html.unescape(m.group(1)).strip()) if x][:4]
 
 def add_bruce_notes(items, cfg):
-    """Give each Bruce's Big Call audio card the short summary written for that call's date."""
+    """Give each call card the short written summary published for that call's date."""
     notes = {}
     for n in read_feed("notes", cfg["feed"]):
         d = re.search(r"(\d{1,2})-(\d{1,2})-(\d{2})\b", n["title"])
         if d and "intel notes" in n["title"].lower(): notes[(int(d.group(1)), int(d.group(2)))] = n["link"]
+    done = {}
     for it in items:
-        if not it["title"].startswith(cfg["match_title"]): continue
-        m = re.search(r"(%s)\s+(\d{1,2})" % "|".join(MONTHS), it["title"], re.I)
-        url = notes.get((MONTHS[m.group(1).lower()], int(m.group(2)))) if m else None
-        if url:
-            pts = note_points(url)
-            if pts: it["bullets"] = pts + ["Summary source: WiserNow Intel Notes"]
+        cd = it.get("call_date")
+        if not cd: continue
+        if cd not in done:
+            url = notes.get((cd.month, cd.day)); pts = note_points(url) if url else []
+            done[cd] = pts + ["Summary source: WiserNow Intel Notes"] if pts else []
+        if done[cd]: it["bullets"] = done[cd]
 
 def words(t): return {w for w in re.findall(r"[a-z0-9']+", t.lower()) if len(w) > 2 and w not in STOP}
+
+RANK = {"audio": 0, "video": 0, "yt": 1, "rumble": 1, "x": 2, "tg": 3}
 
 def group(items):
     groups = []
     for it in sorted(items, key=lambda x: x["time"]):
-        w = words(it["title"])
+        w, k = words(it["title"]), it.get("key", "")
         for g in groups:
-            if w and len(w & g["w"]) / len(w | g["w"]) >= 0.5:
-                g["items"].append(it); g["w"] |= w; break
+            if k and k in g["keys"]:                                        # same call / same post
+                g["items"].append(it); break
+            if not k.startswith("call:") and not any(x.startswith("call:") for x in g["keys"]) \
+               and w and len(w & g["w"]) / len(w | g["w"]) >= 0.5:         # similar headline
+                g["items"].append(it); g["w"] |= w; g["keys"] |= {k} if k else set(); break
         else:
-            groups.append({"w": w, "items": [it]})
+            groups.append({"w": w, "keys": {k} if k else set(), "items": [it]})
+        if k:
+            for g in groups:
+                if it in g["items"]: g["keys"].add(k)
     res = []
     for g in groups:
         its = g["items"]
@@ -197,13 +276,17 @@ def group(items):
                      "summary": i.get("summary", ""), "image": i.get("image", ""), "bullets": i.get("bullets", []),
                      "media": i.get("media"), "tg": i.get("tg", "")} for i in its]})
     for g in res:
-        g["summary"] = next((x["summary"] for x in g["sources"] if x["summary"]), "")
-        g["image"] = next((x["image"] for x in g["sources"] if x["image"]), "")
-        g["bullets"] = next((x["bullets"] for x in g["sources"] if x["bullets"]), [])
-        g["media"] = next((x["media"] for x in g["sources"] if x["media"]), None)
-        g["tg"] = next((x["tg"] for x in g["sources"] if x["tg"]), "")
-    for g in res:
-        g["big"] = len({x["name"] for x in g["sources"] if x["kind"] == "mainstream"}) >= BIG
+        seen, uniq = set(), []                         # the same post reposted twice is listed once
+        for x in g["sources"]:
+            if (x["name"], x["link"]) not in seen: seen.add((x["name"], x["link"])); uniq.append(x)
+        g["sources"] = src = uniq
+        g["summary"] = next((x["summary"] for x in src if x["summary"]), "")
+        g["image"] = next((x["image"] for x in src if x["image"]), "")
+        g["bullets"] = next((x["bullets"] for x in src if x["bullets"]), [])
+        meds = [x["media"] for x in src if x["media"]]
+        g["media"] = min(meds, key=lambda m: RANK.get(m["type"], 9)) if meds else None
+        g["tg"] = next((x["tg"] for x in src if x["tg"]), "")
+        g["big"] = len({x["name"] for x in src if x["kind"] == "mainstream"}) >= BIG
     res = [g for g in res if g["big"] or any(x["kind"] == "alt" for x in g["sources"])]
     return sorted(res, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
 
@@ -218,12 +301,14 @@ def main():
     for s in cfg["sections"]:
         items = []
         keep = timedelta(hours=s.get("keep_hours", 36))
+        topics = s.get("topics", [])
         jobs = [(f["name"], lambda f=f: read_feed(f["name"], f["url"], f.get("kind", "alt"), f.get("details", False), f.get("fetch_audio", False), f.get("channel"))) for f in s["feeds"]]
         for c in s["telegram"]:
             c = {"name": c} if isinstance(c, str) else c
-            jobs.append((c["name"], lambda c=c: read_telegram(
-                c["name"], c.get("must_contain"), c.get("pages", 1), c.get("label"),
-                c.get("title_prefix", ""), now - keep, c.get("rename"))))
+            jobs.append((c["name"], lambda c=c: read_telegram(c["name"], c.get("label", c["name"]), c.get("pages", 1),
+                         (topics + c.get("extra_topics", [])) if topics or c.get("extra_topics") else [], now - keep)))
+        for h in s.get("x_accounts", []):
+            jobs.append(("X @" + h, lambda h=h: read_x(h, topics)))
         for label, job in jobs:
             try:
                 got = [i for i in job() if now - keep < i["time"] <= now + timedelta(minutes=5)]
