@@ -47,6 +47,12 @@ def embed_for(link):
     """Rumble and X posts can be played in the page through their own embed players."""
     m = re.search(r"rumble\.com/(v[a-z0-9]+)-", link)
     if m: return {"type": "rumble", "id": m.group(1)}
+    m = re.search(r"tiktok\.com/@[\w.]+/video/(\d+)", link)
+    if m: return {"type": "tiktok", "id": m.group(1)}
+    m = re.search(r"bitchute\.com/video/([\w-]+)", link)
+    if m: return {"type": "bitchute", "id": m.group(1)}
+    m = re.search(r"brighteon\.com/(?:embed/)?([0-9a-f]{8}-[0-9a-f-]{27})", link)
+    if m: return {"type": "brighteon", "id": m.group(1)}
     m = re.search(r"(?:youtube\.com/(?:watch\?v=|shorts/|embed/)|youtu\.be/)([\w-]{11})", link)
     if m: return {"type": "yt", "id": m.group(1)}
     if re.search(r"//(?:www\.)?(?:x|twitter)\.com/[^/]+/status/\d+", link): return {"type": "x", "url": link}
@@ -116,14 +122,17 @@ def call_date(text, when):
         d -= timedelta(days=1)
     return d
 
-def pick_topic(hay, topics):
-    """First topic whose words (or X accounts + keywords) appear in the post."""
+def pick_topic(hay, topics, text=None):
+    """First topic that fits a post: its words, or accounts (X / TikTok) with RV keywords, or RV keywords alone."""
+    text = text if text is not None else hay
+    kwhit = lambda kw: any(re.search(r"\b%s\b" % re.escape(norm(k)), text) for k in kw)
     for t in topics:
         if any(norm(x) in hay for x in t.get("match", [])): return t
-        accts = t.get("accounts")
-        if accts and any(re.search(r"(?:x|twitter)\.com/%s/status" % re.escape(a.lower()), hay) for a in accts):
-            kw = t.get("keywords")
-            if not kw or any(re.search(r"\b%s\b" % re.escape(norm(k)), hay) for k in kw): return t
+        accts, kw = t.get("accounts"), t.get("keywords")
+        if accts:
+            if any(re.search(r"(?:(?:x|twitter)\.com/%s/status|tiktok\.com/@%s/video)" % ((re.escape(a.lower()),) * 2), hay) for a in accts):
+                if not kw or kwhit(kw): return t
+        elif kw and not t.get("match") and kwhit(kw): return t
     return None
 
 TG_MEDIA = ("tgme_widget_message_document", "tgme_widget_message_voice", "tgme_widget_message_video",
@@ -145,7 +154,7 @@ def build_item(topic, body, hay, when, source, link, image, media, tg):
     else:
         pre = topic.get("prefix", "")
         if pre and pre.strip(" :").lower() not in title[:30].lower(): item["title"] = (pre + title)[:160]
-        if re.search(r"(?:x|twitter|rumble)\.com", link): item["key"] = "link:" + link.split("?")[0]
+        if re.search(r"(?:x|twitter|rumble|tiktok)\.com", link): item["key"] = "link:" + link.split("?")[0]
     return item
 
 def read_telegram(chan, label, pages, topics, cutoff):
@@ -169,23 +178,24 @@ def read_telegram(chan, label, pages, topics, cutoff):
                                 "media": find_media(block), "tg": tg})
                 continue
             hay = norm(block)
-            topic = pick_topic(hay, topics)
+            topic = pick_topic(hay, topics, norm(re.sub(r"<[^>]+>", " ", block)))
             if not topic: continue
             pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
             purl = html.unescape(pv.group(1)) if pv else ""
             desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
             ptitle = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
-            is_x = bool(re.search(r"//(?:www\.)?(?:x|twitter)\.com/", purl))
+            is_x = bool(re.search(r"//(?:www\.)?(?:x|twitter|tiktok)\.com/", purl))   # their preview text is the post caption
             dtext = re.split(r"Subscribe to|PAYPAL|CashApp|To book a reading", clean(desc.group(1)) if desc else "", flags=re.I)[0].strip()
             if ptitle and purl and not is_x:            # video / website link: its own title is the headline
                 body = clean(ptitle.group(1)) + ". " + dtext if dtext else clean(ptitle.group(1))
             else:
                 body = dtext or (clean(msg.group(1)) if msg else "")
-            x = re.search(r'href="(https?://(?:x|twitter)\.com/[^"]+/status/\d+)', block)
-            link = purl if purl and "t.me" not in purl else (html.unescape(x.group(1)) if x else tg)
-            link = link.split("?")[0] if re.search(r"(?:x|twitter|rumble)\.com", link) else link
+            playable = next((h for h in (html.unescape(u) for u in re.findall(r'href="(https?://[^"]+)"', block)) if embed_for(h)), "")
+            link = purl if purl and "t.me" not in purl else (playable or tg)
+            link = link.split("?")[0] if re.search(r"(?:x|twitter|rumble|tiktok)\.com", link) else link
             handle = re.search(r"(?:x|twitter)\.com/([^/]+)/status", link)
-            src = f"X @{handle.group(1)} via {label}" if handle else label
+            tk = re.search(r"tiktok\.com/(@[^/]+)/video", link)
+            src = f"X @{handle.group(1)} via {label}" if handle else (f"TikTok {tk.group(1)} via {label}" if tk else label)
             media = find_media(block) or embed_for(link) or (
                 {"type": "tg", "post": post.group(1)} if any(k in block for k in TG_MEDIA) else None)
             it = build_item(topic, body, hay, dt, src, link, find_image(block), media, tg)
