@@ -27,6 +27,9 @@ def load_json(path, default):
 
 
 def send_message(message):
+    import time
+    import socket
+
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
 
     data = urllib.parse.urlencode({
@@ -36,13 +39,26 @@ def send_message(message):
         "disable_web_page_preview": "false"
     }).encode()
 
-    request = urllib.request.Request(url, data=data)
+    for attempt in range(5):
+        try:
+            request = urllib.request.Request(url, data=data)
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        result = json.loads(response.read())
+            with urllib.request.urlopen(request, timeout=90) as response:
+                result = json.loads(response.read())
 
-    if not result.get("ok"):
-        raise RuntimeError(str(result))
+            if not result.get("ok"):
+                raise RuntimeError(str(result))
+
+            print("Telegram message delivered.")
+            return
+
+        except (urllib.error.URLError, TimeoutError, socket.timeout) as error:
+            print(f"Connection attempt {attempt + 1}: {error}")
+
+            if attempt == 4:
+                raise
+
+            time.sleep(10 * (attempt + 1))
 
 
 def main():
