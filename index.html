@@ -25,7 +25,7 @@ summary{cursor:pointer}
 #zonepick{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 0;color:#FFE600;font-weight:600}
 .ticker{background:var(--red);color:#fff;display:flex;overflow:hidden;font-weight:500}
 .ticker b{padding:8px 14px;background:#9f1c12;white-space:nowrap}
-.track{display:flex;gap:40px;padding:8px 0 8px 20px;white-space:nowrap;animation:scroll 90s linear infinite}
+.track{display:flex;flex:none;min-width:max-content;gap:40px;padding:8px 0 8px 20px;white-space:nowrap;animation:scroll 90s linear infinite}
 .track:hover{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track,.dot{animation:none}.ticker{overflow-x:auto}}
