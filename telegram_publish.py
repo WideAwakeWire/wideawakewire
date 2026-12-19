@@ -3,12 +3,19 @@ import os
 import urllib.request
 import urllib.parse
 import hashlib
+import html
 
 NEWS_FILE = "docs/news.json"
 STATE_FILE = "telegram_sent.json"
 
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+
+ICONS = {
+    "usa": "🇺🇸",
+    "worldwide": "🌎",
+    "rv": "🚐"
+}
 
 
 def load_json(path, default):
@@ -19,12 +26,13 @@ def load_json(path, default):
         return default
 
 
-def send_message(text):
+def send_message(message):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
 
     data = urllib.parse.urlencode({
         "chat_id": CHAT_ID,
-        "text": text,
+        "text": message,
+        "parse_mode": "HTML",
         "disable_web_page_preview": "false"
     }).encode()
 
@@ -34,7 +42,7 @@ def send_message(text):
         result = json.loads(response.read())
 
     if not result.get("ok"):
-        raise RuntimeError("Telegram rejected the message")
+        raise RuntimeError(str(result))
 
 
 def main():
@@ -44,12 +52,16 @@ def main():
     stories = []
 
     for section in news.get("sections", []):
-        if not section.get("enabled", True):
+
+        if section.get("enabled") is not True:
             continue
 
+        section_id = section.get("id", "")
         category = section.get("name", "News")
+        icon = ICONS.get(section_id, "📰")
 
         for group in section.get("groups", []):
+
             headline = group.get("headline", "").strip()
             sources = group.get("sources", [])
 
@@ -57,12 +69,14 @@ def main():
                 continue
 
             link = sources[0].get("link", "")
-            source_names = list(dict.fromkeys(
-                s.get("name", "") for s in sources if s.get("name")
-            ))
 
             if not link:
                 continue
+
+            source_names = list(dict.fromkeys(
+                s.get("name", "")
+                for s in sources if s.get("name")
+            ))
 
             key = hashlib.sha256(
                 link.encode("utf-8")
@@ -70,39 +84,45 @@ def main():
 
             stories.append({
                 "key": key,
-                "headline": headline,
                 "category": category,
+                "icon": icon,
+                "headline": headline,
                 "source": ", ".join(source_names[:3]),
                 "link": link
             })
 
-    # First run: establish a baseline without flooding the channel.
     if sent is None:
         with open(STATE_FILE, "w", encoding="utf-8") as f:
             json.dump(
-                [story["key"] for story in stories],
+                [s["key"] for s in stories],
                 f,
                 indent=2
             )
-        print("Initial baseline saved. No old stories published.")
+
+        print("Initial baseline saved.")
         return
 
     sent = set(sent)
+
     new_stories = [
-        story for story in stories
-        if story["key"] not in sent
+        s for s in stories if s["key"] not in sent
     ]
 
     for story in reversed(new_stories):
+
         message = (
-            f"🔴 {story['category']}\n\n"
-            f"{story['headline']}\n\n"
-            f"Source: {story['source']}\n"
-            f"Read more: {story['link']}"
+            f"{story['icon']} <b>{html.escape(story['category'].upper())}</b>\n"
+            f"━━━━━━━━━━━━━━\n\n"
+            f"<b>{html.escape(story['headline'])}</b>\n\n"
+            f"📰 Source: {html.escape(story['source'])}\n\n"
+            f"🔗 <a href=\"{html.escape(story['link'], quote=True)}\">"
+            f"READ FULL STORY</a>\n\n"
+            f"<i>Wide Awake Wire</i>"
         )
 
         send_message(message)
         sent.add(story["key"])
+
         print("Published:", story["headline"])
 
     with open(STATE_FILE, "w", encoding="utf-8") as f:
