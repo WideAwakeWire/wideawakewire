@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads feeds.json, collects headlines, groups matching stories, writes docs/news.json.
 Needs nothing installed. Stores only headline + source + time + link (no copied articles)."""
-import json, re, html, urllib.request, urllib.parse
+import json, re, html, os, shutil, subprocess, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
@@ -365,6 +365,14 @@ def main():
         sections.append({"id": s["id"], "name": s["name"], "enabled": s["enabled"], "groups": groups})
     json.dump({"updated": now.isoformat(), "sections": sections},
               open("docs/news.json", "w", encoding="utf-8"), ensure_ascii=False)
+    publish_page()
+
+def publish_page():
+    """The page you upload to the main folder (index.html) is copied into docs/, where the website is served from."""
+    if not os.path.exists("index.html"): return
+    shutil.copyfile("index.html", "docs/index.html")
+    try: subprocess.run(["git", "add", "docs/index.html"], check=False, capture_output=True)   # saved by the workflow's commit step
+    except Exception: pass
 
 if __name__ == "__main__":
     main()
