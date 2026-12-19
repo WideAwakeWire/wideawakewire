@@ -78,9 +78,54 @@
      "name": "NPR",
      "kind": "mainstream",
      "url": "https://feeds.npr.org/1001/rss.xml"
+    },
+    {
+     "name": "Newsmax",
+     "kind": "alt",
+     "url": "https://www.newsmax.com/rss/Newsfront/16/",
+     "site": "https://www.newsmax.com"
+    },
+    {
+     "name": "OANN",
+     "kind": "alt",
+     "url": "https://www.oann.com/feed/",
+     "site": "https://www.oann.com"
+    },
+    {
+     "name": "Epoch Times US",
+     "kind": "alt",
+     "url": "https://www.theepochtimes.com/c-us/feed",
+     "site": "https://www.theepochtimes.com"
+    },
+    {
+     "name": "Breaking Points",
+     "kind": "alt",
+     "site": "https://www.breakingpoints.com"
+    },
+    {
+     "name": "Real America's Voice",
+     "kind": "alt",
+     "site": "https://www.realamericasvoice.com"
     }
    ],
-   "telegram": []
+   "telegram": [],
+   "topics": [
+    {
+     "name": "Commentators",
+     "accounts": [
+      "timcastIRL",
+      "mattwalsh",
+      "megynkelly",
+      "glennbeck"
+     ]
+    }
+   ],
+   "x_accounts": [
+    "timcastIRL",
+    "mattwalsh",
+    "megynkelly",
+    "glennbeck"
+   ]
   },
   {
    "id": "world",
