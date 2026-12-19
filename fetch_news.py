@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads feeds.json, collects headlines, groups matching stories, writes docs/news.json.
 Needs nothing installed. Stores only headline + source + time + link (no copied articles)."""
-import json, re, html, urllib.request
+import json, re, html, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
@@ -97,6 +97,29 @@ def read_feed(name, url, kind="alt", details=False, fetch_audio=False, channel=N
             except Exception as e:
                 print("  no audio for", it["link"], e)
     return out
+
+def discover_feed(site):
+    """Find a site's RSS address from its home page (or common paths) when we don't know it."""
+    base = site if site.startswith("http") else "https://" + site
+    try:
+        for tag in re.findall(r"<link[^>]+>", get(base), re.I):
+            if re.search(r'type=["\']application/(?:rss|atom)\+xml', tag, re.I):
+                h = re.search(r'href=["\']([^"\']+)', tag)
+                if h: return urllib.parse.urljoin(base, html.unescape(h.group(1)))
+    except Exception: pass
+    for path in ("/feed/", "/feed", "/rss.xml", "/rss", "/feed.xml"):
+        try:
+            u = urllib.parse.urljoin(base, path); ET.fromstring(get(u)); return u
+        except Exception: continue
+    raise RuntimeError("no feed found for " + site)
+
+def feed_job(f):
+    def go(url): return read_feed(f["name"], url, f.get("kind", "alt"), f.get("details", False), f.get("fetch_audio", False), f.get("channel"))
+    if f.get("url"):
+        try: return go(f["url"])
+        except Exception:
+            if not f.get("site"): raise
+    return go(discover_feed(f["site"]))
 
 def norm(t):
     return html.unescape(t).lower().replace("\u2019", "'").replace("\u2018", "'")
@@ -312,7 +335,7 @@ def main():
         items = []
         keep = timedelta(hours=s.get("keep_hours", 36))
         topics = s.get("topics", [])
-        jobs = [(f["name"], lambda f=f: read_feed(f["name"], f["url"], f.get("kind", "alt"), f.get("details", False), f.get("fetch_audio", False), f.get("channel"))) for f in s["feeds"]]
+        jobs = [(f["name"], lambda f=f: feed_job(f)) for f in s["feeds"]]
         for c in s["telegram"]:
             c = {"name": c} if isinstance(c, str) else c
             jobs.append((c["name"], lambda c=c: read_telegram(c["name"], c.get("label", c["name"]), c.get("pages", 1),
