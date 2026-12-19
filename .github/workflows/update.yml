@@ -1,22 +1,38 @@
 name: Update news
+
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+
 permissions:
   contents: write
   pages: write
+
 jobs:
   update:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v6
-      - run: python fetch_news.py
-      - run: |
+
+      - name: Fetch news
+        run: python fetch_news.py
+
+      - name: Publish to Telegram
+        run: python telegram_publish.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      - name: Save updates
+        run: |
           git config user.name "wideawakewire-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add docs/news.json
-          git diff --cached --quiet || (git commit -m "Update news" && git push)
-      - run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
+          git add docs/news.json telegram_sent.json
+          git diff --cached --quiet || (git commit -m "Update news and Telegram history" && git push)
+
+      - name: Update GitHub Pages
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
         env:
           GH_TOKEN: ${{ github.token }}
