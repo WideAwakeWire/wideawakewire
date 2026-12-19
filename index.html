@@ -18,18 +18,21 @@ header{background:var(--head);color:#fff;padding:14px 20px 10px}
 @keyframes pulse{50%{opacity:.35}}
 .tag{font-size:13px;color:#9fb0c3}
 #clocks{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
-.clk small{display:block;font-size:12px;color:#9fb0c3}
-.clk b{font:600 20px "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.clk small{display:block;font-size:12px;color:#FFE600;font-weight:600}
+.clk b{font:500 14px "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 details{margin-top:8px;font-size:13px;color:#9fb0c3}
 summary{cursor:pointer}
-#zonepick{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 0;color:#fff}
+#zonepick{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 0;color:#FFE600;font-weight:600}
 .ticker{background:var(--red);color:#fff;display:flex;overflow:hidden;font-weight:500}
 .ticker b{padding:8px 14px;background:#9f1c12;white-space:nowrap}
 .track{display:flex;gap:40px;padding:8px 0 8px 20px;white-space:nowrap;animation:scroll 90s linear infinite}
 .track:hover{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track,.dot{animation:none}.ticker{overflow-x:auto}}
-.notice{background:var(--notice);color:var(--notice-ink);border-bottom:1px solid var(--notice-line);padding:8px 20px;font-size:14px}
+.notice{background:var(--notice);color:var(--notice-ink);border-bottom:1px solid var(--notice-line);padding:8px 0;font-size:14px;overflow:hidden;white-space:nowrap;position:sticky;top:0;z-index:5}
+.mq{display:inline-flex;animation:mq 45s linear infinite}.mq span{padding-right:70px}.mq:hover{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq{animation:none;white-space:normal;padding:0 20px}.mq span:nth-child(n+2){display:none}.mq span{padding:0}}
 main{max-width:860px;margin:0 auto;padding:16px}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 nav button{color:var(--ink);font:inherit;font-weight:500;border:1px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:6px;cursor:pointer}
@@ -56,13 +59,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .empty{padding:30px;text-align:center;color:var(--mut)}
 footer{max-width:860px;margin:10px auto 40px;padding:0 16px;color:var(--mut);font-size:13px}
 </style></head><body>
+<div class="notice" role="note"><div class="mq"><span><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span></div></div>
 <header>
   <div class="top"><div><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#D92D20"/></svg>Wide Awake Wire</div><div class="tag">Wake up to the news. Breaking headlines, every 15 minutes.</div></div><div style="display:flex;gap:12px;align-items:center"><div class="tag" id="upd">Loading…</div><button class="mode" id="mode" type="button" aria-label="Switch between dark and bright background"></button></div></div>
   <div id="clocks" aria-label="World clocks"></div>
   <details><summary>Choose time zones</summary><div id="zonepick"></div></details>
 </header>
 <div class="ticker"><b>LATEST</b><div class="track" id="track"></div></div>
-<div class="notice"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</div>
+
 <main><nav id="tabs" role="tablist"></nav><div class="meta" id="meta"></div><div id="list"></div></main>
 <footer>Wide Awake Wire shows headlines, times and links only. Full stories belong to the publishers. Page refreshes itself every 15 minutes.</footer>
 <script>
