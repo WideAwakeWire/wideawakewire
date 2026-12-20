@@ -29,8 +29,8 @@ summary{cursor:pointer}
 .track:hover{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track,.dot{animation:none}.ticker{overflow-x:auto}}
-.notice{background:var(--notice);color:var(--notice-ink);border-bottom:1px solid var(--notice-line);padding:8px 0;font-size:14px;overflow:hidden;white-space:nowrap;position:sticky;top:0;z-index:5}
-.mq{display:inline-flex;animation:mq 45s linear infinite}.mq span{padding-right:70px}.mq:hover{animation-play-state:paused}
+.notice{background:var(--notice);color:var(--notice-ink);border-bottom:1px solid var(--notice-line);padding:5px 0;font-size:12px;overflow:hidden;white-space:nowrap;position:sticky;top:0;z-index:5}
+.mq{display:inline-flex;animation:mq 45s linear infinite}.mq span{padding-right:45px}.mq:hover{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.mq{animation:none;white-space:normal;padding:0 20px}.mq span:nth-child(n+2){display:none}.mq span{padding:0}}
 main{max-width:860px;margin:0 auto;padding:16px}
@@ -113,7 +113,7 @@ function render(){if(!DATA)return;
  $("#list").innerHTML=h||'<p class="empty">No stories yet in this section.</p>'}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){cur=b.dataset.id;store.set("tab",cur);render()}};
 $("#storySearch").oninput=()=>render();
-async function load(){try{DATA=await (await fetch("news.json?t="+Date.now(),{cache:"no-store"})).json();render()}catch{$("#upd").textContent="Could not load news"}}
+let loadingNews=false;async function load(){if(loadingNews)return;loadingNews=true;const b=$("#refresh");if(b){b.disabled=true;b.textContent="Refreshing…"}try{const response=await fetch("./news.json?refresh="+Date.now(),{cache:"reload",headers:{"Cache-Control":"no-cache"}});if(!response.ok)throw new Error("HTTP "+response.status);const fresh=await response.json();if(!fresh.updated)throw new Error("Missing update timestamp");DATA=fresh;render();if(b)b.textContent="✓ Updated"}catch(e){$("#upd").textContent="Refresh failed · "+(e.message||"try again");if(b)b.textContent="↻ Try again"}finally{loadingNews=false;if(b){b.disabled=false;setTimeout(()=>{if(b.textContent==="✓ Updated")b.textContent="↻ Refresh"},2500)}}}
 function setTheme(m,save){document.documentElement.dataset.theme=m;if(save)store.set("theme",m);$("#mode").textContent=m==="dark"?"☀ Bright mode":"☾ Dark mode"}
 $("#mode").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"bright":"dark",true);
 setTheme(store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"bright"),false);
