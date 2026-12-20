@@ -29,7 +29,7 @@ summary{cursor:pointer}
 .track:hover{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track,.dot{animation:none}.ticker{overflow-x:auto}}
-.notice{background:var(--notice);color:var(--notice-ink);border-bottom:1px solid var(--notice-line);padding:5px 0;font-size:12px;overflow:hidden;white-space:nowrap;position:sticky;top:0;z-index:5}
+.notice{background:var(--notice);color:var(--notice-ink);border-bottom:1px solid var(--notice-line);padding:2px 0;font-size:12px;line-height:12px;overflow:hidden;white-space:nowrap;position:sticky;top:0;z-index:5;-webkit-text-size-adjust:100%}.notice strong{font-size:inherit;line-height:inherit}
 .mq{display:inline-flex;animation:mq 45s linear infinite}.mq span{padding-right:45px}.mq:hover{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.mq{animation:none;white-space:normal;padding:0 20px}.mq span:nth-child(n+2){display:none}.mq span{padding:0}}
