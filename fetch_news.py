@@ -417,6 +417,46 @@ def main():
     json.dump({"updated": now.isoformat(), "sections": sections},
               open("docs/news.json", "w", encoding="utf-8"), ensure_ascii=False)
     publish_page()
+    publish_rss({"updated": now, "sections": sections})
+
+def publish_rss(payload):
+    """Write RSS feeds so readers and feed directories can discover fresh headlines."""
+    from xml.etree.ElementTree import Element, SubElement, ElementTree
+    from email.utils import format_datetime
+    base = "https://wideawakewire.github.io/wideawakewire/"
+    os.makedirs("docs", exist_ok=True)
+    enabled = [s for s in payload["sections"] if s.get("enabled")]
+    def write_feed(filename, title, description, sections):
+        root = Element("rss", {"version": "2.0"})
+        channel = SubElement(root, "channel")
+        SubElement(channel, "title").text = title
+        SubElement(channel, "link").text = base
+        SubElement(channel, "description").text = description
+        SubElement(channel, "language").text = "en-us"
+        SubElement(channel, "lastBuildDate").text = format_datetime(payload["updated"])
+        rows = []
+        for section in sections:
+            for story in section.get("groups", []):
+                rows.append((story.get("latest", story.get("time", "")), section, story))
+        for _, section, story in sorted(rows, key=lambda x: x[0], reverse=True)[:100]:
+            sources = story.get("sources", [])
+            original = sources[0].get("link", "") if sources else ""
+            names = ", ".join(dict.fromkeys(x.get("name", "") for x in sources if x.get("name")))
+            desc = (story.get("summary") or "")
+            if names: desc += (" | " if desc else "") + "Source: " + names
+            if original: desc += (" | " if desc else "") + "Original report: " + original
+            item = SubElement(channel, "item")
+            SubElement(item, "title").text = story.get("headline", "News update")
+            SubElement(item, "link").text = base + "?section=" + section["id"]
+            SubElement(item, "description").text = desc
+            SubElement(item, "guid", {"isPermaLink": "false"}).text = original or (section["id"] + ":" + story.get("time", ""))
+            dt = to_dt(story.get("latest", story.get("time", "")))
+            if dt: SubElement(item, "pubDate").text = format_datetime(dt)
+            SubElement(item, "category").text = section.get("name", section["id"])
+        ElementTree(root).write(os.path.join("docs", filename), encoding="utf-8", xml_declaration=True)
+    write_feed("rss.xml", "Wide Awake Wire — Latest News", "Latest headlines from all active Wide Awake Wire departments.", enabled)
+    for section in enabled:
+        write_feed(section["id"] + ".xml", "Wide Awake Wire — " + section["name"], "Latest " + section["name"] + " headlines from Wide Awake Wire.", [section])
 
 def publish_page():
     """The page you upload to the main folder (index.html) is copied into docs/, where the website is served from."""
