@@ -14,7 +14,8 @@ CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 ICONS = {
     "usa": "🇺🇸",
     "worldwide": "🌎",
-    "rv": "🚐"
+    "rv": "🚐",
+    "wealth": "🏦"
 }
 
 
