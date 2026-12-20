@@ -117,7 +117,8 @@ let loadingNews=false;async function load(){if(loadingNews)return;loadingNews=tr
 function setTheme(m,save){document.documentElement.dataset.theme=m;if(save)store.set("theme",m);$("#mode").textContent=m==="dark"?"☀ Bright mode":"☾ Dark mode"}
 $("#mode").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"bright":"dark",true);
 setTheme(store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"bright"),false);
-pickUI();\n$("#refresh").onclick=load;tick();setInterval(tick,1000);setInterval(load,15*60*1000);setInterval(render,60000);load();
+pickUI();
+$("#refresh").onclick=load;tick();setInterval(tick,1000);setInterval(load,15*60*1000);setInterval(render,60000);load();
 
 document.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const box=b.nextElementSibling,v=b.dataset.v,t=b.dataset.t;
  const frame=u=>`<iframe src="${u}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>`;
