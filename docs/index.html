@@ -117,7 +117,7 @@ let loadingNews=false;async function load(){if(loadingNews)return;loadingNews=tr
 function setTheme(m,save){document.documentElement.dataset.theme=m;if(save)store.set("theme",m);$("#mode").textContent=m==="dark"?"☀ Bright mode":"☾ Dark mode"}
 $("#mode").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"bright":"dark",true);
 setTheme(store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"bright"),false);
-pickUI();\nconst debtModal=$("#debtclock-modal"),debtFrame=$("#debtclock-frame");function openDebtClock(){debtModal.classList.add("open");document.body.style.overflow="hidden";if(!debtFrame.src)debtFrame.src="https://www.usdebtclock.org/";$("#debtclock-close").focus()}function closeDebtClock(){debtModal.classList.remove("open");document.body.style.overflow=""}$("#debtclock-open").onclick=openDebtClock;$("#debtclock-close").onclick=closeDebtClock;debtModal.addEventListener("click",e=>{if(e.target===debtModal)closeDebtClock()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&debtModal.classList.contains("open"))closeDebtClock()});$("#refresh").onclick=load;tick();setInterval(tick,1000);setInterval(load,15*60*1000);setInterval(render,60000);load();
+pickUI();\n$("#refresh").onclick=load;tick();setInterval(tick,1000);setInterval(load,15*60*1000);setInterval(render,60000);load();
 
 document.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const box=b.nextElementSibling,v=b.dataset.v,t=b.dataset.t;
  const frame=u=>`<iframe src="${u}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>`;
