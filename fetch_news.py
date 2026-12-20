@@ -180,7 +180,7 @@ def build_item(topic, body, hay, when, source, link, image, media, tg):
         if re.search(r"(?:x|twitter|rumble|tiktok)\.com", link): item["key"] = "link:" + link.split("?")[0]
     return item
 
-def read_telegram(chan, label, pages, topics, cutoff):
+def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False):
     """Telegram public channel preview. With topics: keep only posts about them (one item per post)."""
     out, url = [], f"https://t.me/s/{chan}"
     for _ in range(max(1, pages)):
@@ -201,8 +201,22 @@ def read_telegram(chan, label, pages, topics, cutoff):
                                 "media": find_media(block), "tg": tg})
                 continue
             hay = norm(block)
-            topic = pick_topic(hay, topics, norm(re.sub(r"<[^>]+>", " ", block)))
-            if not topic: continue
+            post_text = norm(re.sub(r"<[^>]+>", " ", block))
+            # Do not let the channel name ("Daily RV & XRP") make every post look RV-related.
+            # Classify using the actual post/preview content, excluding channel branding.
+            classification_text = post_text.replace(norm(label), " ").replace(norm(chan), " ")
+            topic = pick_topic(hay, topics, classification_text)
+            if not topic:
+                # General posts from mixed-topic RV channels belong in USA Breaking, not RV.
+                if route_unmatched and msg and clean(msg.group(1)):
+                    body = clean(msg.group(1))
+                    first = body[:160]
+                    out.append({"title": first, "source": "Telegram: " + chan,
+                                "link": "https://t.me/" + post.group(1), "time": dt, "kind": "alt",
+                                "summary": lines(body[len(first):]), "image": find_image(block),
+                                "media": find_media(block), "tg": "https://t.me/" + post.group(1),
+                                "route_section": "usa"})
+                continue
             pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
             purl = html.unescape(pv.group(1)) if pv else ""
             desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
@@ -331,20 +345,27 @@ def main():
     try: manual = json.load(open("my_summaries.json", encoding="utf-8"))
     except Exception: manual = []
     sections = []
+    routed_to_usa = []
     for s in cfg["sections"]:
-        items = []
+        items = list(routed_to_usa) if s["id"] == "usa" else []
         keep = timedelta(hours=s.get("keep_hours", 36))
         topics = s.get("topics", [])
         jobs = [(f["name"], lambda f=f: feed_job(f)) for f in s["feeds"]]
         for c in s["telegram"]:
             c = {"name": c} if isinstance(c, str) else c
-            jobs.append((c["name"], lambda c=c: read_telegram(c["name"], c.get("label", c["name"]), c.get("pages", 1),
-                         (topics + c.get("extra_topics", [])) if topics or c.get("extra_topics") else [], now - keep)))
+            is_mixed_rv_channel = s["id"] == "rv" and c["name"] == "DailyRvXrpMain"
+            jobs.append((c["name"], lambda c=c, mixed=is_mixed_rv_channel: read_telegram(
+                         c["name"], c.get("label", c["name"]), c.get("pages", 1),
+                         (topics + c.get("extra_topics", [])) if topics or c.get("extra_topics") else [],
+                         now - keep, route_unmatched=mixed)))
         for h in s.get("x_accounts", []):
             jobs.append(("X @" + h, lambda h=h: read_x(h, topics)))
         for label, job in jobs:
             try:
                 got = [i for i in job() if now - keep < i["time"] <= now + timedelta(minutes=5)]
+                if s["id"] == "rv":
+                    routed_to_usa.extend(i for i in got if i.pop("route_section", None) == "usa")
+                    got = [i for i in got if i.get("route_section") != "usa"]
                 items += got; print(f"ok   {s['id']}/{label}: {len(got)}")
             except Exception as e:
                 print(f"FAIL {s['id']}/{label}: {e}")
