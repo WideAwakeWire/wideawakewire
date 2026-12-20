@@ -108,7 +108,13 @@
           "site": "https://www.realamericasvoice.com"
         }
       ],
-      "telegram": [],
+      "telegram": [
+        {
+          "name": "RealDonaldoTrumpo",
+          "label": "il Donaldo Trumpo",
+          "pages": 8
+        }
+      ],
       "topics": [
         {
           "name": "Commentators",
