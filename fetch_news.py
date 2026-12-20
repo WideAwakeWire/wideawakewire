@@ -420,12 +420,13 @@ def main():
     publish_rss({"updated": now, "sections": sections})
 
 def publish_rss(payload):
-    """Write RSS feeds so readers and feed directories can discover fresh headlines."""
-    from xml.etree.ElementTree import Element, SubElement, ElementTree
+    """Write RSS feeds and crawlable department pages from the current headlines."""
+    from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
     from email.utils import format_datetime
     base = "https://wideawakewire.github.io/wideawakewire/"
     os.makedirs("docs", exist_ok=True)
     enabled = [s for s in payload["sections"] if s.get("enabled")]
+
     def write_feed(filename, title, description, sections):
         root = Element("rss", {"version": "2.0"})
         channel = SubElement(root, "channel")
@@ -442,7 +443,7 @@ def publish_rss(payload):
             sources = story.get("sources", [])
             original = sources[0].get("link", "") if sources else ""
             names = ", ".join(dict.fromkeys(x.get("name", "") for x in sources if x.get("name")))
-            desc = (story.get("summary") or "")
+            desc = story.get("summary") or ""
             if names: desc += (" | " if desc else "") + "Source: " + names
             if original: desc += (" | " if desc else "") + "Original report: " + original
             item = SubElement(channel, "item")
@@ -454,9 +455,36 @@ def publish_rss(payload):
             if dt: SubElement(item, "pubDate").text = format_datetime(dt)
             SubElement(item, "category").text = section.get("name", section["id"])
         ElementTree(root).write(os.path.join("docs", filename), encoding="utf-8", xml_declaration=True)
-    write_feed("rss.xml", "Wide Awake Wire — Latest News", "Latest headlines from all active Wide Awake Wire departments.", enabled)
+
+    page_urls = [base]
     for section in enabled:
-        write_feed(section["id"] + ".xml", "Wide Awake Wire — " + section["name"], "Latest " + section["name"] + " headlines from Wide Awake Wire.", [section])
+        sid, name = section["id"], section["name"]
+        write_feed(sid + ".xml", "Wide Awake Wire — " + name, "Latest " + name + " headlines from Wide Awake Wire.", [section])
+        page_dir = os.path.join("docs", sid)
+        os.makedirs(page_dir, exist_ok=True)
+        page_url = base + sid + "/"
+        page_urls.append(page_url)
+        stories = sorted(section.get("groups", []), key=lambda x: x.get("latest", ""), reverse=True)[:100]
+        cards = []
+        for story in stories:
+            sources = story.get("sources", [])
+            links = " · ".join('<a href="' + html.escape(x.get("link", ""), quote=True) + '">' + html.escape(x.get("name", "Source")) + '</a>' for x in sources[:5] if x.get("link"))
+            summary = '<p>' + html.escape(story.get("summary", "")) + '</p>' if story.get("summary") else ""
+            cards.append('<article><h2>' + html.escape(story.get("headline", "News update")) + '</h2>' + summary + '<p class="source">Source: ' + (links or "Original publisher") + '</p></article>')
+        description = "Latest " + name + " headlines and short summaries, refreshed every 15 minutes with links to original sources."
+        page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + html.escape(name) + ' | Wide Awake Wire</title><meta name="description" content="' + html.escape(description, quote=True) + '"><meta name="robots" content="index,follow"><link rel="canonical" href="' + page_url + '"><link rel="alternate" type="application/rss+xml" href="../' + sid + '.xml" title="' + html.escape(name, quote=True) + ' RSS"><style>body{max-width:850px;margin:32px auto;padding:0 18px;font:16px/1.6 system-ui,sans-serif;color:#172536}header,footer{padding:14px 0}article{padding:14px 0;border-bottom:1px solid #d8e0e8}h1{font-size:30px}h2{font-size:20px;margin:0}p{margin:6px 0}.source{font-size:13px;color:#526273}a{color:#2457e6}</style></head><body><header><a href="' + base + '">← Wide Awake Wire home</a><h1>' + html.escape(name) + '</h1><p>' + html.escape(description) + '</p><p><a href="../' + sid + '.xml">Subscribe to this department via RSS</a></p></header><main>' + "".join(cards) + '</main><footer><p>Headlines and summaries are provided for discovery. Read the original publisher for full reporting. <a href="' + base + '?section=' + sid + '">Open the live ' + html.escape(name) + ' department</a>.</p></footer></body></html>'
+        with open(os.path.join(page_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page)
+
+    write_feed("rss.xml", "Wide Awake Wire — Latest News", "Latest headlines from all active Wide Awake Wire departments.", enabled)
+    register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
+    sm = Element("{http://www.sitemaps.org/schemas/sitemap/0.9}urlset")
+    for url in page_urls:
+        node = SubElement(sm, "{http://www.sitemaps.org/schemas/sitemap/0.9}url")
+        SubElement(node, "{http://www.sitemaps.org/schemas/sitemap/0.9}loc").text = url
+        SubElement(node, "{http://www.sitemaps.org/schemas/sitemap/0.9}changefreq").text = "hourly"
+        SubElement(node, "{http://www.sitemaps.org/schemas/sitemap/0.9}priority").text = "1.0" if url == base else "0.8"
+    ElementTree(sm).write(os.path.join("docs", "sitemap.xml"), encoding="utf-8", xml_declaration=True)
 
 def publish_page():
     """The page you upload to the main folder (index.html) is copied into docs/, where the website is served from."""
