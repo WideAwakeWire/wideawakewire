@@ -1,8 +1,19 @@
 <!doctype html>
 <html lang="en"><head>
 <meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wide Awake Wire – breaking news, refreshed every 15 minutes</title>
-<meta name="description" content="Headlines from mainstream and alternative sources, grouped by story, with the original time and a link to every source.">
+<title>Wide Awake Wire | Breaking News, RV &amp; Global Financial Updates</title>
+<meta name="description" content="Follow breaking U.S. and worldwide news, RV and GCR developments, independent reporting and financial-system updates. Fresh headlines every 15 minutes with source links.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wideawakewire.github.io/wideawakewire/">
+<link rel="alternate" type="application/rss+xml" title="Wide Awake Wire News RSS" href="https://wideawakewire.github.io/wideawakewire/rss.xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Wide Awake Wire">
+<meta property="og:title" content="Wide Awake Wire | Breaking News, RV &amp; Global Financial Updates">
+<meta property="og:description" content="Breaking U.S. and worldwide news, RV and GCR developments, independent reporting and financial-system updates.">
+<meta property="og:url" content="https://wideawakewire.github.io/wideawakewire/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wide Awake Wire | Breaking News">
+<meta name="twitter:description" content="Breaking headlines, RV and GCR coverage, and global financial updates.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Wide Awake Wire","url":"https://wideawakewire.github.io/wideawakewire/","description":"Independent news aggregation with source attribution across U.S. breaking news, worldwide developments, RV coverage and financial-system news."}</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" content="#12202F"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wide Awake Wire">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +65,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .hl{margin:4px 0 2px;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .src{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:14px}
 .src a{color:var(--link)}
-.src span{color:var(--mut);font-size:12px}
+.src span{color:var(--mut);font-size:12px}\n.share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.share-btn,.share-tg{border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:var(--bg);color:var(--link);font:600 12px system-ui;text-decoration:none;cursor:pointer}.share-btn:hover,.share-tg:hover{filter:brightness(.96)}
 .ad{border:1px dashed var(--line);color:var(--mut);text-align:center;padding:26px;margin-bottom:10px;font-size:13px;min-height:100px}
 .empty{padding:30px;text-align:center;color:var(--mut)}
 footer{max-width:860px;margin:10px auto 40px;padding:0 16px;color:var(--mut);font-size:13px}
@@ -75,7 +86,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let picked=store.get("zones",["America/New_York","America/Chicago","America/Denver","America/Los_Angeles","Europe/London","Asia/Tokyo"]);
-let DATA=null,cur=store.get("tab","usa");
+let DATA=null,cur=new URLSearchParams(location.search).get("section")||store.get("tab","usa");
 
 function pickUI(){$("#zonepick").innerHTML=ZONES.map(([n,z])=>`<label><input type="checkbox" value="${z}" ${picked.includes(z)?"checked":""}> ${n}</label>`).join("");
  $("#zonepick").onchange=()=>{picked=[...document.querySelectorAll("#zonepick input:checked")].map(i=>i.value);store.set("zones",picked);tick()}}
@@ -108,7 +119,7 @@ function render(){if(!DATA)return;
   const top=g.tg||g.sources[0].link;
   h+=`<article class="story ${g.sources.length>1?"multi":""}"><div class="card">${pic}<div class="txt"><h2><a href="${esc(top)}" target="_blank" rel="noopener">${esc(g.headline)}</a></h2>
   ${hl}${med}<div class="when">First seen ${stamp(g.time)} · ${ago(g.time)}${g.sources.length>1?" · "+g.sources.length+" sources":""}${g.big?" · Major story":""}</div>
-  <div class="src">${g.sources.map(x=>`<span><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.tg?` · <a href="${esc(x.tg)}" target="_blank" rel="noopener">Telegram</a>`:""}${x.kind==="mainstream"?" (mainstream)":""} ${stamp(x.time)}</span>`).join("")}</div></div></div></article>`;
+  <div class="src">${g.sources.map(x=>`<span><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.tg?` · <a href="${esc(x.tg)}" target="_blank" rel="noopener">Telegram</a>`:""}${x.kind==="mainstream"?" (mainstream)":""} ${stamp(x.time)}</span>`).join("")}</div><div class="share-row"><button class="share-btn" type="button" data-share-title="${esc(g.headline)}" data-share-section="${esc(s.id)}">↗ Share story</button><a class="share-tg" href="https://t.me/share/url?url=${encodeURIComponent("https://wideawakewire.github.io/wideawakewire/?section="+s.id)}&text=${encodeURIComponent(g.headline+" — Wide Awake Wire")}" target="_blank" rel="noopener">Share to Telegram</a></div></div></div></article>`;
   if((i+1)%8===0)h+='<aside class="ad">Ad space</aside>'});
  $("#list").innerHTML=h||'<p class="empty">No stories yet in this section.</p>'}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){cur=b.dataset.id;store.set("tab",cur);render()}};
@@ -120,6 +131,7 @@ setTheme(store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"d
 pickUI();
 $("#refresh").onclick=load;tick();setInterval(tick,1000);setInterval(load,15*60*1000);setInterval(render,60000);load();
 
+document.addEventListener("click",async e=>{const b=e.target.closest(".share-btn");if(!b)return;const url="https://wideawakewire.github.io/wideawakewire/?section="+encodeURIComponent(b.dataset.shareSection);const title=b.dataset.shareTitle||"Wide Awake Wire";try{if(navigator.share){await navigator.share({title,text:title+" — Wide Awake Wire",url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);const old=b.textContent;b.textContent="✓ Link copied";setTimeout(()=>b.textContent=old,2200);}else{window.prompt("Copy this Wide Awake Wire link:",url);}}catch(err){if(err.name!=="AbortError")console.warn("Share failed",err);}});
 document.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const box=b.nextElementSibling,v=b.dataset.v,t=b.dataset.t;
  const frame=u=>`<iframe src="${u}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>`;
  if(t==="audio"||t==="video"){const el=document.createElement(t);el.className="med";el.controls=true;el.autoplay=true;el.playsInline=true;el.src=v;box.appendChild(el);}
