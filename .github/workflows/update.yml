@@ -37,15 +37,19 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Update news and Telegram history"
             git pull --rebase origin main
+            pushed=false
             for attempt in 1 2 3; do
               if git push; then
-                exit 0
+                pushed=true
+                break
               fi
               echo "Push attempt $attempt failed; rebasing onto latest main and retrying."
               git pull --rebase origin main
             done
-            echo "Could not push news update after 3 attempts."
-            exit 1
+            if [ "$pushed" != true ]; then
+              echo "Could not push news update after 3 attempts."
+              exit 1
+            fi
           fi
 
       - name: Update GitHub Pages
