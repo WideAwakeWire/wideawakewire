@@ -150,7 +150,7 @@ def pick_topic(hay, topics, text=None):
     text = text if text is not None else hay
     kwhit = lambda kw: any(re.search(r"\b%s\b" % re.escape(norm(k)), text) for k in kw)
     for t in topics:
-        if any(norm(x) in hay for x in t.get("match", [])): return t
+        if any(norm(x) in text for x in t.get("match", [])): return t
         accts, kw = t.get("accounts"), t.get("keywords")
         if accts:
             if any(re.search(r"(?:(?:x|twitter)\.com/%s/status|tiktok\.com/@%s/video)" % ((re.escape(a.lower()),) * 2), hay) for a in accts):
