@@ -208,14 +208,22 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False):
             topic = pick_topic(hay, topics, classification_text)
             if not topic:
                 # General posts from mixed-topic RV channels belong in USA Breaking, not RV.
-                if route_unmatched and msg and clean(msg.group(1)):
-                    body = clean(msg.group(1))
-                    first = body[:160]
-                    out.append({"title": first, "source": "Telegram: " + chan,
-                                "link": "https://t.me/" + post.group(1), "time": dt, "kind": "alt",
-                                "summary": lines(body[len(first):]), "image": find_image(block),
-                                "media": find_media(block), "tg": "https://t.me/" + post.group(1),
-                                "route_section": "usa"})
+                if route_unmatched:
+                    body = clean(msg.group(1)) if msg else ""
+                    if not body:
+                        preview_title = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
+                        preview_desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
+                        body = " ".join(x for x in (
+                            clean(preview_title.group(1)) if preview_title else "",
+                            clean(preview_desc.group(1)) if preview_desc else ""
+                        ) if x)
+                    if body:
+                        first = body[:160]
+                        out.append({"title": first, "source": "Telegram: " + chan,
+                                    "link": "https://t.me/" + post.group(1), "time": dt, "kind": "alt",
+                                    "summary": lines(body[len(first):]), "image": find_image(block),
+                                    "media": find_media(block), "tg": "https://t.me/" + post.group(1),
+                                    "route_section": "usa"})
                 continue
             pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
             purl = html.unescape(pv.group(1)) if pv else ""
