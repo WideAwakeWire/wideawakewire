@@ -193,12 +193,24 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False):
             oldest = dt if oldest is None or (dt and dt < oldest) else oldest
             msg = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, re.S)
             tg = "https://t.me/" + post.group(1)
-            if not topics:                              # plain channel: every post with text
-                if msg and clean(msg.group(1)):
-                    body = clean(msg.group(1)); first = body[:160]
+            if not topics:                              # plain channel: include text, video and audio posts
+                body = clean(msg.group(1)) if msg else ""
+                pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
+                purl = html.unescape(pv.group(1)) if pv else ""
+                playable = next((html.unescape(h) for h in re.findall(r'href="(https?://[^"]+)"', block)
+                                 if embed_for(html.unescape(h))), "")
+                media = find_media(block)
+                if not media and any(k in block for k in TG_MEDIA):
+                    media = {"type": "tg", "post": post.group(1)}
+                if not media and (playable or purl):
+                    media = embed_for(playable or purl)
+                if not body and media:
+                    body = "Video or audio post from " + label
+                if body or media:
+                    first = body[:160] if body else "Video or audio post"
                     out.append({"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt, "kind": "alt",
                                 "summary": lines(body[len(first):]), "image": find_image(block),
-                                "media": find_media(block), "tg": tg})
+                                "media": media, "tg": tg})
                 continue
             hay = norm(block)
             post_text = norm(re.sub(r"<[^>]+>", " ", block))
