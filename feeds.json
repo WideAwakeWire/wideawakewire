@@ -306,7 +306,33 @@
         "originalmarkz",
         "BatDudeUpdates"
       ],
-      "feeds": [],
+      "feeds": [
+        {
+          "name": "Dinar Detectives",
+          "kind": "alt",
+          "url": "https://dinardetectives.com/news/feed"
+        },
+        {
+          "name": "Dinar Chronicles",
+          "kind": "alt",
+          "url": "https://dinarchronicles.com/feed/"
+        },
+        {
+          "name": "Search 4 Dinar",
+          "kind": "alt",
+          "url": "https://search4dinar.wordpress.com/feed/"
+        },
+        {
+          "name": "Dinar Updates",
+          "kind": "alt",
+          "url": "https://dinarupdates.com/blog/?feed=rss2"
+        },
+        {
+          "name": "Dinar Opinions",
+          "kind": "alt",
+          "url": "https://dinaropinions.com/feed/"
+        }
+      ],
       "telegram": [
         {
           "name": "RVhighlights",
