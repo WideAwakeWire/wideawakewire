@@ -364,7 +364,7 @@ def main():
             try:
                 got = [i for i in job() if now - keep < i["time"] <= now + timedelta(minutes=5)]
                 if s["id"] == "rv":
-                    routed_to_usa.extend(i for i in got if i.pop("route_section", None) == "usa")
+                    routed_to_usa.extend(i for i in got if i.get("route_section") == "usa")
                     got = [i for i in got if i.get("route_section") != "usa"]
                 items += got; print(f"ok   {s['id']}/{label}: {len(got)}")
             except Exception as e:
@@ -384,6 +384,12 @@ def main():
                                       "bullets": m.get("bullets", []), "media": None, "tg": m.get("tg", "")}]})
         groups = sorted(group(items) + mine, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
         sections.append({"id": s["id"], "name": s["name"], "enabled": s["enabled"], "groups": groups})
+    # The USA section is processed before RV, so add the mixed-channel overflow after collection.
+    if routed_to_usa:
+        usa_section = next((x for x in sections if x["id"] == "usa"), None)
+        if usa_section:
+            usa_section["groups"] = sorted(usa_section["groups"] + group(routed_to_usa),
+                                           key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
     json.dump({"updated": now.isoformat(), "sections": sections},
               open("docs/news.json", "w", encoding="utf-8"), ensure_ascii=False)
     publish_page()
