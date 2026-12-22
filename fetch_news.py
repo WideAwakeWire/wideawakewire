@@ -527,7 +527,14 @@ def main():
         if usa_section:
             usa_section["groups"] = sorted(usa_section["groups"] + group(routed_to_usa),
                                            key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
-    json.dump({"updated": now.isoformat(), "sections": sections},
+    # Editorial RV brief is maintained separately from automatic headlines.
+    # Its own timestamp reflects editorial review, not the feed refresh time.
+    try:
+        with open("rv_daily_summary.json", encoding="utf-8") as brief_file:
+            rv_brief = json.load(brief_file)
+    except (OSError, ValueError):
+        rv_brief = None
+    json.dump({"updated": now.isoformat(), "sections": sections, "rv_brief": rv_brief},
               open("docs/news.json", "w", encoding="utf-8"), ensure_ascii=False)
     publish_page()
     publish_rss({"updated": now, "sections": sections})
