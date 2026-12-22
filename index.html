@@ -113,6 +113,7 @@ function render(){if(!DATA)return;
  const s=secs.find(x=>x.id===cur); if(!s){$("#list").innerHTML='<p class="empty">No news yet. Run the update once (see README).</p>';return}
  const q=($("#storySearch")?.value||"").trim().toLowerCase();
  const visible=s.groups.filter(g=>!q||[g.headline,g.summary,...(g.sources||[]).map(x=>x.name)].join(" ").toLowerCase().includes(q));
+ if(s.id==="rv"&&!q){const featured=g=>/tnt news|militiaman|militia man|frank26|ktfa/i.test([g.headline,...(g.sources||[]).map(x=>x.name)].join(" "));visible.sort((a,b)=>Number(featured(b))-Number(featured(a))||b.latest.localeCompare(a.latest));}
  $("#meta").textContent=visible.length+" of "+s.groups.length+" stories · newest first · times shown in your local time";
  let h="";visible.forEach((g,i)=>{
   const pic=g.image?`<img class="pic" src="${esc(g.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
