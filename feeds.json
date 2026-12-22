@@ -318,27 +318,57 @@
         {
           "name": "Dinar Detectives",
           "kind": "alt",
-          "url": "https://dinardetectives.com/news/feed"
+          "url": "https://dinardetectives.com/news/feed",
+          "details": true
         },
         {
           "name": "Dinar Chronicles",
           "kind": "alt",
-          "url": "https://dinarchronicles.com/feed/"
+          "url": "https://dinarchronicles.com/feed/",
+          "details": true
         },
         {
           "name": "Search 4 Dinar",
           "kind": "alt",
-          "url": "https://search4dinar.wordpress.com/feed/"
+          "url": "https://search4dinar.wordpress.com/feed/",
+          "details": true
         },
         {
           "name": "Dinar Updates",
           "kind": "alt",
-          "url": "https://dinarupdates.com/blog/?feed=rss2"
+          "url": "https://dinarupdates.com/blog/?feed=rss2",
+          "details": true
         },
         {
           "name": "Dinar Opinions",
           "kind": "alt",
-          "url": "https://dinaropinions.com/feed/"
+          "url": "https://dinaropinions.com/feed/",
+          "details": true
+        },
+        {
+          "name": "Frank26 / KTFA",
+          "kind": "alt",
+          "url": "https://dinardetectives.com/dinar-guru/frank26/feed/",
+          "details": true
+        },
+        {
+          "name": "Dinar Recaps — MilitiaMan",
+          "kind": "alt",
+          "url": "https://dinarrecaps.com/our-blog?category=Militiaman&format=rss",
+          "details": true,
+          "title_match": [
+            "militiaman",
+            "militia man"
+          ]
+        },
+        {
+          "name": "TNT News / Dinar Chronicles",
+          "kind": "alt",
+          "url": "https://dinarchronicles.com/tag/tnt/feed/",
+          "details": true,
+          "title_match": [
+            "tnt"
+          ]
         }
       ],
       "telegram": [
