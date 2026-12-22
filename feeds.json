@@ -381,6 +381,25 @@
           "title_match": [
             "tnt"
           ]
+        },
+        {
+          "name": "Dinar Recaps — MarkZ highlights",
+          "kind": "alt",
+          "url": "https://dinarrecaps.com/our-blog?category=MarkZ&format=rss",
+          "details": true,
+          "title_match": [
+            "markz"
+          ]
+        },
+        {
+          "name": "Dinar Recaps — Frank26 highlights",
+          "kind": "alt",
+          "url": "https://dinarrecaps.com/our-blog?category=Frank26&format=rss",
+          "details": true,
+          "title_match": [
+            "frank26",
+            "frank 26"
+          ]
         }
       ],
       "telegram": [
