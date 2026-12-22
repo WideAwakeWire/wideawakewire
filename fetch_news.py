@@ -328,10 +328,10 @@ def words(t): return {w for w in re.findall(r"[a-z0-9']+", t.lower()) if len(w) 
 RANK = {"audio": 0, "video": 0, "yt": 1, "rumble": 1, "x": 2, "tg": 3}
 
 def rv_written_excerpt(item):
-    """Extract a short attributed digest from accessible article text or video captions."""
-    if item.get("summary") or item.get("bullets"): return
+    """Build an attributed RV-only digest from captions, transcripts, podcast notes or source descriptions."""
     url = item.get("link", "")
     if not url.startswith(("https://", "http://")): return
+    existing = item.get("summary", "")
     try:
         from html.parser import HTMLParser
         class Article(HTMLParser):
@@ -353,33 +353,59 @@ def rv_written_excerpt(item):
                     self.parts.append(clean(" ".join(self.buf))); self.p = False
             def handle_data(self, data):
                 if self.p and not self.skip: self.buf.append(data)
+
         content = ""
+        # First try captions/transcripts and platform metadata for clips and podcast media.
         if item.get("media") or embed_for(url):
             try:
                 import yt_dlp
-                with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "skip_download": True, "socket_timeout": 12, "retries": 1}) as y:
+                opts = {"quiet": True, "no_warnings": True, "skip_download": True,
+                        "socket_timeout": 15, "retries": 1, "extractor_retries": 1}
+                with yt_dlp.YoutubeDL(opts) as y:
                     info = y.extract_info(url, download=False) or {}
-                    tracks = info.get("subtitles") or info.get("automatic_captions") or {}
-                    lang = next((k for k in tracks if k == "en" or k.startswith("en-")), None)
+                    tracks = info.get("subtitles") or {}
+                    auto = info.get("automatic_captions") or {}
+                    all_tracks = tracks or auto
+                    lang = next((k for k in all_tracks if k == "en" or k.startswith("en-")), None)
                     if lang:
-                        track = next((t for t in tracks[lang] if t.get("ext") == "vtt"), None)
+                        track = next((t for t in all_tracks[lang] if t.get("ext") in ("vtt", "srv3", "json3")), None)
                         if track and track.get("url"):
                             raw = get(track["url"], browser=True)
-                            content = clean(" ".join(line for line in raw.splitlines() if line and not re.search(r"WEBVTT|-->|^\\d+$|^Kind:|^Language:|^NOTE", line)))
-                    if not content: content = clean(info.get("description") or "")
-            except Exception as e: print("RV captions:", item.get("source"), str(e)[:120])
+                            caption_lines = [line for line in raw.splitlines()
+                                             if line.strip() and "-->" not in line and
+                                             not re.search(r"^(WEBVTT|Kind:|Language:|NOTE|\\d+)$", line.strip())]
+                            content = clean(" ".join(caption_lines))
+                    if not content:
+                        content = clean(info.get("description") or info.get("title") or "")
+            except Exception as e:
+                print("RV media transcript:", item.get("source"), str(e)[:140])
+
+        # Fall back to the post/article/podcast page, including its meta description.
         if not content:
             parser = Article()
             parser.feed(get(url))
-            paras = [p for p in parser.parts if len(p) > 65 and not re.search(r"cookie|subscribe|privacy policy|all rights reserved", p, re.I)]
-            content = " ".join(paras[:12]) or parser.meta
-        if content:
-            sentences = re.split(r"(?<=[.!?])\\s+", content)
-            relevant = [p for p in sentences if re.search(r"\\b(rv|revaluation|currency|dinar|dong|gcr|nesara|gesara|qfs|exchange|reset|redemption|financial|bank)\\b", p, re.I)]
-            excerpt = lines(" ".join(relevant[:3] or sentences[:2]), 3, 500)
-            if excerpt and excerpt.lower() != item["title"].lower(): item["summary"] = excerpt
+            paras = [p for p in parser.parts if len(p) > 45 and
+                     not re.search(r"cookie|subscribe|privacy policy|all rights reserved", p, re.I)]
+            content = " ".join(paras[:20]) or parser.meta
+
+        if not content:
+            if existing: item["summary"] = existing
+            return
+
+        sentences = [x.strip() for x in re.split(r"(?<=[.!?])\\s+", content) if x.strip()]
+        rv_terms = r"\\b(rv|revaluation|currency|dinar|dong|gcr|nesara|gesara|qfs|exchange|reset|redemption|bond|iraq|iqd|vnd|zim|bank|rate)\\b"
+        relevant = [x for x in sentences if re.search(rv_terms, x, re.I)]
+        chosen = relevant[:5] if relevant else sentences[:3]
+        excerpt = lines(" ".join(chosen), 5, 750)
+        if excerpt and excerpt.lower() != item.get("title", "").lower():
+            prefix = "RV-focused source summary"
+            if relevant: prefix = "RV-related points from the available clip/podcast text"
+            item["summary"] = prefix + ": " + excerpt
+        elif existing:
+            item["summary"] = existing
     except Exception as e:
-        print("RV source scan:", item.get("source"), str(e)[:120])
+        print("RV source scan:", item.get("source"), str(e)[:140])
+        if existing: item["summary"] = existing
 
 def group(items):
     groups = []
