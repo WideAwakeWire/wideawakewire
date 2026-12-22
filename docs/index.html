@@ -90,6 +90,19 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .ad{border:1px dashed var(--line);color:var(--mut);text-align:center;padding:26px;margin-bottom:10px;font-size:13px;min-height:100px}
 .empty{padding:30px;text-align:center;color:var(--mut)}
 footer{max-width:860px;margin:10px auto 40px;padding:0 16px;color:var(--mut);font-size:13px}
+
+/* Featured editorial brief */
+.story.rv-daily .card{background:linear-gradient(135deg,#fff5d6,#fffdf5);border:2px solid #b78318;border-left:7px solid #b78318;box-shadow:0 4px 16px #9a701b30;border-radius:12px}
+.story.rv-daily .txt{padding:18px 20px;color:#292113}
+.story.rv-daily h2{font:800 1.8rem/1.2 "Bricolage Grotesque",Georgia,serif;color:#694300;letter-spacing:.01em;margin:0 0 6px}
+.story.rv-daily h3{color:#704b08;font-weight:800;border-bottom:1px solid #d9bd78;padding-bottom:5px;margin:18px 0 8px}
+.story.rv-daily .when{color:#66512d}
+.story.rv-daily a{color:#1747a0;text-decoration:underline}
+:root[data-theme=dark] .story.rv-daily .card{background:linear-gradient(135deg,#302716,#211d16);border-color:#d6a83e;box-shadow:0 4px 16px #0005}
+:root[data-theme=dark] .story.rv-daily .txt,:root[data-theme=dark] .story.rv-daily h2,:root[data-theme=dark] .story.rv-daily h3{color:#ffe2a0}
+:root[data-theme=dark] .story.rv-daily .when{color:#d9c9a6}
+:root[data-theme=dark] .story.rv-daily a{color:#a9c8ff}
+@media(max-width:560px){.story.rv-daily .txt{padding:13px 12px}.story.rv-daily h2{font-size:1.5rem}}
 </style></head><body>
 <div class="notice" role="note"><div class="mq"><span><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span></div></div>
 <header>
@@ -154,9 +167,9 @@ function render(){if(!DATA)return;
  const brief = DATA.rv_brief;
  const briefHtml = s.id==="rv" ? (() => {
    const section=(title,items)=>'<h3>'+title+'</h3>'+(items||[]).map(x=>'<p class="hl">'+esc(x.text)+' <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.source)+' ↗</a></p>').join("");
-   if(!brief) return '<section class="story"><div class="card"><div class="txt"><h2>Daily RV Summary</h2><p>Awaiting editorial review.</p></div></div></section>';
+   if(!brief) return '<section class="story rv-daily"><div class="card"><div class="txt"><h2>Daily RV Summary</h2><p>Awaiting editorial review.</p></div></div></section>';
    const stamp=new Date(brief.updated);
-   return '<section class="story" aria-label="Daily RV Summary"><div class="card"><div class="txt"><h2>Daily RV Summary</h2><p class="when">Editorial update: '+esc(stamp.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short",timeZoneName:undefined}))+' (local time)</p>'+section("Important Developments",brief.developments)+section("Unconfirmed RV claims being circulated",brief.claims)+'<p class="when">'+esc(brief.note||"")+'</p></div></div></section>';
+   return '<section class="story rv-daily" aria-label="Daily RV Summary"><div class="card"><div class="txt"><h2>Daily RV Summary</h2><p class="when">Editorial update: '+esc(stamp.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short",timeZoneName:undefined}))+' (local time)</p>'+section("Important Developments",brief.developments)+section("Unconfirmed RV claims being circulated",brief.claims)+'<p class="when">'+esc(brief.note||"")+'</p></div></div></section>';
  })() : "";
  const q=($("#storySearch")?.value||"").trim().toLowerCase();
  const visible=s.groups.filter(g=>!q||[g.headline,g.summary,...(g.sources||[]).map(x=>x.name)].join(" ").toLowerCase().includes(q));
