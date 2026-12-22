@@ -380,8 +380,7 @@
           "details": true,
           "title_match": [
             "tnt"
-          ],
-          "fetch_audio": true
+          ]
         }
       ],
       "telegram": [
