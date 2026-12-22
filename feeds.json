@@ -10,6 +10,18 @@
       "enabled": true,
       "feeds": [
         {
+          "name": "U.S. Space Force (Official)",
+          "kind": "alt",
+          "url": "https://www.spaceforce.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1060&max=20",
+          "site": "https://www.spaceforce.mil/"
+        },
+        {
+          "name": "The White House (Official)",
+          "kind": "alt",
+          "url": "https://www.whitehouse.gov/news/feed/",
+          "site": "https://www.whitehouse.gov/"
+        },
+        {
           "name": "ZeroHedge",
           "kind": "alt",
           "url": "https://feeds.feedburner.com/zerohedge/feed"
