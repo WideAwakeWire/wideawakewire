@@ -466,7 +466,7 @@
     },
     {
       "id": "investigations",
-      "name": "Investigations & Documents",
+      "name": "Government Records & Disclosures",
       "enabled": true,
       "keep_hours": 168,
       "feeds": [
