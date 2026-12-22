@@ -437,34 +437,6 @@
       ]
     },
     {
-      "id": "healing",
-      "name": "Natural Healings",
-      "enabled": false,
-      "feeds": [],
-      "telegram": []
-    },
-    {
-      "id": "history",
-      "name": "Hidden History",
-      "enabled": false,
-      "feeds": [],
-      "telegram": []
-    },
-    {
-      "id": "documents",
-      "name": "Gov Documents",
-      "enabled": false,
-      "feeds": [],
-      "telegram": []
-    },
-    {
-      "id": "podcasts",
-      "name": "Podcasts",
-      "enabled": false,
-      "feeds": [],
-      "telegram": []
-    },
-    {
       "id": "investigations",
       "name": "Government Records & Disclosures",
       "enabled": true,
@@ -497,6 +469,34 @@
       ],
       "telegram": [],
       "x_accounts": []
+    },
+    {
+      "id": "healing",
+      "name": "Natural Healings",
+      "enabled": false,
+      "feeds": [],
+      "telegram": []
+    },
+    {
+      "id": "history",
+      "name": "Hidden History",
+      "enabled": false,
+      "feeds": [],
+      "telegram": []
+    },
+    {
+      "id": "documents",
+      "name": "Gov Documents",
+      "enabled": false,
+      "feeds": [],
+      "telegram": []
+    },
+    {
+      "id": "podcasts",
+      "name": "Podcasts",
+      "enabled": false,
+      "feeds": [],
+      "telegram": []
     },
     {
       "id": "wealth",
