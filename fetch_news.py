@@ -332,6 +332,9 @@ def rv_written_excerpt(item):
     url = item.get("link", "")
     if not url.startswith(("https://", "http://")): return
     existing = item.get("summary", "")
+    media = item.get("media") or {}
+    media_url = media.get("src", "") if media.get("type") in ("video", "audio") else ""
+    scan_url = media_url if media_url.startswith(("https://", "http://")) else url
     try:
         from html.parser import HTMLParser
         class Article(HTMLParser):
@@ -362,7 +365,7 @@ def rv_written_excerpt(item):
                 opts = {"quiet": True, "no_warnings": True, "skip_download": True,
                         "socket_timeout": 15, "retries": 1, "extractor_retries": 1}
                 with yt_dlp.YoutubeDL(opts) as y:
-                    info = y.extract_info(url, download=False) or {}
+                    info = y.extract_info(scan_url, download=False) or {}
                     tracks = info.get("subtitles") or {}
                     auto = info.get("automatic_captions") or {}
                     all_tracks = tracks or auto
