@@ -328,20 +328,27 @@ def words(t): return {w for w in re.findall(r"[a-z0-9']+", t.lower()) if len(w) 
 RANK = {"audio": 0, "video": 0, "yt": 1, "rumble": 1, "x": 2, "tg": 3}
 
 def rv_written_excerpt(item):
-    """Use publisher-provided description when a story has no playable media."""
+    """Use a publisher's description when a story has no media or excerpt."""
     if item.get("media") or item.get("summary") or item.get("bullets"): return
     url = item.get("link", "")
     if not url.startswith(("https://", "http://")): return
     try:
-        page = get(url)
-        for tag in re.findall(r"<meta\\b[^>]*>", page, re.I):
-            if not re.search(r'(?:name|property)\\s*=\\s*["\\\'](?:description|og:description|twitter:description)["\\\']', tag, re.I): continue
-            m = re.search(r'content\\s*=\\s*["\\\']([^"\\\']+)', tag, re.I)
-            if m:
-                desc = clean(m.group(1))
-                if len(desc) > 35 and desc.lower() != item["title"].lower():
-                    item["summary"] = lines(desc, 3, 350)
-                    return
+        from html.parser import HTMLParser
+        class Description(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.value = ""
+            def handle_starttag(self, tag, attrs):
+                if tag != "meta" or self.value: return
+                attrs = dict(attrs)
+                name = (attrs.get("name") or attrs.get("property") or "").lower()
+                if name in ("description", "og:description", "twitter:description"):
+                    desc = clean(attrs.get("content", ""))
+                    if len(desc) > 35 and desc.lower() != item["title"].lower():
+                        self.value = lines(desc, 3, 350)
+        parser = Description()
+        parser.feed(get(url))
+        if parser.value: item["summary"] = parser.value
     except Exception as e:
         print("RV description unavailable:", item.get("source"), e)
 
