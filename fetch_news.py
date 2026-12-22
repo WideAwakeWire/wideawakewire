@@ -340,14 +340,18 @@ def rv_written_excerpt(item):
         class Article(HTMLParser):
             def __init__(self):
                 super().__init__()
-                self.skip = 0; self.p = False; self.parts = []; self.buf = []; self.meta = ""
+                self.skip = 0; self.p = False; self.parts = []; self.buf = []; self.meta = ""; self.media_urls = []
             def handle_starttag(self, tag, attrs):
+                a = dict(attrs)
+                prop = (a.get("property") or a.get("name") or "").lower()
+                candidate = a.get("src") or (a.get("content") if tag == "meta" and prop in ("og:video", "og:video:url", "twitter:player:stream") else "")
+                if candidate and (tag in ("video", "audio", "source", "iframe") or prop in ("og:video", "og:video:url", "twitter:player:stream")):
+                    self.media_urls.append(urllib.parse.urljoin(url, html.unescape(candidate)))
                 if tag in ("script", "style", "nav", "footer", "header"): self.skip += 1
                 if self.skip: return
                 if tag == "p": self.p = True; self.buf = []
                 if tag == "meta":
-                    a = dict(attrs)
-                    if (a.get("name") or a.get("property") or "").lower() in ("description", "og:description", "twitter:description"):
+                    if prop in ("description", "og:description", "twitter:description"):
                         self.meta = self.meta or clean(a.get("content", ""))
             def handle_endtag(self, tag):
                 if tag in ("script", "style", "nav", "footer", "header"):
@@ -357,9 +361,16 @@ def rv_written_excerpt(item):
             def handle_data(self, data):
                 if self.p and not self.skip: self.buf.append(data)
 
+        parser = Article()
+        parser.feed(get(url))
+        page_media = next((u for u in parser.media_urls
+                           if embed_for(u) or re.search(r"\.(mp4|webm|m4v|mp3|m4a|aac|ogg|opus|wav)(?:[?#]|$)", u, re.I)), "")
+        if not media_url.startswith(("https://", "http://")) and page_media:
+            scan_url = page_media
+
         content = ""
-        # First try captions/transcripts and platform metadata for clips and podcast media.
-        if item.get("media") or embed_for(url):
+        # First try captions/transcripts from attached clips or media embedded on the source page.
+        if item.get("media") or embed_for(url) or page_media:
             try:
                 import yt_dlp
                 opts = {"quiet": True, "no_warnings": True, "skip_download": True,
@@ -385,8 +396,6 @@ def rv_written_excerpt(item):
 
         # Fall back to the post/article/podcast page, including its meta description.
         if not content:
-            parser = Article()
-            parser.feed(get(url))
             paras = [p for p in parser.parts if len(p) > 45 and
                      not re.search(r"cookie|subscribe|privacy policy|all rights reserved", p, re.I)]
             content = " ".join(paras[:20]) or parser.meta
