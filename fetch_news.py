@@ -410,8 +410,11 @@ def rv_written_excerpt(item):
         sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", content) if x.strip()]
         rv_terms = r"\b(rv|revaluation|currency|dinar|dong|gcr|nesara|gesara|qfs|exchange|reset|redemption|bond|iraq|iqd|vnd|zim|bank|rate)\b"
         relevant = [x for x in sentences if re.search(rv_terms, x, re.I)]
-        chosen = relevant[:5] if relevant else sentences[:3]
-        excerpt = lines(" ".join(chosen), 5, 750)
+        # Do not fill an RV card with unrelated chatter when the accessible transcript has no RV content.
+        if not relevant:
+            if existing: item["summary"] = existing
+            return
+        excerpt = lines(" ".join(relevant[:5]), 5, 750)
         if excerpt and excerpt.lower() != item.get("title", "").lower():
             prefix = "RV-focused source summary"
             if relevant: prefix = "RV-related points from the available clip/podcast text"
