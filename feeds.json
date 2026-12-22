@@ -465,6 +465,40 @@
       "telegram": []
     },
     {
+      "id": "investigations",
+      "name": "Investigations & Documents",
+      "enabled": true,
+      "keep_hours": 168,
+      "feeds": [
+        {
+          "name": "National Security Archive",
+          "kind": "alt",
+          "url": "https://nsarchive.gwu.edu/rss.xml",
+          "site": "https://nsarchive.gwu.edu/"
+        },
+        {
+          "name": "ProPublica Investigations",
+          "kind": "alt",
+          "url": "https://www.propublica.org/feeds/propublica/main",
+          "site": "https://www.propublica.org/"
+        },
+        {
+          "name": "American Oversight",
+          "kind": "alt",
+          "url": "https://americanoversight.org/feed/",
+          "site": "https://americanoversight.org/"
+        },
+        {
+          "name": "MuckRock",
+          "kind": "alt",
+          "url": "https://www.muckrock.com/news/archives/feed/",
+          "site": "https://www.muckrock.com/"
+        }
+      ],
+      "telegram": [],
+      "x_accounts": []
+    },
+    {
       "id": "wealth",
       "name": "WEALTH PRESERVATION & FINANCIAL FREEDOM",
       "enabled": true,
