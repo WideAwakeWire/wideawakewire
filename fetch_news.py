@@ -388,12 +388,17 @@ def rv_written_excerpt(item):
                         track = next((t for t in all_tracks[lang] if t.get("ext") in ("vtt", "srv3", "json3")), None)
                         if track and track.get("url"):
                             raw = get(track["url"], browser=True)
-                            caption_lines = [line for line in raw.splitlines()
-                                             if line.strip() and "-->" not in line and
-                                             not re.search(r"^(WEBVTT|Kind:|Language:|NOTE|\\d+)$", line.strip())]
-                            content = clean(" ".join(caption_lines))
+                            # Some social-video extractors expose an HLS playlist as a fake caption URL.
+                            # Never publish playlist directives as a written summary.
+                            if "#EXTM3U" not in raw[:200] and "-->" in raw:
+                                caption_lines = [line for line in raw.splitlines()
+                                                 if line.strip() and "-->" not in line and
+                                                 not re.search(r"^(WEBVTT|Kind:|Language:|NOTE|\d+)$", line.strip())]
+                                content = clean(" ".join(caption_lines))
                     if not content:
-                        content = clean(info.get("description") or info.get("title") or "")
+                        description = clean(info.get("description") or info.get("title") or "")
+                        if description and not description.startswith(("#EXTM3U", "#EXTINF")):
+                            content = description
             except Exception as e:
                 print("RV media transcript:", item.get("source"), str(e)[:140])
 
