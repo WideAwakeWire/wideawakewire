@@ -150,11 +150,19 @@ function render(){if(!DATA)return;
   $("#list").innerHTML='<section class="story"><div class="card"><div class="txt"><h2>Government Records &amp; Disclosures — Source Directory</h2><p class="hl">Open a source to browse the records, disclosures, investigations and documents published by that organization. Government repositories are identified separately from independent watchdog and investigative organizations.</p><form id="govRecordsSearch" class="gov-search"><label for="govRecordsQuery">Search records across all listed sources</label><input id="govRecordsQuery" type="search" placeholder="Enter a name, topic, agency, date or document…" required><button class="play" type="submit">Search records</button></form><div class="gov-source-grid">'+sources.map(x=>'<div class="gov-source"><a class="gov-source-title" href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+' ↗</a><span>'+esc(x[2])+'</span></div>').join("")+'</div><p class="when">Tip: search results may include independent reporting as well as primary records. Check the original publisher, document date and context. Each source opens in a separate window so Wide Awake Wire stays open.</div></div></section>';
   return;
  }
+ // Persistent editorial brief above the RV story list.
+ const brief = DATA.rv_brief;
+ const briefHtml = s.id==="rv" ? (() => {
+   const section=(title,items)=>'<h3>'+title+'</h3>'+(items||[]).map(x=>'<p class="hl">'+esc(x.text)+' <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.source)+' ↗</a></p>').join("");
+   if(!brief) return '<section class="story"><div class="card"><div class="txt"><h2>Daily RV Summary</h2><p>Awaiting editorial review.</p></div></div></section>';
+   const stamp=new Date(brief.updated);
+   return '<section class="story" aria-label="Daily RV Summary"><div class="card"><div class="txt"><h2>Daily RV Summary</h2><p class="when">Editorial update: '+esc(stamp.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short",timeZoneName:undefined}))+' (local time)</p>'+section("Important Developments",brief.developments)+section("Unconfirmed RV claims being circulated",brief.claims)+'<p class="when">'+esc(brief.note||"")+'</p></div></div></section>';
+ })() : "";
  const q=($("#storySearch")?.value||"").trim().toLowerCase();
  const visible=s.groups.filter(g=>!q||[g.headline,g.summary,...(g.sources||[]).map(x=>x.name)].join(" ").toLowerCase().includes(q));
  if(s.id==="rv"&&!q){const featured=g=>/tnt news|militiaman|militia man|frank26|ktfa/i.test([g.headline,...(g.sources||[]).map(x=>x.name)].join(" "));visible.sort((a,b)=>Number(featured(b))-Number(featured(a))||b.latest.localeCompare(a.latest));}
  $("#meta").textContent=visible.length+" of "+s.groups.length+" stories · newest first · times shown in your local time";
- let h="";visible.forEach((g,i)=>{
+ let h=briefHtml;visible.forEach((g,i)=>{
   const pic=g.image?`<img class="pic" src="${esc(g.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
   const hl=(g.summary?`<p class="hl">${esc(g.summary)}</p>`:"")+(g.bullets&&g.bullets.length?`<ul class="bl">${g.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:"");
   const rvFallback="";
