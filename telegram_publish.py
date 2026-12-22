@@ -8,8 +8,8 @@ import html
 NEWS_FILE = "docs/news.json"
 STATE_FILE = "telegram_sent.json"
 
-BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
 ICONS = {
     "usa": "🇺🇸",
@@ -63,6 +63,10 @@ def send_message(message):
 
 
 def main():
+    if not BOT_TOKEN or not CHAT_ID:
+        print("Telegram publishing skipped: bot token or chat ID secret is not configured.")
+        return
+
     news = load_json(NEWS_FILE, {})
     sent = load_json(STATE_FILE, None)
 
@@ -137,8 +141,14 @@ def main():
             f"<i>Wide Awake Wire</i>"
         )
 
-        send_message(message)
+        try:
+            send_message(message)
+        except Exception as error:
+            print("Telegram delivery pending; will retry on a later run:", story["headline"], str(error)[:180])
+            continue
         sent.add(story["key"])
+        with open(STATE_FILE, "w", encoding="utf-8") as f:
+            json.dump(sorted(sent), f, indent=2)
 
         print("Published:", story["headline"])
 
