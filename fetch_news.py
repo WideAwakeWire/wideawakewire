@@ -395,8 +395,8 @@ def rv_written_excerpt(item):
             if existing: item["summary"] = existing
             return
 
-        sentences = [x.strip() for x in re.split(r"(?<=[.!?])\\s+", content) if x.strip()]
-        rv_terms = r"\\b(rv|revaluation|currency|dinar|dong|gcr|nesara|gesara|qfs|exchange|reset|redemption|bond|iraq|iqd|vnd|zim|bank|rate)\\b"
+        sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", content) if x.strip()]
+        rv_terms = r"\b(rv|revaluation|currency|dinar|dong|gcr|nesara|gesara|qfs|exchange|reset|redemption|bond|iraq|iqd|vnd|zim|bank|rate)\b"
         relevant = [x for x in sentences if re.search(rv_terms, x, re.I)]
         chosen = relevant[:5] if relevant else sentences[:3]
         excerpt = lines(" ".join(chosen), 5, 750)
