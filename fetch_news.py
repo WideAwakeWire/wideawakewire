@@ -329,6 +329,9 @@ RANK = {"audio": 0, "video": 0, "yt": 1, "rumble": 1, "x": 2, "tg": 3}
 
 def rv_written_excerpt(item):
     """Build an attributed RV-only digest from captions, transcripts, podcast notes or source descriptions."""
+    def is_hls_manifest(value):
+        # Playlist text can leak through media descriptions or malformed caption tracks.
+        return bool(re.search(r"#EXTM3U|#EXTINF|#EXT-X-(?:VERSION|TARGETDURATION|MEDIA-SEQUENCE|PLAYLIST-TYPE)", value or "", re.I))
     url = item.get("link", "")
     if not url.startswith(("https://", "http://")): return
     existing = item.get("summary", "")
@@ -390,26 +393,27 @@ def rv_written_excerpt(item):
                             raw = get(track["url"], browser=True)
                             # Some social-video extractors expose an HLS playlist as a fake caption URL.
                             # Never publish playlist directives as a written summary.
-                            if "#EXTM3U" not in raw[:200] and "-->" in raw:
+                            if not is_hls_manifest(raw) and "-->" in raw:
                                 caption_lines = [line for line in raw.splitlines()
                                                  if line.strip() and "-->" not in line and
                                                  not re.search(r"^(WEBVTT|Kind:|Language:|NOTE|\d+)$", line.strip())]
                                 content = clean(" ".join(caption_lines))
                     if not content:
                         description = clean(info.get("description") or info.get("title") or "")
-                        if description and not description.startswith(("#EXTM3U", "#EXTINF")):
+                        if description and not is_hls_manifest(description):
                             content = description
             except Exception as e:
                 print("RV media transcript:", item.get("source"), str(e)[:140])
 
         # Fall back to the post/article/podcast page, including its meta description.
         if not content:
-            paras = [p for p in parser.parts if len(p) > 45 and
+            paras = [p for p in parser.parts if len(p) > 45 and not is_hls_manifest(p) and
                      not re.search(r"cookie|subscribe|privacy policy|all rights reserved", p, re.I)]
-            content = " ".join(paras[:20]) or parser.meta
+            content = " ".join(paras[:20]) or (parser.meta if not is_hls_manifest(parser.meta) else "")
 
-        if not content:
-            if existing: item["summary"] = existing
+        if not content or is_hls_manifest(content):
+            if existing and not is_hls_manifest(existing): item["summary"] = existing
+            else: item["summary"] = ""
             return
 
         sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", content) if x.strip()]
