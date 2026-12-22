@@ -100,7 +100,10 @@ function ago(iso){const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000
  return m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"}
 function stamp(iso){return new Date(iso).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
 
+let pendingRender=false;
 function render(){if(!DATA)return;
+ // Keep an open player alive when news refreshes; replacing the list stops playback.
+ if(document.querySelector("#list .emb[data-active]")){pendingRender=true;return;}
  $("#upd").textContent="Updated "+ago(DATA.updated);
  const secs=DATA.sections; if(!secs.find(s=>s.id===cur&&s.enabled))cur=(secs.find(s=>s.enabled)||{}).id;
  $("#tabs").innerHTML=secs.filter(s=>s.enabled).map(s=>`<button role="tab" data-id="${s.id}" aria-selected="${s.id===cur}" ${s.enabled?"":"disabled"}>${esc(s.name)}${s.enabled?"":" (soon)"}</button>`).join("");
@@ -129,10 +132,11 @@ function setTheme(m,save){document.documentElement.dataset.theme=m;if(save)store
 $("#mode").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"bright":"dark",true);
 setTheme(store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"bright"),false);
 pickUI();
-$("#refresh").onclick=load;tick();setInterval(tick,1000);setInterval(load,15*60*1000);setInterval(render,60000);load();
+$("#refresh").onclick=load;tick();setInterval(tick,1000);setInterval(load,15*60*1000);load();
 
 document.addEventListener("click",async e=>{const b=e.target.closest(".share-btn");if(!b)return;const url="https://wideawakewire.github.io/wideawakewire/?section="+encodeURIComponent(b.dataset.shareSection);const title=b.dataset.shareTitle||"Wide Awake Wire";try{if(navigator.share){await navigator.share({title,text:title+" — Wide Awake Wire",url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);const old=b.textContent;b.textContent="✓ Link copied";setTimeout(()=>b.textContent=old,2200);}else{window.prompt("Copy this Wide Awake Wire link:",url);}}catch(err){if(err.name!=="AbortError")console.warn("Share failed",err);}});
 document.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const box=b.nextElementSibling,v=b.dataset.v,t=b.dataset.t;
+ box.dataset.active="true";
  const frame=u=>`<iframe src="${u}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>`;
  if(t==="audio"||t==="video"){const el=document.createElement(t);el.className="med";el.controls=true;el.autoplay=true;el.playsInline=true;el.src=v;box.appendChild(el);}
  else if(t==="rumble"&&/^v[a-z0-9]+$/.test(v))box.innerHTML=frame(`https://rumble.com/embed/${v}/`);
@@ -144,5 +148,5 @@ document.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)re
  else if(t==="x"){const q=document.createElement("blockquote");q.className="twitter-tweet";q.dataset.theme="dark";const a=document.createElement("a");a.href=v;q.appendChild(a);box.appendChild(q);
   if(window.twttr&&twttr.widgets)twttr.widgets.load(box);else{const s=document.createElement("script");s.src="https://platform.twitter.com/widgets.js";s.async=true;document.body.appendChild(s);}}
  const o=document.createElement("div");o.className="note";o.innerHTML=`Not playing? <a href="${esc(b.dataset.o)}" target="_blank" rel="noopener">Open the original post</a>`;box.appendChild(o);
- b.remove();});
+ const close=document.createElement("button");close.className="play";close.type="button";close.textContent="Close player";close.addEventListener("click",()=>{box.replaceChildren();delete box.dataset.active;b.hidden=false;if(pendingRender){pendingRender=false;render();}});box.appendChild(close);b.hidden=true;});
 </script></body></html>
