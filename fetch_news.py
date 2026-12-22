@@ -118,7 +118,11 @@ def discover_feed(site):
     raise RuntimeError("no feed found for " + site)
 
 def feed_job(f):
-    def go(url): return read_feed(f["name"], url, f.get("kind", "alt"), f.get("details", False), f.get("fetch_audio", False), f.get("channel"))
+    def go(url):
+        items = read_feed(f["name"], url, f.get("kind", "alt"), f.get("details", False), f.get("fetch_audio", False), f.get("channel"))
+        if f.get("title_match"):
+            items = [i for i in items if any(k.lower() in i["title"].lower() for k in f["title_match"])]
+        return items
     if f.get("url"):
         try: return go(f["url"])
         except Exception:
