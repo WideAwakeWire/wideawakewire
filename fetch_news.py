@@ -377,6 +377,9 @@ def rv_written_excerpt(item):
                         "socket_timeout": 15, "retries": 1, "extractor_retries": 1}
                 with yt_dlp.YoutubeDL(opts) as y:
                     info = y.extract_info(scan_url, download=False) or {}
+                    # Long-form podcast episodes remain source links, never embedded players.
+                    if (info.get("duration") or 0) > 20 * 60:
+                        item["media"] = None
                     tracks = info.get("subtitles") or {}
                     auto = info.get("automatic_captions") or {}
                     all_tracks = tracks or auto
