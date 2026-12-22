@@ -118,7 +118,7 @@ function render(){if(!DATA)return;
  let h="";visible.forEach((g,i)=>{
   const pic=g.image?`<img class="pic" src="${esc(g.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
   const hl=(g.summary?`<p class="hl">${esc(g.summary)}</p>`:"")+(g.bullets&&g.bullets.length?`<ul class="bl">${g.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:"");
-  const rvFallback=s.id==="rv"&&!g.media&&!g.summary&&!(g.bullets&&g.bullets.length)?`<p class="hl">Written summary not available from this source. <a href="${esc(g.sources[0].link)}" target="_blank" rel="noopener">Read the original report</a>.</p>`:"";
+  const rvFallback="";
   const m=g.media,v=m?(m.src||m.id||m.url||m.post):"";
   const med=!m?"":`<button class="play" data-t="${m.type}" data-v="${esc(v)}" data-o="${esc(g.tg||g.sources[0].link)}">▶ Play here</button><div class="emb"></div>`;
   const top=g.tg||g.sources[0].link;
