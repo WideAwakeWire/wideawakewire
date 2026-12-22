@@ -28,6 +28,7 @@ jobs:
         run: python fetch_news.py
 
       - name: Publish to Telegram
+        continue-on-error: true
         run: python telegram_publish.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
