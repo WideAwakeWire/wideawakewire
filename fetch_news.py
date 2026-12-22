@@ -327,6 +327,24 @@ def words(t): return {w for w in re.findall(r"[a-z0-9']+", t.lower()) if len(w) 
 
 RANK = {"audio": 0, "video": 0, "yt": 1, "rumble": 1, "x": 2, "tg": 3}
 
+def rv_written_excerpt(item):
+    """Use publisher-provided description when a story has no playable media."""
+    if item.get("media") or item.get("summary") or item.get("bullets"): return
+    url = item.get("link", "")
+    if not url.startswith(("https://", "http://")): return
+    try:
+        page = get(url)
+        for tag in re.findall(r"<meta\\b[^>]*>", page, re.I):
+            if not re.search(r'(?:name|property)\\s*=\\s*["\\\'](?:description|og:description|twitter:description)["\\\']', tag, re.I): continue
+            m = re.search(r'content\\s*=\\s*["\\\']([^"\\\']+)', tag, re.I)
+            if m:
+                desc = clean(m.group(1))
+                if len(desc) > 35 and desc.lower() != item["title"].lower():
+                    item["summary"] = lines(desc, 3, 350)
+                    return
+    except Exception as e:
+        print("RV description unavailable:", item.get("source"), e)
+
 def group(items):
     groups = []
     for it in sorted(items, key=lambda x: x["time"]):
@@ -410,6 +428,8 @@ def main():
                          "sources": [{"name": m.get("source", "Summary"), "link": m["link"], "time": when.isoformat(),
                                       "title": m["title"], "kind": "alt", "summary": "", "image": m.get("image", ""),
                                       "bullets": m.get("bullets", []), "media": None, "tg": m.get("tg", "")}]})
+        if s["id"] == "rv":
+            for item in items: rv_written_excerpt(item)
         groups = sorted(group(items) + mine, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
         sections.append({"id": s["id"], "name": s["name"], "enabled": s["enabled"], "groups": groups})
     # The USA section is processed before RV, so add the mixed-channel overflow after collection.
