@@ -59,6 +59,13 @@ nav button{color:var(--ink);font:inherit;font-weight:500;border:1px solid var(--
 nav button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 nav button:disabled{color:var(--mut);cursor:default;background:transparent;border-style:dashed}
 .gov-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:16px 0}
+.gov-source-title{padding:0;border:0;background:transparent;color:var(--blue);font:inherit;font-weight:750;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gov-source-title:hover{filter:brightness(1.2)}
+.gov-new-window{font-size:.86rem;font-weight:650;color:var(--blue);text-decoration:underline}
+.gov-viewer{margin:18px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.gov-viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.gov-viewer iframe{display:block;width:100%;height:min(72vh,850px);min-height:480px;border:0;background:#fff}
+
 .gov-source{display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);text-decoration:none}
 .gov-source:hover{border-color:var(--blue);transform:translateY(-1px)}
 .gov-source span{font-size:.9rem;color:var(--mut);line-height:1.4}
@@ -146,7 +153,7 @@ function render(){if(!DATA)return;
   ];
   const domains=["justice.gov/epstein","vault.fbi.gov","cia.gov/readingroom","foia.gov","archives.gov","nsarchive.gwu.edu","oversight.house.gov","propublica.org","americanoversight.org","muckrock.com"];
   $("#meta").textContent="Official repositories, congressional records and independent public-records organizations · open a source or search across them";
-  $("#list").innerHTML='<section class="story"><div class="card"><div class="txt"><h2>Government Records &amp; Disclosures — Source Directory</h2><p class="hl">Open a source to browse the records, disclosures, investigations and documents published by that organization. Government repositories are identified separately from independent watchdog and investigative organizations.</p><form id="govRecordsSearch" class="gov-search"><label for="govRecordsQuery">Search records across all listed sources</label><input id="govRecordsQuery" type="search" placeholder="Enter a name, topic, agency, date or document…" required><button class="play" type="submit">Search records</button></form><div class="gov-source-grid">'+sources.map((x,i)=>'<a class="gov-source" href="'+esc(x[1])+'"><strong>'+esc(x[0])+'</strong><span>'+esc(x[2])+'</span><small>Open source ↗</small></a>').join("")+'</div><p class="when">Tip: search results may include independent reporting as well as primary records. Check the original publisher, document date and context.</p></div></div></section>';
+  $("#list").innerHTML='<section class="story"><div class="card"><div class="txt"><h2>Government Records &amp; Disclosures — Source Directory</h2><p class="hl">Open a source to browse the records, disclosures, investigations and documents published by that organization. Government repositories are identified separately from independent watchdog and investigative organizations.</p><form id="govRecordsSearch" class="gov-search"><label for="govRecordsQuery">Search records across all listed sources</label><input id="govRecordsQuery" type="search" placeholder="Enter a name, topic, agency, date or document…" required><button class="play" type="submit">Search records</button></form><div class="gov-source-grid">'+sources.map((x,i)=>'<div class="gov-source"><button class="gov-source-title" type="button" data-gov-url="'+esc(x[1])+'">'+esc(x[0])+'</button><span>'+esc(x[2])+'</span><a class="gov-new-window" href="'+esc(x[1])+'" target="_blank" rel="noopener">Open in a new window ↗</a></div>').join("")+'</div><p class="when">Tip: search results may include independent reporting as well as primary records. Check the original publisher, document date and context.</p><div id="govSourceViewer" class="gov-viewer" hidden><div class="gov-viewer-bar"><strong id="govViewerTitle">Source viewer</strong><button type="button" id="govViewerClose" class="play">← Back to Wide Awake Wire</button></div><iframe id="govViewerFrame" title="Government records source" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="when">If this organization blocks in-app display, use its “Open in a new window” link above. Wide Awake Wire remains open here.</p></div></div></div></section>';
   return;
  }
  const q=($("#storySearch")?.value||"").trim().toLowerCase();
@@ -166,6 +173,11 @@ function render(){if(!DATA)return;
   if((i+1)%8===0)h+='<aside class="ad">Ad space</aside>'});
  $("#list").innerHTML=h||'<p class="empty">No stories yet in this section.</p>'}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){cur=b.dataset.id;store.set("tab",cur);render()}};
+document.addEventListener("click",e=>{
+ const source=e.target.closest(".gov-source-title");
+ if(source){const viewer=document.getElementById("govSourceViewer"),frame=document.getElementById("govViewerFrame");if(!viewer||!frame)return;document.getElementById("govViewerTitle").textContent=source.textContent;frame.src=source.dataset.govUrl;viewer.hidden=false;viewer.scrollIntoView({behavior:"smooth",block:"start"});return;}
+ if(e.target.closest("#govViewerClose")){const viewer=document.getElementById("govSourceViewer"),frame=document.getElementById("govViewerFrame");if(viewer)viewer.hidden=true;if(frame)frame.src="about:blank";}
+});
 document.addEventListener("submit",e=>{if(e.target.id!=="govRecordsSearch")return;e.preventDefault();const q=(document.getElementById("govRecordsQuery")?.value||"").trim();if(!q)return;const sites=["justice.gov/epstein","vault.fbi.gov","cia.gov/readingroom","foia.gov","archives.gov","nsarchive.gwu.edu","oversight.house.gov","propublica.org","americanoversight.org","muckrock.com"];const query=q+" ("+sites.map(d=>"site:"+d).join(" OR ")+")";location.href="https://www.google.com/search?q="+encodeURIComponent(query);});
 $("#storySearch").oninput=()=>render();
 let loadingNews=false;async function load(){if(loadingNews)return;loadingNews=true;const b=$("#refresh");if(b){b.disabled=true;b.textContent="Refreshing…"}try{const response=await fetch("./news.json?refresh="+Date.now(),{cache:"reload",headers:{"Cache-Control":"no-cache"}});if(!response.ok)throw new Error("HTTP "+response.status);const fresh=await response.json();if(!fresh.updated)throw new Error("Missing update timestamp");DATA=fresh;render();if(b)b.textContent="✓ Updated"}catch(e){$("#upd").textContent="Refresh failed · "+(e.message||"try again");if(b)b.textContent="↻ Try again"}finally{loadingNews=false;if(b){b.disabled=false;setTimeout(()=>{if(b.textContent==="✓ Updated")b.textContent="↻ Refresh"},2500)}}}
