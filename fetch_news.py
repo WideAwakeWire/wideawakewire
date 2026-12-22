@@ -119,7 +119,7 @@ def discover_feed(site):
 
 def feed_job(f):
     def go(url):
-        items = read_feed(f["name"], url, f.get("kind", "alt"), f.get("details", False), f.get("fetch_audio", False), f.get("channel"))
+        items = read_feed(f["name"], url, f.get("kind", "alt"), f.get("details", True), f.get("fetch_audio", False), f.get("channel"))
         if f.get("title_match"):
             items = [i for i in items if any(k.lower() in i["title"].lower() for k in f["title_match"])]
         return items
