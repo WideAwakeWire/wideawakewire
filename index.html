@@ -20,6 +20,15 @@
 :root{--bg:#F1F4F8;--ink:#12202F;--mut:#5B6B7D;--line:#D5DDE6;--blue:#2457E6;--red:#D92D20;--paper:#fff;--head:#12202F;--link:#2457E6;--notice:#FFF1C9;--notice-line:#E8D18A;--notice-ink:#12202F}
 :root[data-theme=dark]{--bg:#0B1420;--ink:#E8EEF5;--mut:#9FB0C3;--line:#2A3B50;--paper:#152231;--link:#8FB2FF;--notice:#3A3115;--notice-line:#6B5A22;--notice-ink:#F3E3A8}
 *{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-width:0}
+header,main,footer{min-width:0;max-width:100%}
+main{width:100%;overflow-x:clip}
+nav{width:100%;min-width:0;max-width:100%;flex-wrap:wrap}
+nav button{max-width:100%;white-space:normal}
+.story,.card,.card .txt,.src,.src span{min-width:0;max-width:100%}
+.src span{overflow-wrap:anywhere;word-break:break-word}
+img,video,iframe{max-width:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
 a{color:inherit}
 header{background:var(--head);color:#fff;padding:14px 20px 10px}
