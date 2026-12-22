@@ -328,29 +328,58 @@ def words(t): return {w for w in re.findall(r"[a-z0-9']+", t.lower()) if len(w) 
 RANK = {"audio": 0, "video": 0, "yt": 1, "rumble": 1, "x": 2, "tg": 3}
 
 def rv_written_excerpt(item):
-    """Use a publisher's description when a story has no media or excerpt."""
-    if item.get("media") or item.get("summary") or item.get("bullets"): return
+    """Extract a short attributed digest from accessible article text or video captions."""
+    if item.get("summary") or item.get("bullets"): return
     url = item.get("link", "")
     if not url.startswith(("https://", "http://")): return
     try:
         from html.parser import HTMLParser
-        class Description(HTMLParser):
+        class Article(HTMLParser):
             def __init__(self):
                 super().__init__()
-                self.value = ""
+                self.skip = 0; self.p = False; self.parts = []; self.buf = []; self.meta = ""
             def handle_starttag(self, tag, attrs):
-                if tag != "meta" or self.value: return
-                attrs = dict(attrs)
-                name = (attrs.get("name") or attrs.get("property") or "").lower()
-                if name in ("description", "og:description", "twitter:description"):
-                    desc = clean(attrs.get("content", ""))
-                    if len(desc) > 35 and desc.lower() != item["title"].lower():
-                        self.value = lines(desc, 3, 350)
-        parser = Description()
-        parser.feed(get(url))
-        if parser.value: item["summary"] = parser.value
+                if tag in ("script", "style", "nav", "footer", "header"): self.skip += 1
+                if self.skip: return
+                if tag == "p": self.p = True; self.buf = []
+                if tag == "meta":
+                    a = dict(attrs)
+                    if (a.get("name") or a.get("property") or "").lower() in ("description", "og:description", "twitter:description"):
+                        self.meta = self.meta or clean(a.get("content", ""))
+            def handle_endtag(self, tag):
+                if tag in ("script", "style", "nav", "footer", "header"):
+                    self.skip = max(0, self.skip-1); return
+                if tag == "p" and self.p:
+                    self.parts.append(clean(" ".join(self.buf))); self.p = False
+            def handle_data(self, data):
+                if self.p and not self.skip: self.buf.append(data)
+        content = ""
+        if item.get("media") or embed_for(url):
+            try:
+                import yt_dlp
+                with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "skip_download": True, "socket_timeout": 12, "retries": 1}) as y:
+                    info = y.extract_info(url, download=False) or {}
+                    tracks = info.get("subtitles") or info.get("automatic_captions") or {}
+                    lang = next((k for k in tracks if k == "en" or k.startswith("en-")), None)
+                    if lang:
+                        track = next((t for t in tracks[lang] if t.get("ext") == "vtt"), None)
+                        if track and track.get("url"):
+                            raw = get(track["url"], browser=True)
+                            content = clean(" ".join(line for line in raw.splitlines() if line and not re.search(r"WEBVTT|-->|^\\d+$|^Kind:|^Language:|^NOTE", line)))
+                    if not content: content = clean(info.get("description") or "")
+            except Exception as e: print("RV captions:", item.get("source"), str(e)[:120])
+        if not content:
+            parser = Article()
+            parser.feed(get(url))
+            paras = [p for p in parser.parts if len(p) > 65 and not re.search(r"cookie|subscribe|privacy policy|all rights reserved", p, re.I)]
+            content = " ".join(paras[:12]) or parser.meta
+        if content:
+            sentences = re.split(r"(?<=[.!?])\\s+", content)
+            relevant = [p for p in sentences if re.search(r"\\b(rv|revaluation|currency|dinar|dong|gcr|nesara|gesara|qfs|exchange|reset|redemption|financial|bank)\\b", p, re.I)]
+            excerpt = lines(" ".join(relevant[:3] or sentences[:2]), 3, 500)
+            if excerpt and excerpt.lower() != item["title"].lower(): item["summary"] = excerpt
     except Exception as e:
-        print("RV description unavailable:", item.get("source"), e)
+        print("RV source scan:", item.get("source"), str(e)[:120])
 
 def group(items):
     groups = []
