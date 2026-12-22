@@ -58,6 +58,18 @@ nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 nav button{color:var(--ink);font:inherit;font-weight:500;border:1px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:6px;cursor:pointer}
 nav button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 nav button:disabled{color:var(--mut);cursor:default;background:transparent;border-style:dashed}
+.gov-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:16px 0}
+.gov-source-title{display:inline-block;color:var(--blue);font:inherit;font-weight:750;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.gov-source{display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);text-decoration:none}
+.gov-source:hover{border-color:var(--blue);transform:translateY(-1px)}
+.gov-source span{font-size:.9rem;color:var(--mut);line-height:1.4}
+.gov-source small{color:var(--blue);font-weight:600}
+.gov-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:9px}
+.gov-search label{grid-column:1/-1;font-weight:650}
+.gov-search input{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit}
+.gov-search button{white-space:nowrap}
+@media(max-width:560px){.gov-search{grid-template-columns:1fr}.gov-search button{width:100%}}
+
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .header-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}.telegram-link{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:7px;background:#229ED9;color:#fff;text-decoration:none;font:600 13px system-ui;white-space:nowrap}.telegram-link:hover{filter:brightness(1.08)}.debtclock-link{cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 12px;border:3px ridge #9b9b91;border-radius:8px;background:linear-gradient(#fffef5,#d9d8cc 48%,#f8f7ed);box-shadow:0 1px 4px #0008,inset 0 1px 0 #fff;color:#174b24;text-decoration:none;font:800 14px Georgia,serif;white-space:nowrap;text-shadow:0 1px #fff}.debtclock-link:hover{filter:brightness(1.08);transform:translateY(-1px)}.debtclock-seal{display:grid;place-items:center;width:23px;height:23px;border:2px solid #6e6a45;border-radius:50%;background:radial-gradient(circle,#e8dfad,#a89b61);color:#193f25;font:700 12px Georgia,serif;box-shadow:inset 0 0 0 2px #f5edc9}.debtclock-org{color:#174b24}.whitehouse-link{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 12px;border:1px solid #8b9bad;border-radius:8px;background:linear-gradient(#f7f9fc,#dce4ed);box-shadow:0 1px 4px #0006;color:#19324b;text-decoration:none;font:700 14px system-ui;white-space:nowrap}.whitehouse-link:hover{filter:brightness(1.06);transform:translateY(-1px)}.spaceforce-link{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 12px;border:1px solid #71839a;border-radius:8px;background:linear-gradient(#26394f,#14243a);box-shadow:0 1px 4px #0007;color:#fff;text-decoration:none;font:700 14px system-ui;white-space:nowrap}.spaceforce-link:hover{filter:brightness(1.14);transform:translateY(-1px)}.spaceforce-mark{display:grid;place-items:center;width:23px;height:23px;border:1px solid #a9c4e5;border-radius:50%;color:#d7e9ff;font-size:17px}.refresh{font:600 13px system-ui;color:#fff;background:#34465d;border:1px solid #60738c;border-radius:7px;padding:7px 10px;cursor:pointer}.mode{font:inherit;font-size:13px;color:#fff;background:transparent;border:1px solid #4a5d75;border-radius:6px;padding:5px 10px;cursor:pointer}
 .meta{color:var(--mut);font-size:13px;margin-bottom:10px}.searchbar{display:flex;gap:8px;margin:10px 0 14px}.searchbar input{width:100%;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit}.searchbar input:focus{outline:2px solid var(--link);outline-offset:1px}
@@ -120,6 +132,24 @@ function render(){if(!DATA)return;
  const line=all.map(g=>`<a href="${esc(g.sources[0].link)}" target="_blank" rel="noopener">${esc(g.headline)}</a>`).join("");
  $("#track").innerHTML=line?line+line:"Waiting for the first update…";
  const s=secs.find(x=>x.id===cur); if(!s){$("#list").innerHTML='<p class="empty">No news yet. Run the update once (see README).</p>';return}
+ if(s.id==="investigations"){
+  const sources=[
+   ["DOJ — Epstein Library","https://www.justice.gov/epstein","U.S. Department of Justice disclosures, court records and released files"],
+   ["FBI Records — The Vault","https://vault.fbi.gov/","Declassified FBI files and records"],
+   ["CIA — FOIA Reading Room","https://www.cia.gov/readingroom/","Declassified CIA records and historical documents"],
+   ["FOIA.gov","https://www.foia.gov/","Federal agency FOIA request and information portal"],
+   ["National Archives","https://www.archives.gov/research","U.S. federal records, historical documents and research collections"],
+   ["National Security Archive","https://nsarchive.gwu.edu/","Declassified documents and curated government-record collections"],
+   ["House Oversight Committee","https://oversight.house.gov/","Committee investigations, hearings, letters and released documents"],
+   ["ProPublica Investigations","https://www.propublica.org/","Investigative reporting and linked source documents"],
+   ["American Oversight","https://americanoversight.org/","Government accountability investigations and obtained public records"],
+   ["MuckRock","https://www.muckrock.com/","Public-records requests, responses and released documents"]
+  ];
+  const domains=["justice.gov/epstein","vault.fbi.gov","cia.gov/readingroom","foia.gov","archives.gov","nsarchive.gwu.edu","oversight.house.gov","propublica.org","americanoversight.org","muckrock.com"];
+  $("#meta").textContent="Official repositories, congressional records and independent public-records organizations · open a source or search across them";
+  $("#list").innerHTML='<section class="story"><div class="card"><div class="txt"><h2>Government Records &amp; Disclosures — Source Directory</h2><p class="hl">Open a source to browse the records, disclosures, investigations and documents published by that organization. Government repositories are identified separately from independent watchdog and investigative organizations.</p><form id="govRecordsSearch" class="gov-search"><label for="govRecordsQuery">Search records across all listed sources</label><input id="govRecordsQuery" type="search" placeholder="Enter a name, topic, agency, date or document…" required><button class="play" type="submit">Search records</button></form><div class="gov-source-grid">'+sources.map(x=>'<div class="gov-source"><a class="gov-source-title" href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+' ↗</a><span>'+esc(x[2])+'</span></div>').join("")+'</div><p class="when">Tip: search results may include independent reporting as well as primary records. Check the original publisher, document date and context. Each source opens in a separate window so Wide Awake Wire stays open.</div></div></section>';
+  return;
+ }
  const q=($("#storySearch")?.value||"").trim().toLowerCase();
  const visible=s.groups.filter(g=>!q||[g.headline,g.summary,...(g.sources||[]).map(x=>x.name)].join(" ").toLowerCase().includes(q));
  if(s.id==="rv"&&!q){const featured=g=>/tnt news|militiaman|militia man|frank26|ktfa/i.test([g.headline,...(g.sources||[]).map(x=>x.name)].join(" "));visible.sort((a,b)=>Number(featured(b))-Number(featured(a))||b.latest.localeCompare(a.latest));}
@@ -137,6 +167,7 @@ function render(){if(!DATA)return;
   if((i+1)%8===0)h+='<aside class="ad">Ad space</aside>'});
  $("#list").innerHTML=h||'<p class="empty">No stories yet in this section.</p>'}
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){cur=b.dataset.id;store.set("tab",cur);render()}};
+document.addEventListener("submit",e=>{if(e.target.id!=="govRecordsSearch")return;e.preventDefault();const q=(document.getElementById("govRecordsQuery")?.value||"").trim();if(!q)return;const sites=["justice.gov/epstein","vault.fbi.gov","cia.gov/readingroom","foia.gov","archives.gov","nsarchive.gwu.edu","oversight.house.gov","propublica.org","americanoversight.org","muckrock.com"];const query=q+" ("+sites.map(d=>"site:"+d).join(" OR ")+")";location.href="https://www.google.com/search?q="+encodeURIComponent(query);});
 $("#storySearch").oninput=()=>render();
 let loadingNews=false;async function load(){if(loadingNews)return;loadingNews=true;const b=$("#refresh");if(b){b.disabled=true;b.textContent="Refreshing…"}try{const response=await fetch("./news.json?refresh="+Date.now(),{cache:"reload",headers:{"Cache-Control":"no-cache"}});if(!response.ok)throw new Error("HTTP "+response.status);const fresh=await response.json();if(!fresh.updated)throw new Error("Missing update timestamp");DATA=fresh;render();if(b)b.textContent="✓ Updated"}catch(e){$("#upd").textContent="Refresh failed · "+(e.message||"try again");if(b)b.textContent="↻ Try again"}finally{loadingNews=false;if(b){b.disabled=false;setTimeout(()=>{if(b.textContent==="✓ Updated")b.textContent="↻ Refresh"},2500)}}}
 function setTheme(m,save){document.documentElement.dataset.theme=m;if(save)store.set("theme",m);$("#mode").textContent=m==="dark"?"☀ Bright mode":"☾ Dark mode"}
