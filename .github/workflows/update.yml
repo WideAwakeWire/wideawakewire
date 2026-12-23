@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "feeds.json"
+      - "my_summaries.json"
+      - "rv_daily_summary.json"
+      - "fetch_news.py"
+      - "telegram_publish.py"
 
 concurrency:
   group: wideawakewire-news-update
