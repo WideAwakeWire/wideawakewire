@@ -372,6 +372,13 @@ def rv_written_excerpt(item):
     if not url.startswith(("https://", "http://")): return
     existing = item.get("summary", "")
     media = item.get("media") or {}
+    # Do not invoke yt-dlp on X status pages or Telegram post pages. Those are
+    # discovery/source links, not directly extractable media, and can stall every
+    # 15-minute collection cycle behind login/bot checks. Extract only known media hosts.
+    extractable_types = {"video", "audio", "yt", "rumble", "bitchute", "brighteon"}
+    url_embed = embed_for(url)
+    if media.get("type") not in extractable_types and (not url_embed or url_embed.get("type") not in extractable_types):
+        return
     media_url = media.get("src", "") if media.get("type") in ("video", "audio") else ""
     scan_url = media_url if media_url.startswith(("https://", "http://")) else url
     try:
