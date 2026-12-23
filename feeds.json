@@ -541,6 +541,32 @@
           "access_status": "public URL; current access not verified",
           "collector_status": "reference-only; verify before use"
         }
+      ],
+      "official_reference_sources": [
+        {
+          "name": "Central Bank of Iraq — official news",
+          "url": "https://cbi.iq/news",
+          "platform": "Official government website",
+          "role": "Primary source for Iraqi monetary, banking and currency policy statements",
+          "monitoring_mode": "manual/agent verification; not an automated RSS feed",
+          "access_status": "public"
+        },
+        {
+          "name": "Central Bank of Iraq — press releases",
+          "url": "https://cbi.iq/news/section/71",
+          "platform": "Official government website",
+          "role": "Primary source for CBI press releases and banking notices",
+          "monitoring_mode": "manual/agent verification; not an automated RSS feed",
+          "access_status": "public"
+        },
+        {
+          "name": "Central Bank of Iraq — official YouTube",
+          "url": "https://www.youtube.com/@cbiiraq",
+          "platform": "Official YouTube channel",
+          "role": "Primary video source for CBI statements and public briefings",
+          "monitoring_mode": "manual/agent verification; transcript extraction subject to platform access",
+          "access_status": "public channel; individual media access varies"
+        }
       ]
     },
     {
