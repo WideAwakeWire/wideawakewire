@@ -517,12 +517,13 @@ def main():
         for m in manual:
             when = to_dt(m["date"])
             if m.get("section") != s["id"] or not when or now - when > timedelta(days=m.get("keep_days", 14)): continue
+            manual_sources = m.get("sources") or [{"name": m.get("source", "Summary"), "link": m["link"]}]
             mine.append({"headline": m["title"], "time": when.isoformat(), "latest": when.isoformat(), "big": False,
-                         "summary": "", "image": m.get("image", ""), "bullets": m.get("bullets", []),
+                         "summary": m.get("summary", ""), "image": m.get("image", ""), "bullets": m.get("bullets", []),
                          "media": None, "tg": m.get("tg", ""),
-                         "sources": [{"name": m.get("source", "Summary"), "link": m["link"], "time": when.isoformat(),
-                                      "title": m["title"], "kind": "alt", "summary": "", "image": m.get("image", ""),
-                                      "bullets": m.get("bullets", []), "media": None, "tg": m.get("tg", "")}]})
+                         "sources": [{"name": src.get("name", "Summary"), "link": src.get("link", m["link"]), "time": when.isoformat(),
+                                      "title": m["title"], "kind": "alt", "summary": m.get("summary", ""), "image": m.get("image", ""),
+                                      "bullets": m.get("bullets", []), "media": None, "tg": m.get("tg", "")} for src in manual_sources]})
         if s["id"] == "rv":
             for item in items: rv_written_excerpt(item)
         groups = sorted(group(items) + mine, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
