@@ -227,6 +227,10 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False):
             oldest = dt if oldest is None or (dt and dt < oldest) else oldest
             msg = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, re.S)
             tg = "https://t.me/" + post.group(1)
+            # WAW Telegram is a destination, not an incoming-news source. Keep only
+            # genuinely forwarded third-party tips; never ingest WAW-authored posts.
+            if chan.lower() in {"breaking911_911", "breaking911911"} and not re.search(r"tgme_widget_message_forwarded_from", block):
+                continue
             if not topics:                              # plain channel: include text, video and audio posts
                 body = clean(msg.group(1)) if msg else ""
                 pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
