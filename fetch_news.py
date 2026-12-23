@@ -374,10 +374,12 @@ def rv_written_excerpt(item):
     media = item.get("media") or {}
     # Do not invoke yt-dlp on X status pages or Telegram post pages. Those are
     # discovery/source links, not directly extractable media, and can stall every
-    # 15-minute collection cycle behind login/bot checks. Extract only known media hosts.
-    extractable_types = {"video", "audio", "yt", "rumble", "bitchute", "brighteon"}
+    # 15-minute collection cycle behind login/bot checks. Keep normal article-page
+    # extraction enabled; skip only unsupported social post wrappers without a file URL.
     url_embed = embed_for(url)
-    if media.get("type") not in extractable_types and (not url_embed or url_embed.get("type") not in extractable_types):
+    if media.get("type") in {"x", "tg", "tiktok"} and not media.get("src"):
+        return
+    if url_embed and url_embed.get("type") in {"x", "tiktok"} and not (media.get("src") or media.get("type") in {"video", "audio"}):
         return
     media_url = media.get("src", "") if media.get("type") in ("video", "audio") else ""
     scan_url = media_url if media_url.startswith(("https://", "http://")) else url
