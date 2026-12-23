@@ -329,7 +329,8 @@
         "kalehalen",
         "debbiedubois222",
         "originalmarkz",
-        "BatDudeUpdates"
+        "BatDudeUpdates",
+        "stacyj722"
       ],
       "feeds": [
         {
@@ -474,7 +475,73 @@
           "pages": 30
         }
       ],
-      "bruce_archive": "https://bigcalluniverse.com/callarchive/"
+      "bruce_archive": "https://bigcalluniverse.com/callarchive/",
+      "media_sources": [
+        {
+          "name": "User-supplied Telegram invite channel — MarkZ clips and Bruce's Big Call",
+          "url": "https://t.me/+Ce3Zhmy_l8czYWEx",
+          "platform": "Telegram invite link",
+          "purpose": "Additional discovery and cross-check source for MarkZ video/voice clips and Bruce's Big Call recordings, transcripts and RV highlights",
+          "access_status": "invite-required; membership/access not verified",
+          "collector_status": "reference-only; do not claim scanned without authorized access"
+        },
+        {
+          "name": "Bruce's Big Call MP3 — DailyRvXrpMain",
+          "url": "https://t.me/DailyRvXrpMain/58096",
+          "platform": "Telegram message",
+          "purpose": "User-supplied MP3 reference; compare against other copies before summary/publication",
+          "access_status": "public message link; media retrieval not yet verified",
+          "collector_status": "reference-only; deduplicate by recording"
+        },
+        {
+          "name": "Bruce's Big Call MP3 — private Telegram channel copy",
+          "url": "https://t.me/c/1933871342/1125357",
+          "platform": "Telegram private-channel message",
+          "purpose": "Possible duplicate of DailyRvXrpMain/58096; compare only if authorized access exists",
+          "access_status": "private-channel access required",
+          "collector_status": "reference-only; no access claim"
+        },
+        {
+          "name": "MarkZ clip — BatDudeUpdates X",
+          "url": "https://x.com/BatDudeUpdates",
+          "platform": "X",
+          "purpose": "Enumerate individual MarkZ video/voice clips and cross-check reposts",
+          "access_status": "public profile; per-post access may vary",
+          "collector_status": "monitored separately through configured X source"
+        },
+        {
+          "name": "MarkZ clip — Telegram reference 1",
+          "url": "https://t.me/c/1553385444/115456",
+          "platform": "Telegram private-channel message",
+          "purpose": "User-supplied MarkZ clip reference",
+          "access_status": "private-channel access required",
+          "collector_status": "reference-only; no access claim"
+        },
+        {
+          "name": "MarkZ clip — Telegram reference 2",
+          "url": "https://t.me/c/1896793514/179355",
+          "platform": "Telegram private-channel message",
+          "purpose": "User-supplied MarkZ clip reference",
+          "access_status": "private-channel access required",
+          "collector_status": "reference-only; no access claim"
+        },
+        {
+          "name": "MarkZ clip — Telegram reference 3",
+          "url": "https://t.me/c/1896793514/179354",
+          "platform": "Telegram private-channel message",
+          "purpose": "User-supplied MarkZ clip reference",
+          "access_status": "private-channel access required",
+          "collector_status": "reference-only; no access claim"
+        },
+        {
+          "name": "BatDudeUpdates video archive",
+          "url": "https://www.24vids.com/channel/batdudeupdates",
+          "platform": "Public video archive",
+          "purpose": "Secondary route for individually reviewing MarkZ clips",
+          "access_status": "public URL; current access not verified",
+          "collector_status": "reference-only; verify before use"
+        }
+      ]
     },
     {
       "id": "investigations",
