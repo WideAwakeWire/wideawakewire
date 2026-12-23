@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads feeds.json, collects headlines, groups matching stories, writes docs/news.json.
 Needs nothing installed. Stores only headline + source + time + link (no copied articles)."""
-import json, re, html, os, shutil, subprocess, urllib.request, urllib.parse
+import json, re, html, os, shutil, subprocess, urllib.request, urllib.parse, concurrent.futures
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
@@ -542,15 +542,26 @@ def main():
                          now - keep, route_unmatched=mixed)))
         for h in s.get("x_accounts", []):
             jobs.append(("X @" + h, lambda h=h: read_x(h, topics)))
-        for label, job in jobs:
+        def run_source_job(pair):
+            label, job = pair
             try:
-                got = [i for i in job() if now - keep < i["time"] <= now + timedelta(minutes=5)]
+                return label, job(), None
+            except Exception as error:
+                return label, [], error
+
+        # Independent feeds and public channels are fetched concurrently so a slow
+        # X/Telegram endpoint does not hold the entire 15-minute newsroom cycle.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
+            for label, raw_items, error in executor.map(run_source_job, jobs):
+                if error:
+                    print(f"FAIL {s['id']}/{label}: {error}")
+                    continue
+                got = [i for i in raw_items if now - keep < i["time"] <= now + timedelta(minutes=5)]
                 if s["id"] == "rv":
                     routed_to_usa.extend(i for i in got if i.get("route_section") == "usa")
                     got = [i for i in got if i.get("route_section") != "usa"]
-                items += got; print(f"ok   {s['id']}/{label}: {len(got)}")
-            except Exception as e:
-                print(f"FAIL {s['id']}/{label}: {e}")
+                items += got
+                print(f"ok   {s['id']}/{label}: {len(got)}")
         if s.get("bruce_notes"):
             try: add_bruce_notes(items, s["bruce_notes"])
             except Exception as e: print("FAIL notes:", e)
