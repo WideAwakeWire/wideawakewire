@@ -192,17 +192,16 @@ def read_bruce_archive(url, cutoff):
     """Read the official Big Call Universe replay archive and index recent original replay links."""
     page = get(url, browser=True)
     out = []
-    for m in re.finditer(r'<a\\b[^>]*href=["\\']([^"\\']*fccdl\\.in[^"\\']*)["\\'][^>]*>(.*?)</a>', page, re.I | re.S):
+    for m in re.finditer(r'<a\b[^>]*href=["\']([^"\']*fccdl\.in[^"\']*)["\'][^>]*>(.*?)</a>', page, re.I | re.S):
         before = clean(page[max(0, m.start() - 220):m.start()])
         context = before[-100:] + " " + clean(m.group(2))
-        d = re.search(r'\\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+(\\d{1,2})\\s+(20\\d{2})\\s+Replay\\b', context, re.I)
+        d = re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})\s+(20\d{2})\s+Replay\b', context, re.I)
         if not d:
             continue
         try:
-            month = MONTHS[d.group(1).lower() + ("uary" if d.group(1).lower() == "jan" else "ruary" if d.group(1).lower() == "feb" else "ch" if d.group(1).lower() == "mar" else "il" if d.group(1).lower() == "apr" else "" )] if False else datetime.strptime(d.group(1)[:3] + " " + d.group(2) + " " + d.group(3), "%b %d %Y").month
-            day = datetime.strptime(d.group(1)[:3] + " " + d.group(2) + " " + d.group(3), "%b %d %Y").day
-            year = int(d.group(3))
-            when = datetime(year, month, day, 21, 0, tzinfo=timezone(timedelta(hours=-5))).astimezone(timezone.utc)
+            call_day = datetime.strptime(d.group(1)[:3] + " " + d.group(2) + " " + d.group(3), "%b %d %Y")
+            when = datetime(call_day.year, call_day.month, call_day.day, 21, 0,
+                            tzinfo=timezone(timedelta(hours=-5))).astimezone(timezone.utc)
         except ValueError:
             continue
         if when < cutoff:
