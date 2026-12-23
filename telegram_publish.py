@@ -109,7 +109,9 @@ def main():
                 "icon": icon,
                 "headline": headline,
                 "source": ", ".join(source_names[:3]),
-                "link": link
+                "link": link,
+                "summary": group.get("summary", ""),
+                "sources": sources[:4]
             })
 
     if sent is None:
@@ -135,10 +137,13 @@ def main():
             f"{story['icon']} <b>{html.escape(story['category'].upper())}</b>\n"
             f"━━━━━━━━━━━━━━\n\n"
             f"<b>{html.escape(story['headline'])}</b>\n\n"
-            f"📰 Source: {html.escape(story['source'])}\n\n"
-            f"🔗 <a href=\"{html.escape(story['link'], quote=True)}\">"
-            f"READ FULL STORY</a>\n\n"
-            f"<i>Wide Awake Wire</i>"
+            f"{html.escape(story.get('summary', '')[:850])}\n\n"
+            f"📰 Source: {html.escape(story['source'])}\n"
+            + "\n".join(
+                f"🔗 <a href=\"{html.escape(s.get('link', ''), quote=True)}\">{html.escape(s.get('name', 'Source'))}</a>"
+                for s in story.get('sources', [])[:4] if s.get('link')
+            )
+            + f"\n\n<i>Wide Awake Wire</i>"
         )
 
         try:
