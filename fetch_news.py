@@ -188,6 +188,33 @@ def build_item(topic, body, hay, when, source, link, image, media, tg):
         if re.search(r"(?:x|twitter|rumble|tiktok)\.com", link): item["key"] = "link:" + link.split("?")[0]
     return item
 
+def read_bruce_archive(url, cutoff):
+    """Read the official Big Call Universe replay archive and index recent original replay links."""
+    page = get(url, browser=True)
+    out = []
+    for m in re.finditer(r'<a\\b[^>]*href=["\\']([^"\\']*fccdl\\.in[^"\\']*)["\\'][^>]*>(.*?)</a>', page, re.I | re.S):
+        before = clean(page[max(0, m.start() - 220):m.start()])
+        context = before[-100:] + " " + clean(m.group(2))
+        d = re.search(r'\\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\s+(\\d{1,2})\\s+(20\\d{2})\\s+Replay\\b', context, re.I)
+        if not d:
+            continue
+        try:
+            month = MONTHS[d.group(1).lower() + ("uary" if d.group(1).lower() == "jan" else "ruary" if d.group(1).lower() == "feb" else "ch" if d.group(1).lower() == "mar" else "il" if d.group(1).lower() == "apr" else "" )] if False else datetime.strptime(d.group(1)[:3] + " " + d.group(2) + " " + d.group(3), "%b %d %Y").month
+            day = datetime.strptime(d.group(1)[:3] + " " + d.group(2) + " " + d.group(3), "%b %d %Y").day
+            year = int(d.group(3))
+            when = datetime(year, month, day, 21, 0, tzinfo=timezone(timedelta(hours=-5))).astimezone(timezone.utc)
+        except ValueError:
+            continue
+        if when < cutoff:
+            continue
+        link = urllib.parse.urljoin(url, html.unescape(m.group(1)))
+        out.append({"title": "Bruce's Big Call Replay — " + pretty_day(when),
+                    "source": "Big Call Universe — official replay archive",
+                    "link": link, "time": when, "kind": "alt",
+                    "summary": "Original replay link listed in Bruce's official Call Archive. See the WAW call summary for attributed RV-related claims and verification status.",
+                    "media": embed_for(link), "image": "", "tg": ""})
+    return out
+
 def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False):
     """Telegram public channel preview. With topics: keep only posts about them (one item per post)."""
     out, url = [], f"https://t.me/s/{chan}"
@@ -492,6 +519,8 @@ def main():
         keep = timedelta(hours=s.get("keep_hours", 36))
         topics = s.get("topics", [])
         jobs = [(f["name"], lambda f=f: feed_job(f)) for f in s["feeds"]]
+        if s.get("bruce_archive"):
+            jobs.append(("Big Call Universe official archive", lambda u=s["bruce_archive"]: read_bruce_archive(u, now - keep)))
         for c in s["telegram"]:
             c = {"name": c} if isinstance(c, str) else c
             is_mixed_rv_channel = s["id"] == "rv" and c["name"] == "DailyRvXrpMain"
