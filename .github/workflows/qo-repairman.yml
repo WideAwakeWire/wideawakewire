@@ -7,7 +7,7 @@ on:
       - '.github/workflows/qo-repairman.yml'
       - 'docs/index.html'
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/30 * * * *"
       timezone: "America/New_York"
   workflow_run:
     workflows: ["Update news"]
