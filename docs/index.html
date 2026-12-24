@@ -234,7 +234,7 @@ $("#mediaWindowClose").addEventListener("click",closeMediaWindow);
 $("#mediaWindow").addEventListener("click",e=>{if(e.target.matches("[data-media-close]"))closeMediaWindow();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#mediaWindow").hidden)closeMediaWindow();});
 document.addEventListener("click",e=>{
- const b=e.target.closest(".play");if(!b)return;
+ const b=e.target.closest(".play[data-t]");if(!b)return;
  const w=$("#mediaWindow"),content=$("#mediaWindowContent"),v=b.dataset.v,t=b.dataset.t;
  mediaReturnFocus=b;
  const storyTitle=b.closest("article")?.querySelector("h2")?.textContent?.trim()||"Wide Awake Wire · Media";
