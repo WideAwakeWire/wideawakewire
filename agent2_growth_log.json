@@ -1,6 +1,6 @@
 {
   "project": "Wide Awake Wire",
-  "updated_at": "2026-12-24T16:00:00-05:00",
+  "updated_at": "2026-12-24T16:45:00-05:00",
   "budget_usd": 0,
   "operating_rules": {
     "publish_requires_explicit_approval": true,
@@ -55,6 +55,21 @@
       "action_log": "Daily Agent 2 run report; one Facebook publication independently confirmed separately in vidIQ history.",
       "cost_usd": 0,
       "next": "Verify primary CBI statement; prepare next non-duplicate post; request X/TikTok OAuth only if user chooses to connect."
+    },
+    {
+      "date_et": "2026-12-24",
+      "opportunity_and_evidence": "21Shares issued an official Dec 23 announcement closing six US-listed crypto ETFs following a routine review. The issuer lists tickers TXXH, TXXS, TXXD, TXBC, TTOP and TCAN; expected last trading day Jan 4 2027 and liquidation date Jan 8 2027. Source: https://www.globenewswire.com/news-release/2026/12/23/3427143/0/en/21shares-announces-closure-and-liquidation-of-six-u-s-etfs.html",
+      "asset_or_post_url": "vidIQ draft cc2f8635-21cc-4db2-9d06-73cad38db311",
+      "platform": "Facebook Page — Wide Awake Wire",
+      "status": "draft",
+      "approval_reference_if_any": null,
+      "media": "Text-only; no image or video",
+      "proposed_timing_et": "2026-12-24 4:41 PM ET or later; tool pacing advised 2026-12-24T21:41:00Z (4:41 PM ET); not scheduled",
+      "visibility": "Public",
+      "measured_results": "Not published; no reach/clicks/views attributable to this draft.",
+      "cost_usd": 0,
+      "vidIQ_credits_used_for_draft": 0,
+      "next_action": "User approval required before publishing. Agent 1 handoff: add a WAW story page summarizing the 21Shares issuer notice and link it from the crypto/digital-finance section."
     }
   ],
   "required_run_record_fields": [
