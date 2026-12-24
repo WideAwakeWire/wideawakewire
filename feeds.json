@@ -570,6 +570,26 @@
       ]
     },
     {
+      "id": "disclosure",
+      "name": "Disclosure",
+      "enabled": true,
+      "keep_hours": 168,
+      "feeds": [],
+      "telegram": [
+        {
+          "name": "breaking911_911",
+          "label": "Wide Awake Wire Telegram — Disclosures intake",
+          "pages": 30,
+          "required_labels": [
+            "disclosures",
+            "disclosure"
+          ]
+        }
+      ],
+      "topics": [],
+      "x_accounts": []
+    },
+    {
       "id": "investigations",
       "name": "Government Records & Disclosures",
       "enabled": true,
