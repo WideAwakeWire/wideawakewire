@@ -19,7 +19,7 @@
 | Agent 3 | RV/GCR research, 15-minute source collection, accessible clip/audio/video review, attributed summaries and publication | No Texas Snake sources or references; never invent content from inaccessible media |
 | Agent D | Disclosure research from government and independent sources across fields; intake of WAW Telegram posts marked Disclosure/Disclosures | Label provenance and verification status; do not treat a submitted claim as verified |
 | Agent QA | Daily two-pass independent audit of all desks and outputs | Verify logs, sources and actual published results rather than trusting desk claims |
-| Agent QO | Website/PWA, GitHub Actions, Telegram and social operations checks | Maintenance only; no editorial approval |
+| Agent QO | Website/PWA, GitHub Actions, Telegram and social operations checks and bounded safe repairs | Maintenance only; no editorial approval or unsafe/unreviewed code changes |
 | Agent AM | Build complete approval packages and route them to the user | Cannot self-approve or escalate permissions |
 
 Source-registry and media-processing functions are shared services at this stage, not additional autonomous agents.
@@ -27,7 +27,7 @@ Source-registry and media-processing functions are shared services at this stage
 ## Scheduling and queue
 
 - **Every 15 minutes:** Agent 3's RV collection starts first. The current workflow then processes general news, Disclosure intake and the remaining enabled sections in the same run.
-- **After each run:** QO health checks should validate the update timestamp, workflow outcome, site data and Telegram delivery state.
+- **After each run and every 5 minutes:** Agent QO checks Python/JSON validity, website JavaScript syntax, live homepage/news JSON availability and workflow outcomes. It may apply only explicitly allowlisted deterministic repairs, must re-run validation before committing, and must stop/escalate unknown or unsafe faults. Daily reports record detection, repair, verification and duration.
 - **Daily:** QA performs two independent passes and produces a dated report with evidence, failures, missed runs, stale sources, duplicate checks and unresolved blockers.
 - **Daily / scheduled:** Agent 2 prepares organic growth and SEO work; external publishing remains approval-gated.
 - **On intake / scheduled:** Agent D researches items marked Disclosure/Disclosures and labels source provenance.
@@ -63,7 +63,7 @@ A Cloudflare Workers Free cron-trigger relay is the second candidate. It has a f
 ## Still being built
 
 - Full shared publication ledger and reliable bidirectional Telegram reconciliation.
-- Automated QO checks and daily two-pass QA with evidence.
+- QO bounded watchdog and safe auto-repair workflow activated; broader Telegram delivery reconciliation, social checks and full daily two-pass QA still require implementation.
 - Separate Agent 2 social analytics/growth workflow and Agent D research workflow.
 - Reliable extraction/review of inaccessible Telegram/X media and clips.
 - A measured decision on whether cron-job.org is needed.
