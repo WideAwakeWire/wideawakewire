@@ -320,6 +320,8 @@ def read_x(handle, topics):
         text, link = html.unescape(t.get("full_text") or t.get("text") or ""), f"https://x.com/{user}/status/{t.get('id_str')}"
         when = datetime.strptime(t["created_at"], "%a %b %d %H:%M:%S %z %Y").astimezone(timezone.utc)
         hay = norm(text + " " + link)
+        if re.search(r"texas\s*snake|texassnake", hay):
+            continue
         topic = pick_topic(hay, topics)
         if not topic: continue
         media, image = embed_for(link), ""
