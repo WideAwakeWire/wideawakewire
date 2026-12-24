@@ -531,8 +531,11 @@ def main():
     except Exception: manual = []
     sections = []
     routed_to_usa = []
-    for s in cfg["sections"]:
-        items = list(routed_to_usa) if s["id"] == "usa" else []
+    section_order = {section["id"]: index for index, section in enumerate(cfg["sections"])}
+    # Run the RV desk first in every cycle; preserve the public website tab order afterward.
+    run_order = sorted(cfg["sections"], key=lambda section: (section.get("id") != "rv", section_order.get(section.get("id"), 999)))
+    for s in run_order:
+        items = []
         keep = timedelta(hours=s.get("keep_hours", 36))
         topics = s.get("topics", [])
         jobs = [(f["name"], lambda f=f: feed_job(f)) for f in s["feeds"]]
@@ -586,12 +589,14 @@ def main():
             for item in items: rv_written_excerpt(item)
         groups = sorted(group(items) + mine, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
         sections.append({"id": s["id"], "name": s["name"], "enabled": s["enabled"], "groups": groups})
-    # The USA section is processed before RV, so add the mixed-channel overflow after collection.
+    # Mixed-topic overflow is attached to USA after the RV-first collection pass.
     if routed_to_usa:
         usa_section = next((x for x in sections if x["id"] == "usa"), None)
         if usa_section:
             usa_section["groups"] = sorted(usa_section["groups"] + group(routed_to_usa),
                                            key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
+    # Keep the public department navigation in the same order as feeds.json.
+    sections.sort(key=lambda section: section_order.get(section["id"], len(section_order)))
     # Editorial RV brief is maintained separately from automatic headlines.
     # Its own timestamp reflects editorial review, not the feed refresh time.
     try:
