@@ -57,7 +57,7 @@
         "paid promotion"
       ],
       "budget_usd": 0,
-      "status": "planning and draft preparation only; no confirmed social API publishing or analytics integration. User approval required before publishing, scheduling, account changes or new service connections.",
+      "status": "Daily scheduled execution is active (Agent 2 automation ID 6b2a67b72b18819181708ce0dff9cf3a; 8:00 AM America/New_York). Three completed run records exist. Facebook Page and WAW YouTube are connected and publish-capable in vidIQ; X and TikTok are not connected there. Facebook publication is confirmed by vidIQ post history. No automatic social publishing: final content, media, destination, time, visibility and $0 cost require user approval. Analytics and website referral measurement remain partial; no separate always-running AI worker is claimed.",
       "mandatory_growth_deliverables": [
         "Prepare a measurable $0 organic traffic plan for WAW, not merely a list of social accounts.",
         "Provide channel-specific post ideas and ready-to-review copy for YouTube, X, TikTok and Facebook.",
@@ -67,7 +67,37 @@
         "Recommend profile, pinned-post and call-to-action improvements.",
         "Report measurable clicks, referral sources, subscribers and returning visitors where analytics data is available; do not invent metrics.",
         "Prioritize original excerpts and rights-respecting clips; never spam, buy traffic or use paid promotion."
-      ]
+      ],
+      "execution_process": {
+        "automation_id": "6b2a67b72b18819181708ce0dff9cf3a",
+        "schedule": "Daily, flexible target 8:00 AM Eastern",
+        "timezone": "America/New_York",
+        "run_history_verified": 3,
+        "social_accounts": {
+          "facebook": {
+            "connected": true,
+            "can_publish": true
+          },
+          "youtube": {
+            "connected": true,
+            "can_publish": true
+          },
+          "x": {
+            "connected": false
+          },
+          "tiktok": {
+            "connected": false
+          }
+        },
+        "publishing_gate": "Saved draft -> show exact final copy/media/destination/time/visibility/cost -> explicit approval -> publish -> poll status -> record platform URL and outcome",
+        "budget_usd": 0,
+        "unresolved": [
+          "Connect X and TikTok only after user-authorized OAuth",
+          "Complete a real video export workflow without costs",
+          "Establish website referral analytics without paid services",
+          "Verify platform-native analytics access and record comparable baselines"
+        ]
+      }
     },
     "agent3": {
       "name": "RV Research and Media",
