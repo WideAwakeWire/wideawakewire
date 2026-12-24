@@ -171,5 +171,12 @@
   },
   "runtime_truth": {
     "note": "These are operational roles and staged work queues, not separate always-running AI models. The current GitHub workflow executes Python collection and publishing code. Do not claim an AI research or media-review agent has run unless there is a corresponding execution record."
+  },
+  "daily_report": {
+    "task": "WAW Daily Report",
+    "automation_id": "6b2cefaa4b88819184db92d5d23b8e20",
+    "schedule": "Daily, flexible delivery around 8:00 AM America/New_York",
+    "mode": "report_only",
+    "budget_usd": 0
   }
 }
