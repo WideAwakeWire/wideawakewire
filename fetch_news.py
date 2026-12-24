@@ -82,7 +82,7 @@ def read_feed(name, url, kind="alt", details=False, fetch_audio=False, channel=N
             item = {"title": title, "source": name, "link": link, "time": when, "kind": kind}
             if details:
                 raw = " ".join((f[k].text or "") for k in ("description", "summary", "encoded", "content") if k in f)
-                item["summary"] = ""  # Headlines and source links only.
+                item["summary"] = lines(clean(raw), 2, 240)  # Short source description; never copy full article text.
                 img = next((f[k].get("url") for k in ("enclosure", "content", "thumbnail") if k in f and f[k].get("url")), "")
                 m = re.search(r'<img[^>]+src="([^"]+)"', raw)
                 item["image"] = img or (html.unescape(m.group(1)) if m else "")
@@ -168,7 +168,9 @@ def build_item(topic, body, hay, when, source, link, image, media, tg):
     body = re.sub(r"@\w+", " ", body); body = re.sub(r"https?://\S+", " ", body)
     body = re.sub(r"\s+", " ", body).strip()
     sents = [x for x in re.split(r"(?<=[.!?])\s+", body) if x]
-    title, summary = (sents[0] if sents else "New post")[:160], ""
+    title = (sents[0] if sents else "New post")[:160]
+    summary = lines(" ".join(sents[1:]) if len(sents) > 1 else body, 2, 240)
+    if summary.lower() == title.lower(): summary = ""
     item = {"title": title, "source": source, "link": link, "time": when, "kind": "alt",
             "summary": summary, "image": image, "media": media, "tg": tg}
     if topic.get("per_call"):                          # one card per call, whoever posted it
