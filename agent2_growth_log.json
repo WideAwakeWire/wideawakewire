@@ -1,0 +1,71 @@
+{
+  "project": "Wide Awake Wire",
+  "updated_at": "2026-12-24T16:00:00-05:00",
+  "budget_usd": 0,
+  "operating_rules": {
+    "publish_requires_explicit_approval": true,
+    "no_paid_tools_ads_boosts_or_ai_credits": true,
+    "do_not_mix_with_flying_around_the_world": true,
+    "timezone": "America/New_York"
+  },
+  "baseline": {
+    "automation_id": "6b2a67b72b18819181708ce0dff9cf3a",
+    "schedule": "Daily, flexible target 08:00 America/New_York",
+    "verified_completed_runs": 3,
+    "connected_accounts": [
+      {
+        "platform": "Facebook Page",
+        "account": "Wide Awake Wire",
+        "connection": "active",
+        "can_publish": true
+      },
+      {
+        "platform": "YouTube",
+        "account": "@wideawakewire",
+        "connection": "active",
+        "can_publish": true
+      }
+    ],
+    "not_connected_accounts": [
+      "X @WideAwakeWire",
+      "TikTok @WideAwakeWire"
+    ],
+    "confirmed_publications": [
+      {
+        "platform": "Facebook",
+        "status": "completed",
+        "post_id": "1529943756864995_122100808485595665",
+        "url": "https://www.facebook.com/1529943756864995_122100808485595665",
+        "verified_by": "vidIQ social post history",
+        "published_at": "2026-12-24T20:40:29Z"
+      }
+    ],
+    "youtube_public_metrics_last_reported": {
+      "subscribers": 0,
+      "views": 0,
+      "videos": 0,
+      "as_of": "2026-12-24 morning ET"
+    }
+  },
+  "runs": [
+    {
+      "date": "2026-12-24",
+      "status": "completed",
+      "work": "Prepared cross-platform Iraq banking update package; no new posts published in this run. Shafaq report not confirmed against primary CBI statement.",
+      "action_log": "Daily Agent 2 run report; one Facebook publication independently confirmed separately in vidIQ history.",
+      "cost_usd": 0,
+      "next": "Verify primary CBI statement; prepare next non-duplicate post; request X/TikTok OAuth only if user chooses to connect."
+    }
+  ],
+  "required_run_record_fields": [
+    "date_et",
+    "opportunity_and_evidence",
+    "asset_or_post_url",
+    "platform",
+    "status (research/draft/approved/published/failed)",
+    "approval_reference_if_any",
+    "measured_results",
+    "cost_usd",
+    "next_action"
+  ]
+}
