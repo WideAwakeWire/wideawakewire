@@ -4,6 +4,7 @@ import urllib.request
 import urllib.parse
 import hashlib
 import html
+from datetime import datetime, timezone, timedelta
 
 NEWS_FILE = "docs/news.json"
 STATE_FILE = "telegram_sent.json"
