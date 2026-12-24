@@ -79,6 +79,7 @@ def main():
 
     news = load_json(NEWS_FILE, {})
     sent = load_json(STATE_FILE, None)
+    first_run = sent is None
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=30)
     if isinstance(sent, list):
@@ -132,14 +133,10 @@ def main():
                 "sources": sources[:4]
             })
 
-    if sent is None:
+    if first_run:
+        sent = {story["key"]: now.isoformat() for story in stories}
         with open(STATE_FILE, "w", encoding="utf-8") as f:
-            json.dump(
-                [s["key"] for s in stories],
-                f,
-                indent=2
-            )
-
+            json.dump(sent, f, indent=2)
         print("Initial baseline saved.")
         return
 
