@@ -532,8 +532,14 @@ def main():
     sections = []
     routed_to_usa = []
     section_order = {section["id"]: index for index, section in enumerate(cfg["sections"])}
-    # Run the RV desk first in every cycle; preserve the public website tab order afterward.
-    run_order = sorted(cfg["sections"], key=lambda section: (section.get("id") != "rv", section_order.get(section.get("id"), 999)))
+    try:
+        control = json.load(open("control_center.json", encoding="utf-8"))
+    except (OSError, ValueError):
+        control = {}
+    priority_ids = control.get("scheduler", {}).get("priority_sections", ["rv"])
+    priority_rank = {section_id: index for index, section_id in enumerate(priority_ids)}
+    # Run desk stages in Control Center priority order; preserve the public website tab order afterward.
+    run_order = sorted(cfg["sections"], key=lambda section: (priority_rank.get(section.get("id"), len(priority_rank)), section_order.get(section.get("id"), 999)))
     for s in run_order:
         items = []
         keep = timedelta(hours=s.get("keep_hours", 36))
