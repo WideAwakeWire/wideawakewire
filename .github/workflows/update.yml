@@ -5,19 +5,6 @@ on:
     - cron: "7,22,37,52 * * * *"
       timezone: "America/New_York"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "feeds.json"
-      - "my_summaries.json"
-      - "rv_daily_summary.json"
-      - "fetch_news.py"
-      - "telegram_publish.py"
-      - ".github/workflows/update.yml"
-      - "docs/index.html"
-      - "README.md"
-      - "CONTROL_CENTER.md"
-      - "control_center.json"
 
 concurrency:
   group: wideawakewire-news-update
