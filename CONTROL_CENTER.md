@@ -83,7 +83,7 @@ A Cloudflare Workers Free cron-trigger relay is the second candidate. It has a f
 ## Still being built
 
 - Full shared publication ledger and reliable bidirectional Telegram reconciliation.
-- QO's current watchdog performs basic validation and one narrow regex repair only. Expanded execution authority is now specified, but additional repair playbooks, durable repair ledger, broader Telegram delivery reconciliation, social checks and full daily two-pass QA still require implementation.
+- QO now has explicit execute-correct-test-commit-verify authority and two deterministic repair playbooks: the known Telegram URL-regex correction and the latest-banner URL/generic-fallback correction. This is still a limited first repair set, not a claim that every operational fault can self-heal. Additional tested repair playbooks, a durable repair ledger, broader Telegram delivery reconciliation, social checks and full daily two-pass QA remain to be implemented.
 - Separate Agent 2 social analytics/growth workflow and Agent D research workflow.
 - Reliable extraction/review of inaccessible Telegram/X media and clips.
 - A measured decision on whether cron-job.org is needed.
