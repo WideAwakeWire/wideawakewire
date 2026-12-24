@@ -57,7 +57,17 @@
         "paid promotion"
       ],
       "budget_usd": 0,
-      "status": "research and planning only until a separate authorized publishing workflow is connected"
+      "status": "planning and draft preparation only; no confirmed social API publishing or analytics integration. User approval required before publishing, scheduling, account changes or new service connections.",
+      "mandatory_growth_deliverables": [
+        "Prepare a measurable $0 organic traffic plan for WAW, not merely a list of social accounts.",
+        "Provide channel-specific post ideas and ready-to-review copy for YouTube, X, TikTok and Facebook.",
+        "Maintain a weekly publishing calendar linking social posts to relevant WAW website stories and sections.",
+        "Identify search-intent and keyword opportunities for RV/GCR, breaking news and financial-freedom coverage.",
+        "Design cross-promotion that moves viewers from social posts to the website and Telegram.",
+        "Recommend profile, pinned-post and call-to-action improvements.",
+        "Report measurable clicks, referral sources, subscribers and returning visitors where analytics data is available; do not invent metrics.",
+        "Prioritize original excerpts and rights-respecting clips; never spam, buy traffic or use paid promotion."
+      ]
     },
     "agent3": {
       "name": "RV Research and Media",
