@@ -79,7 +79,17 @@
       "excluded_sources": [
         "Texas Snake"
       ],
-      "status": "RV collection runs first in the current scheduled pipeline; deep AI media review remains a separate capability gap"
+      "mandatory_publishing_rules": [
+        "Every RV headline must have a factual 1–3 sentence description; do not publish blank descriptions or invent details. Hold items with insufficient source detail for review.",
+        "Inspect original sources for video, audio, voice notes and round videos; correctly identify media types, including Telegram-native attachments.",
+        "Use native embeds only when permitted and working. Never download or re-host third-party recordings or bypass platform restrictions.",
+        "If playback is unavailable, provide the original source link, concise description and explicit Playback unavailable here label; never create an empty media card.",
+        "Before publication verify headline, description, attribution, source link, media status/embed permission, verification label and rendered live item.",
+        "Clearly distinguish official facts, commentary, unverified claims and speculation; attribute claims and do not imply an RV event is confirmed without authoritative evidence.",
+        "Do not repost full podcasts; link to originals and publish concise attributed RV-relevant highlights or permitted short clips."
+      ],
+      "qa_owner": "Agent QA independently verifies published RV items against these rules.",
+      "status": "RV collection runs first in the current scheduled pipeline; mandatory editorial/media QA rules are recorded; deep AI media review remains a separate capability gap"
     },
     "agentD": {
       "name": "Disclosure",
@@ -115,7 +125,7 @@
     },
     "agentQO": {
       "name": "Operations Quality",
-      "schedule": "every 15 minutes and daily deep check",
+      "schedule": "every 30 minutes and daily deep check",
       "scope": [
         "website",
         "PWA",
@@ -126,7 +136,7 @@
         "TikTok",
         "X"
       ],
-      "status": "active bounded watchdog: scheduled every 5 minutes and after each Update news run; validates Python/JSON/site JavaScript/live homepage/news data; automatically applies only the explicitly allowlisted Telegram URL-regex repair; verifies before commit; stops and reports unknown or unsafe faults."
+      "status": "active bounded watchdog: scheduled every 30 minutes and after relevant code pushes; validates Python/JSON/site JavaScript/live homepage/news data; automatically applies only explicitly allowlisted deterministic repairs; verifies before commit; stops and reports unknown or unsafe faults."
     },
     "agentAM": {
       "name": "Approval Manager",
