@@ -22,6 +22,18 @@ def js_check():
         p = run(["node", "--check", str(js)])
         if p.returncode: raise RuntimeError((p.stderr or p.stdout).strip())
     finally: js.unlink(missing_ok=True)
+def repair_ticker():
+    page = HTML.read_text(encoding="utf-8")
+    old = '''const tickerMessage=g=>{const candidates=[g.headline,g.summary,...(g.sources||[]).map(x=>x.summary),...(g.sources||[]).map(x=>x.title)];const message=candidates.find(v=>v&& !/^https?:\\/\\//i.test(String(v).trim()) && String(v).trim().length>12);return message?String(message).trim():\x60Latest update from \x24{(g.sources&&g.sources[0]&&g.sources[0].name)||"Wide Awake Wire"}\x60};
+ const line=all.map(g=>\x60<a href="\x24{esc((g.sources[0]&&g.sources[0].link)||"#")}" target="_blank" rel="noopener"><strong>⚡ \x24{esc(tickerMessage(g))}</strong></a>\x60).join("");'''
+    new = '''const tickerMessage=g=>{const candidates=[g.headline,g.summary,...(g.sources||[]).map(x=>x.summary),...(g.sources||[]).map(x=>x.title)];const message=candidates.find(v=>v&& !/^https?:\\/\\//i.test(String(v).trim()) && String(v).trim().length>12);return message?String(message).trim():""};
+ const line=all.map(g=>{const message=tickerMessage(g);return message?\x60<a href="\x24{esc((g.sources[0]&&g.sources[0].link)||"#")}" target="_blank" rel="noopener"><strong>⚡ \x24{esc(message)}</strong></a>\x60:""}).filter(Boolean).join("");'''
+    if old not in page: return False
+    HTML.write_text(page.replace(old, new, 1), encoding="utf-8")
+    js_check()
+    print("AUTO_REPAIR: removed URL/generic fallback from latest ticker; only readable messages are shown")
+    return True
+
 def safe_repair():
     page = HTML.read_text(encoding="utf-8")
     if KNOWN_BAD not in page: return False
@@ -46,11 +58,15 @@ def main():
         for name in ("feeds.json","my_summaries.json","rv_daily_summary.json","docs/news.json"):
             json.loads((ROOT/name).read_text(encoding="utf-8"))
         checks.append("JSON data files: PASS")
+        if repair_ticker(): repaired = True
         try: js_check()
         except Exception as e:
             if "Invalid regular expression flags" in str(e) and safe_repair(): repaired = True
             else: raise
-        checks.append("Website JavaScript syntax: PASS")
+        page = HTML.read_text(encoding="utf-8")
+        if "Latest update from" in page and "const tickerMessage" in page:
+            raise RuntimeError("Latest ticker still contains generic fallback text")
+        checks.append("Website JavaScript syntax and ticker fallback regression check: PASS")
         status, body = fetch(NEWS_URL)
         data = json.loads(body.decode("utf-8-sig"))
         if status != 200 or not isinstance(data.get("sections"), list):
