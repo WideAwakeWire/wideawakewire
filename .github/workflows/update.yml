@@ -3,6 +3,7 @@ name: Update news
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
+      timezone: "America/New_York"
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,6 +17,7 @@ on:
 concurrency:
   group: wideawakewire-news-update
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: write
@@ -36,7 +38,6 @@ jobs:
         run: python fetch_news.py
 
       - name: Publish to Telegram
-        continue-on-error: true
         run: python telegram_publish.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -65,7 +66,3 @@ jobs:
             fi
           fi
 
-      - name: Update GitHub Pages
-        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
-        env:
-          GH_TOKEN: ${{ github.token }}
