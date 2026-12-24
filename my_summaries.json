@@ -1,6 +1,31 @@
 [
   {
     "section": "rv",
+    "date": "2026-12-24T13:50:00+00:00",
+    "source": "Shafaq News, citing the Central Bank of Iraq",
+    "title": "Iraq reports easing foreign-currency restrictions for three banks; card limits may rise to $10,000",
+    "link": "https://shafaq.com/en/Economy/CBI-Three-Iraqi-banks-see-currency-restrictions-eased",
+    "keep_days": 14,
+    "summary": "Shafaq News reports that the CBI reached an understanding with the U.S. Treasury to allow Al-Istithmar, Al-Mosul and Al-Arabiya to establish correspondent relationships and conduct legitimate transactions in currencies other than the U.S. dollar under CBI supervision. The CBI also said Treasury supported raising monthly electronic-card transaction limits to $10,000, subject to identity checks and risk controls. This is a reported banking reform—not an IQD revaluation or new exchange rate. The underlying Dec. 24 CBI statement was not independently located in the CBI news index at publication.",
+    "sources": [
+      {
+        "name": "Shafaq News — December 24, 2026",
+        "link": "https://shafaq.com/en/Economy/CBI-Three-Iraqi-banks-see-currency-restrictions-eased"
+      },
+      {
+        "name": "Central Bank of Iraq — banking reform background (July 18, 2026)",
+        "link": "https://cbi.iq/news/print_news/3263"
+      }
+    ],
+    "bullets": [
+      "Banks named: Al-Istithmar, Al-Mosul and Al-Arabiya.",
+      "Reported permission concerns correspondent relationships and legitimate international transactions in non-U.S.-dollar currencies, under CBI supervision.",
+      "The CBI said the U.S. Treasury supported a $10,000 monthly card transaction limit, subject to customer verification and risk controls.",
+      "Status: REPORTED CBI STATEMENT via Shafaq News. Not a dinar RV, new IQD rate, or confirmation of unrestricted dollar access."
+    ]
+  },
+  {
+    "section": "rv",
     "date": "2026-12-23T06:32:00+00:00",
     "source": "Bruce's Big Call — public Telegram recaps",
     "title": "Bruce's Big Call — December 22: bondholder and notification claims",
