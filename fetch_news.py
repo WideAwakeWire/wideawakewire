@@ -588,8 +588,6 @@ def main():
                          "sources": [{"name": src.get("name", "Summary"), "link": src.get("link", m["link"]), "time": when.isoformat(),
                                       "title": m["title"], "kind": "alt", "summary": m.get("summary", ""), "image": m.get("image", ""),
                                       "bullets": m.get("bullets", []), "media": None, "tg": m.get("tg", "")} for src in manual_sources]})
-        if s["id"] == "rv":
-            # Third-party article/audio/video text is not transcribed or republished.
         groups = sorted(group(items) + mine, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
         sections.append({"id": s["id"], "name": s["name"], "enabled": s["enabled"], "groups": groups})
     # Mixed-topic overflow is attached to USA after the RV-first collection pass.
