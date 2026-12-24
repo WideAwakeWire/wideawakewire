@@ -1,0 +1,46 @@
+name: QO Repairman
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+      timezone: "America/New_York"
+  workflow_run:
+    workflows: ["Update news"]
+    types: [completed]
+  workflow_dispatch:
+concurrency:
+  group: wideawakewire-qo-repairman
+  cancel-in-progress: false
+  queue: max
+permissions:
+  contents: write
+  actions: read
+  pages: read
+jobs:
+  monitor-and-repair:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Run QO health checks and bounded auto-repair
+        run: python qo_repairman.py
+      - name: Commit verified safe repair
+        if: success()
+        run: |
+          if ! git diff --quiet -- docs/index.html; then
+            git config user.name "WAW QO Repairman"
+            git config user.email "qo-repairman@users.noreply.github.com"
+            git add docs/index.html
+            git commit -m "QO: apply verified safe website repair"
+            git push origin main
+          fi
+      - name: Record QO result
+        if: always()
+        run: |
+          {
+            echo "## QO Repairman"
+            echo "- Time: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+            echo "- Outcome: \${{ job.status }}"
+            echo "- Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } >> "$GITHUB_STEP_SUMMARY"
