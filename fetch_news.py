@@ -45,9 +45,7 @@ def embed_for(link):
     m = re.search(r"rumble\.com/(?:shorts/)?(v[a-z0-9]+)(?:-|[/?#]|$)", link)
     if m: return {"type": "rumble", "id": m.group(1)}
     m = re.search(r"\.(mp4|webm|m4v)(?:[?#]|$)", link, re.I)
-    if m: return {"type": "video", "src": link}
     m = re.search(r"\.(mp3|m4a|aac|ogg|opus|wav)(?:[?#]|$)", link, re.I)
-    if m: return {"type": "audio", "src": link}
     m = re.search(r"tiktok\.com/@[\w.]+/video/(\d+)", link)
     if m: return {"type": "tiktok", "id": m.group(1)}
     m = re.search(r"bitchute\.com/video/([\w-]+)", link)
