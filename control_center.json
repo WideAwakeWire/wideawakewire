@@ -106,7 +106,9 @@
           "cost_usd": 0,
           "media": "text only",
           "requires_user_approval": true
-        }
+        },
+        "credits_used_this_turn": 5,
+        "credit_usage_note": "One YouTube video-list read used 5 vidIQ credits; no cash spend. Further credit-consuming analytics calls are paused."
       },
       "handoffs_to_agent1": [
         {
