@@ -57,7 +57,7 @@
         "paid promotion"
       ],
       "budget_usd": 0,
-      "status": "Daily scheduled execution is active (Agent 2 automation ID 6b2a67b72b18819181708ce0dff9cf3a; 8:00 AM America/New_York). Three completed run records exist. Facebook Page and WAW YouTube are connected and publish-capable in vidIQ; X and TikTok are not connected there. Facebook publication is confirmed by vidIQ post history. No automatic social publishing: final content, media, destination, time, visibility and $0 cost require user approval. Analytics and website referral measurement remain partial; no separate always-running AI worker is claimed.",
+      "status": "Daily scheduled execution is active (Agent 2 automation 6b2a67b72b18819181708ce0dff9cf3a; daily 8:00 AM America/New_York). Three prior scheduled runs are verified. This turn produced a saved, ready Facebook draft (not published) based on an official 21Shares notice. Facebook and WAW YouTube are connected and publish-capable; X and TikTok are not connected to vidIQ. User approval is required before any publication or OAuth connection. No paid spend. Website referral analytics and actual video export remain incomplete.",
       "mandatory_growth_deliverables": [
         "Prepare a measurable $0 organic traffic plan for WAW, not merely a list of social accounts.",
         "Provide channel-specific post ideas and ready-to-review copy for YouTube, X, TikTok and Facebook.",
@@ -96,8 +96,27 @@
           "Complete a real video export workflow without costs",
           "Establish website referral analytics without paid services",
           "Verify platform-native analytics access and record comparable baselines"
-        ]
-      }
+        ],
+        "latest_draft": {
+          "post_id": "cc2f8635-21cc-4db2-9d06-73cad38db311",
+          "revision": "a3834f2b",
+          "platform": "FACEBOOK_PAGES",
+          "status": "draft",
+          "ready": true,
+          "cost_usd": 0,
+          "media": "text only",
+          "requires_user_approval": true
+        }
+      },
+      "handoffs_to_agent1": [
+        {
+          "date_et": "2026-12-24",
+          "priority": "normal",
+          "task": "Create a WAW website story on 21Shares' official announcement that six US-listed crypto ETFs will close; include the six tickers, Jan 4 2027 expected last trading day and Jan 8 liquidation date. Attribute the issuer statement and do not frame as a crypto-market shutdown.",
+          "source_url": "https://www.globenewswire.com/news-release/2026/12/23/3427143/0/en/21shares-announces-closure-and-liquidation-of-six-u-s-etfs.html",
+          "status": "handoff recorded; website story not yet verified"
+        }
+      ]
     },
     "agent3": {
       "name": "RV Research and Media",
