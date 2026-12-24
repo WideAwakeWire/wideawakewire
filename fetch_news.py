@@ -214,7 +214,7 @@ def read_bruce_archive(url, cutoff):
                     "media": embed_for(link), "image": "", "tg": ""})
     return out
 
-def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False):
+def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None):
     """Telegram public channel preview. With topics: keep only posts about them (one item per post)."""
     out, url = [], f"https://t.me/s/{chan}"
     for _ in range(max(1, pages)):
@@ -244,6 +244,11 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False):
                     media = embed_for(playable or purl)
                 if not body and media:
                     body = "Video or audio post from " + label
+                if required_labels:
+                    marker = r"(?:^|\\s)#?(" + "|".join(re.escape(x) for x in required_labels) + r")\\b"
+                    if not re.search(marker, body, re.I):
+                        continue
+                    body = re.sub(marker + r"[:：-]?", " ", body, flags=re.I).strip()
                 if body or media:
                     first = body[:160] if body else "Video or audio post"
                     out.append({"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt, "kind": "alt",
@@ -539,7 +544,8 @@ def main():
             jobs.append((c["name"], lambda c=c, mixed=is_mixed_rv_channel: read_telegram(
                          c["name"], c.get("label", c["name"]), c.get("pages", 1),
                          (topics + c.get("extra_topics", [])) if topics or c.get("extra_topics") else [],
-                         now - keep, route_unmatched=mixed)))
+                         now - keep, route_unmatched=mixed,
+                         required_labels=c.get("required_labels"))))
         for h in s.get("x_accounts", []):
             jobs.append(("X @" + h, lambda h=h: read_x(h, topics)))
         def run_source_job(pair):
