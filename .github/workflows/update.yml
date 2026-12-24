@@ -13,6 +13,11 @@ on:
       - "rv_daily_summary.json"
       - "fetch_news.py"
       - "telegram_publish.py"
+      - ".github/workflows/update.yml"
+      - "docs/index.html"
+      - "README.md"
+      - "CONTROL_CENTER.md"
+      - "control_center.json"
 
 concurrency:
   group: wideawakewire-news-update
@@ -29,6 +34,23 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+
+      - name: Validate source code and data
+        run: |
+          python -m py_compile fetch_news.py telegram_publish.py
+          python -m json.tool feeds.json > /dev/null
+          python -m json.tool my_summaries.json > /dev/null
+          python -m json.tool rv_daily_summary.json > /dev/null
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          page = Path("docs/index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script>(.*?)</script>", page, re.S)
+          if not match:
+              raise SystemExit("No inline application script found")
+          Path("/tmp/waw-inline.js").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/waw-inline.js
 
       - name: Install caption reader
         continue-on-error: true
