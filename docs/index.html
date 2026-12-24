@@ -248,7 +248,7 @@ document.addEventListener("click",e=>{
  else if(t==="tiktok"&&/^\\d+$/.test(v))content.appendChild(frame(`https://www.tiktok.com/embed/v2/${v}`));
  else if(t==="bitchute"&&/^[\\w-]+$/.test(v))content.appendChild(frame(`https://www.bitchute.com/embed/${v}/`));
  else if(t==="brighteon"&&/^[0-9a-f-]{36}$/.test(v))content.appendChild(frame(`https://www.brighteon.com/embed/${v}`));
- else if(t==="tg"&&/^[\\w]+\\/\\d+$/.test(v))content.appendChild(frame(`https://t.me/${v}?embed=1&mode=tme`));
+ else if(t==="tg"&&/^[\w]+\/\d+$/.test(v))content.appendChild(frame(`https://t.me/${v}?embed=1&mode=tme`));
  else if(t==="x"){
   const q=document.createElement("blockquote");q.className="twitter-tweet";q.dataset.theme="dark";
   const link=document.createElement("a");link.href=v;q.appendChild(link);content.appendChild(q);
