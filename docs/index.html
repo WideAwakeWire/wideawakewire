@@ -142,8 +142,8 @@ function render(){if(!DATA)return;
  const secs=DATA.sections; if(!secs.find(s=>s.id===cur&&s.enabled))cur=(secs.find(s=>s.enabled)||{}).id;
  $("#tabs").innerHTML=secs.filter(s=>s.enabled).map(s=>`<button role="tab" data-id="${s.id}" aria-selected="${s.id===cur}" ${s.enabled?"":"disabled"}>${esc(s.name)}${s.enabled?"":" (soon)"}</button>`).join("");
  const all=secs.filter(s=>s.enabled).flatMap(s=>s.groups).sort((a,b)=>b.latest.localeCompare(a.latest)).slice(0,12);
- const tickerMessage=g=>{const candidates=[g.headline,g.summary,...(g.sources||[]).map(x=>x.summary),...(g.sources||[]).map(x=>x.title)];const message=candidates.find(v=>v&& !/^https?:\/\//i.test(String(v).trim()) && String(v).trim().length>12);return message?String(message).trim():`Latest update from ${(g.sources&&g.sources[0]&&g.sources[0].name)||"Wide Awake Wire"}`};
- const line=all.map(g=>`<a href="${esc((g.sources[0]&&g.sources[0].link)||"#")}" target="_blank" rel="noopener"><strong>⚡ ${esc(tickerMessage(g))}</strong></a>`).join("");
+ const tickerMessage=g=>{const candidates=[g.headline,g.summary,...(g.sources||[]).map(x=>x.summary),...(g.sources||[]).map(x=>x.title)];const message=candidates.find(v=>v&& !/^https?:\/\//i.test(String(v).trim()) && String(v).trim().length>12);return message?String(message).trim():""};
+ const line=all.map(g=>{const message=tickerMessage(g);return message?`<a href="${esc((g.sources[0]&&g.sources[0].link)||"#")}" target="_blank" rel="noopener"><strong>⚡ ${esc(message)}</strong></a>`:""}).filter(Boolean).join("");
  $("#track").innerHTML=line?line+line:"Waiting for the first update…";
  const s=secs.find(x=>x.id===cur); if(!s){$("#list").innerHTML='<p class="empty">No news yet. Run the update once (see README).</p>';return}
  if(s.id==="investigations"){
