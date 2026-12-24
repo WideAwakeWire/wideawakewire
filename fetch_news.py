@@ -257,7 +257,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False):
             classification_text = post_text.replace(norm(label), " ").replace(norm(chan), " ")
             # User explicitly removed Texas Snake from WAW coverage. Exclude references,
             # reposts and clips about that source rather than routing them into another desk.
-            if s.get("id") == "rv" and re.search(r"texas\\s*snake|texassnake", classification_text + " " + hay):
+            if s.get("id") == "rv" and re.search(r"texas\s*snake|texassnake", classification_text + " " + hay):
                 continue
             topic = pick_topic(hay, topics, classification_text)
             if not topic:
