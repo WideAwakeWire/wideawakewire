@@ -126,7 +126,7 @@
         "TikTok",
         "X"
       ],
-      "status": "operations specification; automated health checks still being built"
+      "status": "active bounded watchdog: scheduled every 5 minutes and after each Update news run; validates Python/JSON/site JavaScript/live homepage/news data; automatically applies only the explicitly allowlisted Telegram URL-regex repair; verifies before commit; stops and reports unknown or unsafe faults."
     },
     "agentAM": {
       "name": "Approval Manager",
