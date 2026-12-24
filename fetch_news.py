@@ -327,13 +327,6 @@ def read_x(handle, topics):
         topic = pick_topic(hay, topics)
         if not topic: continue
         media, image = embed_for(link), ""
-        for m in (t.get("extended_entities") or t.get("entities") or {}).get("media", []):
-            image = image or m.get("media_url_https", "")
-            vs = [v for v in (m.get("video_info") or {}).get("variants", []) if v.get("content_type") == "video/mp4"]
-            if vs:
-                vs.sort(key=lambda v: v.get("bitrate", 0))
-                good = [v for v in vs if v.get("bitrate", 0) <= 2300000] or vs
-                media = {"type": "video", "src": good[-1]["url"]}; break
         out.append(build_item(topic, text, hay, when, f"X @{user}", link, image, media, ""))
     return out
 
@@ -574,9 +567,7 @@ def main():
                     got = [i for i in got if i.get("route_section") != "usa"]
                 items += got
                 print(f"ok   {s['id']}/{label}: {len(got)}")
-        if s.get("bruce_notes"):
-            try: add_bruce_notes(items, s["bruce_notes"])
-            except Exception as e: print("FAIL notes:", e)
+        # Keep publisher-authored long-form notes linked, not copied into WAW.
         mine = []   # hand-written summary cards (my_summaries.json) sit beside the automatic ones
         for m in manual:
             when = to_dt(m["date"])
