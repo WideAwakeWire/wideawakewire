@@ -245,7 +245,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                 if not body and media:
                     body = "Video or audio post from " + label
                 if required_labels:
-                    marker = r"(?:^|\\s)#?(" + "|".join(re.escape(x) for x in required_labels) + r")\\b"
+                    marker = r"(?:^|\s)#?(" + "|".join(re.escape(x) for x in required_labels) + r")\b"
                     if not re.search(marker, body, re.I):
                         continue
                     body = re.sub(marker + r"[:：-]?", " ", body, flags=re.I).strip()
