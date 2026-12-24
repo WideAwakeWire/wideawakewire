@@ -6,6 +6,9 @@ on:
       - 'qo_repairman.py'
       - '.github/workflows/qo-repairman.yml'
       - 'docs/index.html'
+      - 'fetch_news.py'
+      - 'telegram_publish.py'
+      - '.github/workflows/update.yml'
   schedule:
     - cron: "*/30 * * * *"
       timezone: "America/New_York"
