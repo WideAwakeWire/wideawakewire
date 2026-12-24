@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "timezone": "America/New_York",
+  "budget_usd": 0,
+  "scheduler": {
+    "workflow": ".github/workflows/update.yml",
+    "concurrency_group": "wideawakewire-news-update",
+    "queue_mode": "max",
+    "agent_stages_sequential": true,
+    "source_fetch_parallelism": 6,
+    "priority_sections": [
+      "rv",
+      "usa",
+      "world",
+      "disclosure",
+      "investigations",
+      "wealth"
+    ],
+    "rv_interval_minutes": 15,
+    "schedule_timezone": "America/New_York",
+    "external_scheduler_fallback": {
+      "preferred": "cron-job.org",
+      "status": "research_only_not_enabled",
+      "purpose": "Trigger the existing GitHub Actions workflow_dispatch endpoint if GitHub scheduled runs continue to miss their cadence.",
+      "cost_usd": 0,
+      "credential_requirement": "A repository-scoped fine-grained token with only Actions read/write permission; store it as a secret, never in source code.",
+      "alternative": "Cloudflare Workers Free cron trigger as a small authenticated relay; assess its limits before use."
+    }
+  },
+  "desks": {
+    "agent1": {
+      "name": "General News",
+      "scope": [
+        "USA Breaking",
+        "Worldwide"
+      ],
+      "excludes": [
+        "RV desk",
+        "site maintenance",
+        "operations QA"
+      ],
+      "status": "current feed collector covers these categories"
+    },
+    "agent2": {
+      "name": "Audience Growth",
+      "scope": [
+        "YouTube SEO",
+        "Facebook",
+        "TikTok",
+        "X",
+        "analytics",
+        "organic growth"
+      ],
+      "approval_required_for": [
+        "publishing",
+        "account changes",
+        "paid promotion"
+      ],
+      "budget_usd": 0,
+      "status": "research and planning only until a separate authorized publishing workflow is connected"
+    },
+    "agent3": {
+      "name": "RV Research and Media",
+      "scope": [
+        "RV",
+        "GCR",
+        "Iraqi dinar",
+        "other currencies",
+        "Iraq CBI and government",
+        "NESARA/GESARA/QFS claims",
+        "MarkZ clips",
+        "Bruce's Big Call",
+        "TNT",
+        "Frank26",
+        "Mike Bara"
+      ],
+      "interval_minutes": 15,
+      "priority": 1,
+      "excluded_sources": [
+        "Texas Snake"
+      ],
+      "status": "RV collection runs first in the current scheduled pipeline; deep AI media review remains a separate capability gap"
+    },
+    "agentD": {
+      "name": "Disclosure",
+      "scope": [
+        "government disclosures",
+        "independent researchers",
+        "politics",
+        "technology",
+        "history",
+        "health",
+        "other fields"
+      ],
+      "intake_channel": "breaking911_911",
+      "intake_labels": [
+        "Disclosure",
+        "Disclosures"
+      ],
+      "status": "dedicated website section and labelled intake implemented; research workflow is staged"
+    },
+    "agentQA": {
+      "name": "Independent Quality Audit",
+      "schedule": "daily",
+      "passes": 2,
+      "scope": [
+        "all agents",
+        "published stories",
+        "sources",
+        "website",
+        "Telegram",
+        "social accounts"
+      ],
+      "status": "audit specification; automated evidence collection still being built"
+    },
+    "agentQO": {
+      "name": "Operations Quality",
+      "schedule": "every 15 minutes and daily deep check",
+      "scope": [
+        "website",
+        "PWA",
+        "GitHub Actions",
+        "Telegram",
+        "YouTube",
+        "Facebook",
+        "TikTok",
+        "X"
+      ],
+      "status": "operations specification; automated health checks still being built"
+    },
+    "agentAM": {
+      "name": "Approval Manager",
+      "scope": [
+        "approval packages",
+        "risk and cost checks",
+        "destination and rollback review"
+      ],
+      "cannot_self_approve": true,
+      "status": "approval policy; no autonomous permission escalation"
+    }
+  },
+  "services": {
+    "source_registry": "feeds.json",
+    "publication_store": "docs/news.json",
+    "telegram_delivery_state": "telegram_sent.json",
+    "media_processing": "inside the RV collection stage for accessible transcripts/metadata; no unsupported media downloads",
+    "source_and_media_helpers": "shared services, not separate autonomous agents"
+  },
+  "telegram_sync": {
+    "channel": "@breaking911_911",
+    "direction": "bidirectional_target",
+    "canonical_publication": "one WAW story record mirrored to the website and Telegram",
+    "inbound_rule": "Research and classify forwarded items before publication; Disclosure/Disclosures labels route to the Disclosure desk.",
+    "loop_prevention": "Ignore WAW-authored outbound posts as new intake; deduplicate by source URL, message ID and content/media fingerprint.",
+    "status": "partial: outbound website-to-Telegram publishing and selected forwarded intake exist; full shared publication identity and two-way reconciliation remain to be implemented"
+  },
+  "media_window": {
+    "status": "implemented_in_docs_index_html",
+    "behavior": "Play here opens a WAW overlay window; close button, backdrop click or Escape closes it and restores the same page context."
+  },
+  "approval_policy": {
+    "user_approval_required_for": [
+      "social publishing",
+      "monetization applications or account actions",
+      "spending",
+      "credential/security changes",
+      "new external service account connections"
+    ],
+    "never_store_passwords_in_agent_prompts": true,
+    "use_scoped_revocable_credentials": true
+  },
+  "runtime_truth": {
+    "note": "These are operational roles and staged work queues, not separate always-running AI models. The current GitHub workflow executes Python collection and publishing code. Do not claim an AI research or media-review agent has run unless there is a corresponding execution record."
+  }
+}
