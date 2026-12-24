@@ -131,6 +131,8 @@ def main():
         s for s in stories if s["key"] not in sent
     ]
 
+    failed = []
+
     for story in reversed(new_stories):
 
         message = (
@@ -149,7 +151,8 @@ def main():
         try:
             send_message(message)
         except Exception as error:
-            print("Telegram delivery pending; will retry on a later run:", story["headline"], str(error)[:180])
+            print("Telegram delivery failed:", story["headline"], str(error)[:180])
+            failed.append(story["headline"])
             continue
         sent.add(story["key"])
         with open(STATE_FILE, "w", encoding="utf-8") as f:
@@ -160,7 +163,9 @@ def main():
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(sorted(sent), f, indent=2)
 
-    print(f"Published {len(new_stories)} new stories.")
+    print(f"Published {len(new_stories) - len(failed)} of {len(new_stories)} new stories.")
+    if failed:
+        raise RuntimeError(f"Telegram delivery failed for {len(failed)} story/stories: " + "; ".join(failed[:5]))
 
 
 if __name__ == "__main__":
