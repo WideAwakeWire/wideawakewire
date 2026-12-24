@@ -24,6 +24,10 @@
 
 Source-registry and media-processing functions are shared services at this stage, not additional autonomous agents.
 
+## Agent 2 — organic traffic plan
+
+Agent 2's job is to prepare a measurable, $0 organic traffic plan for WAW, not merely list social accounts. Each report must include: (1) channel-specific post ideas and ready-to-review copy for YouTube, X, TikTok and Facebook; (2) a weekly publishing calendar with links back to relevant WAW stories/sections; (3) search-intent and keyword opportunities for RV/GCR, breaking news and financial-freedom coverage; (4) cross-promotion ideas that move viewers from social posts to the website and Telegram; (5) profile, pinned-post and call-to-action recommendations; and (6) a simple measurement plan for clicks, referral sources, subscribers and returning visitors. Prioritize useful original excerpts and clips that respect source rights; do not spam, buy traffic, use paid promotion, or promise results. Agent 2 may research, draft and recommend only. Publishing, scheduling posts, changing account settings or connecting new services still requires user approval. No analytics integration or automated social publishing is currently confirmed.
+
 ## Agent 3 — mandatory RV publishing and media QA
 
 These are standing instructions for every RV/GCR item, not optional suggestions or one-time code changes.
