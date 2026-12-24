@@ -1,6 +1,6 @@
 {
   "project": "Wide Awake Wire",
-  "updated_at": "2026-12-24T16:45:00-05:00",
+  "updated_at": "2026-12-24T16:48:00-05:00",
   "budget_usd": 0,
   "operating_rules": {
     "publish_requires_explicit_approval": true,
@@ -69,7 +69,9 @@
       "measured_results": "Not published; no reach/clicks/views attributable to this draft.",
       "cost_usd": 0,
       "vidIQ_credits_used_for_draft": 0,
-      "next_action": "User approval required before publishing. Agent 1 handoff: add a WAW story page summarizing the 21Shares issuer notice and link it from the crypto/digital-finance section."
+      "next_action": "User approval required before publishing. Agent 1 handoff: add a WAW story page summarizing the 21Shares issuer notice and link it from the crypto/digital-finance section.",
+      "vidIQ_credits_used_for_measurement": 5,
+      "measurement_note": "A YouTube video-list read returned an empty list and consumed 5 vidIQ credits. This is recorded as credit usage; no paid promotion or purchase was made. Avoid further credit-consuming reads unless the user approves."
     }
   ],
   "required_run_record_fields": [
