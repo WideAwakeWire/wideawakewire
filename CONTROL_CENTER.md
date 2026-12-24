@@ -90,3 +90,18 @@ A Cloudflare Workers Free cron-trigger relay is the second candidate. It has a f
 ## Evidence standard
 
 A change is complete only when a commit exists, the relevant workflow succeeds, the deployed site reflects the change, and a test or independent check confirms the expected behavior. A scheduled job being configured is not proof that it ran on time. An accessible link is not proof that its audio/video was reviewed.
+
+
+## Agent 2 — verified execution process (updated 2026-12-24)
+
+- Scheduled task: `WAW Social & Growth Agent`, automation ID `6b2a67b72b18819181708ce0dff9cf3a`.
+- Schedule: daily, flexible target 8:00 AM America/New_York. This is a scheduled daily agent task, not continuous 24/7 monitoring.
+- Three prior completed scheduled runs are recorded. The current turn also executed a manual run and produced a saved Facebook draft.
+- Durable action ledger: `agent2_growth_log.json`. Every run must record source evidence, exact asset/draft URL or ID, platform, status, approval reference, measured outcome, cost and next action.
+- Current verified social accounts: Facebook Page `Wide Awake Wire` and YouTube `@wideawakewire` are active and publish-capable in vidIQ. X and TikTok are not connected to vidIQ.
+- Confirmed Facebook publication: [Dec 24 WAW post](https://www.facebook.com/1529943756864995_122100808485595665), status completed in vidIQ history.
+- Current Facebook draft: post ID `cc2f8635-21cc-4db2-9d06-73cad38db311`, revision `a3834f2b`; text-only, ready, unscheduled, not published, $0 draft cost. Publication requires explicit approval for the exact content, destination, timing, visibility and cost.
+- A YouTube video-list read used 5 vidIQ credits; recorded in the action ledger. Further credit-consuming analytics calls are paused. Paid spend remains $0.
+- No InVideo/video-generation/export/upload actions unless a current free allowance and $0 export are verified. Script-ready is not video-exported.
+- Remaining integration blockers: X and TikTok OAuth authorization; reliable free website referral analytics; a verified $0 video-export workflow. Never claim these are complete until tested.
+- Agent 1 handoffs are recorded in `control_center.json` and `agent2_growth_log.json`; Agent 1 should inspect them during its daily repository audit.
