@@ -256,12 +256,6 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False):
             # Classify using the actual post/preview content, excluding channel branding.
             classification_text = post_text.replace(norm(label), " ").replace(norm(chan), " ")
             topic = pick_topic(hay, topics, classification_text)
-            # Texas Snake conference-call reports in this mixed RV channel are RV coverage,
-            # even when the preview omits explicit currency keywords.
-            if not topic and chan.lower() == "dailyrvxrpmain" and (
-                "texas snake" in classification_text or "texassnakeintel" in hay
-            ) and re.search(r"\bconference\s+call\b", classification_text):
-                topic = {"name": "Texas Snake", "prefix": "Texas Snake: "}
             if not topic:
                 # General posts from mixed-topic RV channels belong in USA Breaking, not RV.
                 if route_unmatched:
