@@ -103,24 +103,10 @@ footer{max-width:860px;margin:10px auto 40px;padding:0 16px;color:var(--mut);fon
 :root[data-theme=dark] .story.rv-daily .when{color:#d9c9a6}
 :root[data-theme=dark] .story.rv-daily a{color:#a9c8ff}
 @media(max-width:560px){.story.rv-daily .txt{padding:13px 12px}.story.rv-daily h2{font-size:1.5rem}}
-
-.media-window{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px}
-.media-window[hidden]{display:none}
-.media-window-backdrop{position:absolute;inset:0;background:rgba(3,9,18,.88);backdrop-filter:blur(5px)}
-.media-window-panel{position:relative;display:flex;flex-direction:column;width:min(920px,100%);max-height:calc(100dvh - 48px);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 90px #0009}
-.media-window-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--head);color:#fff}
-.media-window-head strong{font:700 16px "Bricolage Grotesque",system-ui,sans-serif;overflow-wrap:anywhere}
-.media-window-close{border:1px solid #70829a;border-radius:7px;background:#26384f;color:#fff;padding:7px 11px;font:600 13px system-ui;cursor:pointer}
-.media-window-content{padding:16px;overflow:auto;min-height:180px}
-.media-window-content iframe,.media-window-content video{display:block;width:100%;height:min(65vh,560px);border:0;border-radius:8px;background:#000}
-.media-window-content audio{display:block;width:100%;margin:18px 0}
-.media-window-content blockquote{margin:0}
-.media-window-content .note{margin-top:12px}
-@media(max-width:600px){.media-window{padding:0}.media-window-panel{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}.media-window-content{padding:10px}.media-window-content iframe,.media-window-content video{height:55dvh}}
 </style></head><body>
 <div class="notice" role="note"><div class="mq"><span><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span></div></div>
 <header>
-  <div class="top"><div><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#D92D20"/></svg>Wide Awake Wire</div><div class="tag">Wake up to the news. Breaking headlines, every 15 minutes.</div><div class="header-links"><a class="telegram-link" href="https://t.me/breaking911_911" target="_blank" rel="noopener">✈ Follow on Telegram</a><a class="debtclock-link" href="https://www.usdebtclock.org/" target="_blank" rel="noopener noreferrer" aria-label="Open the official US Debt Clock website"><span class="debtclock-seal" aria-hidden="true">★</span><span>US Debt Clock<span class="debtclock-org">.org</span></span></a><a class="whitehouse-link" href="https://www.whitehouse.gov/app/" target="_blank" rel="noopener noreferrer" aria-label="Open the official White House app page"><span aria-hidden="true">🏛</span><span>White House</span></a><a class="spaceforce-link" href="https://x.com/USSpaceForce" target="_blank" rel="noopener noreferrer" aria-label="Open the official United States Space Force X account"><span class="spaceforce-mark" aria-hidden="true">✦</span><span>U.S. Space Force</span></a></div></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="tag" id="upd">Loading…</div><button class="refresh" id="refresh" type="button" aria-label="Refresh news">↻ Refresh</button><button class="mode" id="mode" type="button" aria-label="Switch between dark and bright background"></button></div></div>
+  <div class="top"><div><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#D92D20"/></svg>Wide Awake Wire</div><div class="tag">Wake up to the news. Breaking headlines, every 15 minutes.</div><div class="header-links"><a class="telegram-link" href="https://t.me/breaking911_911" target="_blank" rel="noopener">✈ Follow on Telegram</a><a class="debtclock-link" href="https://www.usdebtclock.org/" aria-label="Open the official US Debt Clock website"><span class="debtclock-seal" aria-hidden="true">★</span><span>US Debt Clock<span class="debtclock-org">.org</span></span></a><a class="whitehouse-link" href="https://www.whitehouse.gov/app/" aria-label="Open the official White House app page"><span aria-hidden="true">🏛</span><span>White House</span></a><a class="spaceforce-link" href="https://x.com/USSpaceForce" aria-label="Open the official United States Space Force X account"><span class="spaceforce-mark" aria-hidden="true">✦</span><span>U.S. Space Force</span></a></div></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="tag" id="upd">Loading…</div><button class="refresh" id="refresh" type="button" aria-label="Refresh news">↻ Refresh</button><button class="mode" id="mode" type="button" aria-label="Switch between dark and bright background"></button></div></div>
   <div id="clocks" aria-label="World clocks"></div>
   <details><summary>Choose time zones</summary><div id="zonepick"></div></details>
 </header>
@@ -128,13 +114,6 @@ footer{max-width:860px;margin:10px auto 40px;padding:0 16px;color:var(--mut);fon
 
 <main><nav id="tabs" role="tablist"></nav><div class="searchbar"><input id="storySearch" type="search" placeholder="Search headlines, summaries and sources in this department…" aria-label="Search current department"></div><div class="meta" id="meta"></div><div id="list"></div></main>
 <footer>Wide Awake Wire shows headlines, times and links only. Full stories belong to the publishers. Page refreshes itself every 15 minutes. · <a href="./rss.xml">All-news RSS</a> · <a href="./usa/">USA Breaking</a> · <a href="./rv/">RV updates</a> · <a href="./world/">Worldwide</a> · <a href="./wealth/">Wealth &amp; Financial Freedom</a> · <a href="./advertise/">Advertise &amp; Partner</a></footer>
-<div id="mediaWindow" class="media-window" hidden aria-hidden="true">
-  <div class="media-window-backdrop" data-media-close></div>
-  <section class="media-window-panel" role="dialog" aria-modal="true" aria-labelledby="mediaWindowTitle">
-    <div class="media-window-head"><strong id="mediaWindowTitle">Wide Awake Wire · Media</strong><button class="media-window-close" id="mediaWindowClose" type="button">Close ✕</button></div>
-    <div class="media-window-content" id="mediaWindowContent"></div>
-  </section>
-</div>
 <script>
 const ZONES=[["New York","America/New_York"],["Chicago","America/Chicago"],["Denver","America/Denver"],["Los Angeles","America/Los_Angeles"],["Anchorage","America/Anchorage"],["Honolulu","Pacific/Honolulu"],["London","Europe/London"],["Paris","Europe/Paris"],["Moscow","Europe/Moscow"],["Dubai","Asia/Dubai"],["Mumbai","Asia/Kolkata"],["Beijing","Asia/Shanghai"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"],["São Paulo","America/Sao_Paulo"],["Johannesburg","Africa/Johannesburg"]];
 const $=s=>document.querySelector(s);
@@ -158,7 +137,7 @@ function stamp(iso){return new Date(iso).toLocaleString([],{month:"short",day:"n
 let pendingRender=false;
 function render(){if(!DATA)return;
  // Keep an open player alive when news refreshes; replacing the list stops playback.
- if($("#mediaWindow")&&!$("#mediaWindow").hidden){pendingRender=true;return;}
+ if(document.querySelector("#list .emb[data-active]")){pendingRender=true;return;}
  $("#upd").textContent="Updated "+ago(DATA.updated);
  const secs=DATA.sections; if(!secs.find(s=>s.id===cur&&s.enabled))cur=(secs.find(s=>s.enabled)||{}).id;
  $("#tabs").innerHTML=secs.filter(s=>s.enabled).map(s=>`<button role="tab" data-id="${s.id}" aria-selected="${s.id===cur}" ${s.enabled?"":"disabled"}>${esc(s.name)}${s.enabled?"":" (soon)"}</button>`).join("");
@@ -221,42 +200,18 @@ pickUI();
 $("#refresh").onclick=load;tick();setInterval(tick,1000);setInterval(load,15*60*1000);load();
 
 document.addEventListener("click",async e=>{const b=e.target.closest(".share-btn");if(!b)return;const url="https://wideawakewire.github.io/wideawakewire/?section="+encodeURIComponent(b.dataset.shareSection);const title=b.dataset.shareTitle||"Wide Awake Wire";try{if(navigator.share){await navigator.share({title,text:title+" — Wide Awake Wire",url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);const old=b.textContent;b.textContent="✓ Link copied";setTimeout(()=>b.textContent=old,2200);}else{window.prompt("Copy this Wide Awake Wire link:",url);}}catch(err){if(err.name!=="AbortError")console.warn("Share failed",err);}});
-let mediaReturnFocus=null;
-function closeMediaWindow(){
- const w=$("#mediaWindow"),content=$("#mediaWindowContent");
- if(!w||w.hidden)return;
- w.hidden=true;w.setAttribute("aria-hidden","true");content.replaceChildren();document.body.style.overflow="";
- if(mediaReturnFocus&&document.contains(mediaReturnFocus))mediaReturnFocus.focus();
- mediaReturnFocus=null;
- if(pendingRender){pendingRender=false;render();}
-}
-$("#mediaWindowClose").addEventListener("click",closeMediaWindow);
-$("#mediaWindow").addEventListener("click",e=>{if(e.target.matches("[data-media-close]"))closeMediaWindow();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#mediaWindow").hidden)closeMediaWindow();});
-document.addEventListener("click",e=>{
- const b=e.target.closest(".play[data-t]");if(!b)return;
- const w=$("#mediaWindow"),content=$("#mediaWindowContent"),v=b.dataset.v,t=b.dataset.t;
- mediaReturnFocus=b;
- const storyTitle=b.closest("article")?.querySelector("h2")?.textContent?.trim()||"Wide Awake Wire · Media";
- $("#mediaWindowTitle").textContent=storyTitle;
- content.replaceChildren();
- const frame=u=>{const f=document.createElement("iframe");f.src=u;f.allow="autoplay; encrypted-media; fullscreen";f.allowFullscreen=true;f.referrerPolicy="origin";return f;};
- if(t==="audio"||t==="video"){
-  const el=document.createElement(t);el.className="med";el.controls=true;el.autoplay=true;el.playsInline=true;el.src=v;content.appendChild(el);
- }else if(t==="rumble"&&/^v[a-z0-9]+$/.test(v))content.appendChild(frame(`https://rumble.com/embed/${v}/`));
- else if(t==="yt"&&/^[\\w-]{11}$/.test(v))content.appendChild(frame(`https://www.youtube.com/embed/${v}?autoplay=1`));
- else if(t==="tiktok"&&/^\\d+$/.test(v))content.appendChild(frame(`https://www.tiktok.com/embed/v2/${v}`));
- else if(t==="bitchute"&&/^[\\w-]+$/.test(v))content.appendChild(frame(`https://www.bitchute.com/embed/${v}/`));
- else if(t==="brighteon"&&/^[0-9a-f-]{36}$/.test(v))content.appendChild(frame(`https://www.brighteon.com/embed/${v}`));
- else if(t==="tg"&&/^[\w]+\/\d+$/.test(v))content.appendChild(frame(`https://t.me/${v}?embed=1&mode=tme`));
- else if(t==="x"){
-  const q=document.createElement("blockquote");q.className="twitter-tweet";q.dataset.theme="dark";
-  const link=document.createElement("a");link.href=v;q.appendChild(link);content.appendChild(q);
-  if(window.twttr&&twttr.widgets)twttr.widgets.load(content);
-  else{const s=document.createElement("script");s.src="https://platform.twitter.com/widgets.js";s.async=true;document.body.appendChild(s);}
- }
- const note=document.createElement("div");note.className="note";note.textContent="If this media is blocked by its provider, use the original source link: ";
- const original=document.createElement("a");original.href=b.dataset.o;original.target="_blank";original.rel="noopener";original.textContent="Open original post";note.appendChild(original);content.appendChild(note);
- w.hidden=false;w.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("#mediaWindowClose").focus();
-});
+document.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const box=b.nextElementSibling,v=b.dataset.v,t=b.dataset.t;
+ box.dataset.active="true";
+ const frame=u=>`<iframe src="${u}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>`;
+ if(t==="audio"||t==="video"){const el=document.createElement(t);el.className="med";el.controls=true;el.autoplay=true;el.playsInline=true;el.src=v;box.appendChild(el);}
+ else if(t==="rumble"&&/^v[a-z0-9]+$/.test(v))box.innerHTML=frame(`https://rumble.com/embed/${v}/`);
+ else if(t==="yt"&&/^[\w-]{11}$/.test(v))box.innerHTML=frame(`https://www.youtube.com/embed/${v}?autoplay=1`);
+ else if(t==="tiktok"&&/^\d+$/.test(v))box.innerHTML=frame(`https://www.tiktok.com/embed/v2/${v}`);
+ else if(t==="bitchute"&&/^[\w-]+$/.test(v))box.innerHTML=frame(`https://www.bitchute.com/embed/${v}/`);
+ else if(t==="brighteon"&&/^[0-9a-f-]{36}$/.test(v))box.innerHTML=frame(`https://www.brighteon.com/embed/${v}`);
+ else if(t==="tg"&&/^[\w]+\/\d+$/.test(v))box.innerHTML=frame(`https://t.me/${v}?embed=1&mode=tme`);
+ else if(t==="x"){const q=document.createElement("blockquote");q.className="twitter-tweet";q.dataset.theme="dark";const a=document.createElement("a");a.href=v;q.appendChild(a);box.appendChild(q);
+  if(window.twttr&&twttr.widgets)twttr.widgets.load(box);else{const s=document.createElement("script");s.src="https://platform.twitter.com/widgets.js";s.async=true;document.body.appendChild(s);}}
+ const o=document.createElement("div");o.className="note";o.innerHTML=`Not playing? <a href="${esc(b.dataset.o)}" target="_blank" rel="noopener">Open the original post</a>`;box.appendChild(o);
+ const close=document.createElement("button");close.className="play";close.type="button";close.textContent="Close player";close.addEventListener("click",()=>{box.replaceChildren();delete box.dataset.active;b.hidden=false;if(pendingRender){pendingRender=false;render();}});box.appendChild(close);b.hidden=true;});
 </script></body></html>
