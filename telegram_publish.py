@@ -31,6 +31,13 @@ def load_json(path, default):
 
 def send_message(message):
     import time
+from datetime import datetime, timezone, timedelta
+
+def _parse_time(value):
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except (AttributeError, TypeError, ValueError):
+        return None
     import socket
 
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
@@ -71,6 +78,14 @@ def main():
 
     news = load_json(NEWS_FILE, {})
     sent = load_json(STATE_FILE, None)
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=30)
+    if isinstance(sent, list):
+        sent = {key: now.isoformat() for key in sent}
+    elif not isinstance(sent, dict):
+        sent = {}
+    sent = {key: stamp for key, stamp in sent.items()
+            if _parse_time(stamp) and _parse_time(stamp) >= cutoff}
 
     stories = []
 
@@ -127,10 +142,10 @@ def main():
         print("Initial baseline saved.")
         return
 
-    sent = set(sent)
+    sent_keys = set(sent)
 
     new_stories = [
-        s for s in stories if s["key"] not in sent
+        s for s in stories if s["key"] not in sent_keys
     ]
 
     failed = []
@@ -156,14 +171,14 @@ def main():
             print("Telegram delivery failed:", story["headline"], str(error)[:180])
             failed.append(story["headline"])
             continue
-        sent.add(story["key"])
+        sent[story["key"]] = datetime.now(timezone.utc).isoformat()
         with open(STATE_FILE, "w", encoding="utf-8") as f:
-            json.dump(sorted(sent), f, indent=2)
+            json.dump(sent, f, indent=2)
 
         print("Published:", story["headline"])
 
     with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(sorted(sent), f, indent=2)
+        json.dump(sent, f, indent=2)
 
     print(f"Published {len(new_stories) - len(failed)} of {len(new_stories)} new stories.")
     if failed:
