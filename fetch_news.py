@@ -37,10 +37,7 @@ def find_image(block):
 
 def find_media(block):
     """Telegram shows small videos and voice/audio clips with a direct file address."""
-    m = re.search(r'<video[^>]+src="([^"]+)"', block)
-    if m: return {"type": "video", "src": html.unescape(m.group(1))}
-    m = re.search(r'<audio[^>]+src="([^"]+)"', block)
-    if m: return {"type": "audio", "src": html.unescape(m.group(1))}
+    # Never extract or re-host publisher media files.
     return None
 
 def embed_for(link):
@@ -87,7 +84,7 @@ def read_feed(name, url, kind="alt", details=False, fetch_audio=False, channel=N
             item = {"title": title, "source": name, "link": link, "time": when, "kind": kind}
             if details:
                 raw = " ".join((f[k].text or "") for k in ("description", "summary", "encoded", "content") if k in f)
-                item["summary"] = lines(clean(raw)) if clean(raw) != title else ""
+                item["summary"] = ""  # Headlines and source links only.
                 img = next((f[k].get("url") for k in ("enclosure", "content", "thumbnail") if k in f and f[k].get("url")), "")
                 m = re.search(r'<img[^>]+src="([^"]+)"', raw)
                 item["image"] = img or (html.unescape(m.group(1)) if m else "")
@@ -173,7 +170,7 @@ def build_item(topic, body, hay, when, source, link, image, media, tg):
     body = re.sub(r"@\w+", " ", body); body = re.sub(r"https?://\S+", " ", body)
     body = re.sub(r"\s+", " ", body).strip()
     sents = [x for x in re.split(r"(?<=[.!?])\s+", body) if x]
-    title, summary = (sents[0] if sents else "New post")[:160], lines(" ".join(sents[1:]), 6, 600)
+    title, summary = (sents[0] if sents else "New post")[:160], ""
     item = {"title": title, "source": source, "link": link, "time": when, "kind": "alt",
             "summary": summary, "image": image, "media": media, "tg": tg}
     if topic.get("per_call"):                          # one card per call, whoever posted it
@@ -592,7 +589,7 @@ def main():
                                       "title": m["title"], "kind": "alt", "summary": m.get("summary", ""), "image": m.get("image", ""),
                                       "bullets": m.get("bullets", []), "media": None, "tg": m.get("tg", "")} for src in manual_sources]})
         if s["id"] == "rv":
-            for item in items: rv_written_excerpt(item)
+            # Third-party article/audio/video text is not transcribed or republished.
         groups = sorted(group(items) + mine, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
         sections.append({"id": s["id"], "name": s["name"], "enabled": s["enabled"], "groups": groups})
     # Mixed-topic overflow is attached to USA after the RV-first collection pass.
