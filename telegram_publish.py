@@ -15,7 +15,9 @@ ICONS = {
     "usa": "🇺🇸",
     "worldwide": "🌎",
     "rv": "🚐",
-    "wealth": "🏦"
+    "wealth": "🏦",
+    "disclosure": "🔎",
+    "investigations": "📂"
 }
 
 
