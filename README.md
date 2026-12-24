@@ -20,3 +20,9 @@ If a source fails, the Actions log shows `FAIL` with the reason. Fix or delete t
 - Add a source to any section: on GitHub open `feeds.json`, click the pencil icon, copy a line, change the name and web address, click Commit.
 - Substack writers work too: the feed address is `https://NAME.substack.com/feed`.
 - Telegram: only public channels that show a web preview (you can open `t.me/s/CHANNELNAME` in a browser) can be read.
+
+## Control Center and operations
+
+See [CONTROL_CENTER.md](CONTROL_CENTER.md) for the WAW desk responsibilities, Eastern Time schedule, approval boundaries, Telegram synchronization rules, and implementation status. The machine-readable execution settings are in [control_center.json](control_center.json). The RV desk is first in each scheduled collection cycle; the public website tab order is unchanged.
+
+The workflow validates Python, JSON and the website's inline JavaScript before collecting news. Failed Telegram deliveries are reported as failed workflow runs rather than silently hidden. Scheduled runs use the `America/New_York` time zone. GitHub scheduling can still be delayed; an external free scheduler is only a fallback and is not enabled unless the run history shows it is needed.
