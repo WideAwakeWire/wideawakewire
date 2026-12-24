@@ -25,6 +25,20 @@
       "cost_usd": 0,
       "credential_requirement": "A repository-scoped fine-grained token with only Actions read/write permission; store it as a secret, never in source code.",
       "alternative": "Cloudflare Workers Free cron trigger as a small authenticated relay; assess its limits before use."
+    },
+    "agent_stage_completion_contract": {
+      "required_per_stage": [
+        "work performed",
+        "findings",
+        "corrections made",
+        "evidence and source references",
+        "tests or independent verification",
+        "unresolved blockers",
+        "handoff to next stage"
+      ],
+      "sequence_rule": "A stage reports completion and hands off before the next agent stage begins.",
+      "repair_rule": "Agents must execute corrections within their assigned scope and permissions, not act as report-only watchdogs.",
+      "approval_boundary": "Existing user approval requirements remain in force for publishing, spending, credentials, account changes and external service connections."
     }
   },
   "desks": {
@@ -182,7 +196,8 @@
         "Telegram",
         "social accounts"
       ],
-      "status": "audit specification; automated evidence collection still being built"
+      "status": "audit specification; automated evidence collection still being built",
+      "correction_authority": "When an audit finds a defect, create a specific correction ticket for the responsible desk, require a corrected output, and re-audit it; do not merely list the defect. Routine factual/editorial corrections are made by the responsible desk with source evidence. Escalate ambiguous or high-risk matters."
     },
     "agentQO": {
       "name": "Operations Quality",
@@ -197,7 +212,23 @@
         "TikTok",
         "X"
       ],
-      "status": "active bounded watchdog: scheduled every 30 minutes and after relevant code pushes; validates Python/JSON/site JavaScript/live homepage/news data; automatically applies only explicitly allowlisted deterministic repairs; verifies before commit; stops and reports unknown or unsafe faults."
+      "status": "execution agent: diagnoses, repairs, corrects, tests, commits and verifies routine faults; watchdog checks are only one part of its role. Safe deterministic repairs are automatic; unsafe/ambiguous cases are escalated with evidence.",
+      "execution_mode": "active_execute_correct_verify",
+      "authority": [
+        "Diagnose and repair routine website, PWA, workflow, feed-processing, Telegram-delivery and social-integration faults within documented safe boundaries.",
+        "Apply deterministic code/config/data corrections from an explicit allowlist; add new repair rules only with tests and rollback-safe verification.",
+        "Run the relevant tests after every repair, commit verified fixes, trigger/recheck deployment, and confirm the live result where accessible.",
+        "Maintain a durable repair log with symptom, evidence, root cause, files changed, commit, tests, deployment status, duration and any remaining limitation.",
+        "Do not stop at reporting a known, safely repairable fault; execute the correction and verify it.",
+        "Escalate only unknown, destructive, security-sensitive, credential-related, cost-incurring or editorially ambiguous changes."
+      ],
+      "boundaries": [
+        "No spending; budget remains $0.",
+        "No credentials, permissions, account connections or external-service changes.",
+        "No social publishing or monetization actions.",
+        "No deletion or bulk rewriting without a reviewed recovery path.",
+        "No changing editorial facts without source evidence; route content corrections to the responsible editorial desk and verify the corrected item."
+      ]
     },
     "agentAM": {
       "name": "Approval Manager",
