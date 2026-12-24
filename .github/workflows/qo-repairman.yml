@@ -1,5 +1,11 @@
 name: QO Repairman
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'qo_repairman.py'
+      - '.github/workflows/qo-repairman.yml'
+      - 'docs/index.html'
   schedule:
     - cron: "*/5 * * * *"
       timezone: "America/New_York"
