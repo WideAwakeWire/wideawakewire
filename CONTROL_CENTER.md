@@ -16,7 +16,7 @@
 |---|---|---|
 | Agent 1 | USA Breaking and Worldwide research, source checks and publication | No RV work and no operations/maintenance ownership |
 | Agent 2 | Organic audience growth, SEO and analytics for WAW social accounts | No publishing, account changes or paid promotion without approval |
-| Agent 3 | RV/GCR research, 15-minute source collection, accessible clip/audio/video review, attributed summaries and publication | No Texas Snake sources or references; never invent content from inaccessible media |
+| Agent 3 | RV/GCR research, 15-minute source collection, accessible clip/audio/video review, attributed summaries and publication | Must follow the RV publishing and media QA standard below; no Texas Snake sources or references; never invent content from inaccessible media |
 | Agent D | Disclosure research from government and independent sources across fields; intake of WAW Telegram posts marked Disclosure/Disclosures | Label provenance and verification status; do not treat a submitted claim as verified |
 | Agent QA | Daily two-pass independent audit of all desks and outputs | Verify logs, sources and actual published results rather than trusting desk claims |
 | Agent QO | Website/PWA, GitHub Actions, Telegram and social operations checks and bounded safe repairs | Maintenance only; no editorial approval or unsafe/unreviewed code changes |
@@ -24,10 +24,24 @@
 
 Source-registry and media-processing functions are shared services at this stage, not additional autonomous agents.
 
+## Agent 3 — mandatory RV publishing and media QA
+
+These are standing instructions for every RV/GCR item, not optional suggestions or one-time code changes.
+
+1. **Description required:** Every published RV headline must have a concise, factual 1–3 sentence description directly beneath it. Build it from the source post, accessible transcript/caption, or source page. Do not leave it blank, pad it with generic wording, or invent details. If the source provides no usable details, label that limitation clearly and hold the item for review rather than presenting an empty or misleading summary.
+2. **Check media on the original source:** Inspect each candidate for video, audio, voice notes, round videos and other relevant media, including Telegram-native attachments. Identify the actual media type; do not mistake an ordinary document or thumbnail for playable media.
+3. **Playback only when permitted:** Use the source platform's supported embed/player only when the platform permits it and it works. Never download, re-host, or republish third-party copyrighted recordings or bypass platform restrictions.
+4. **Fallback must be useful:** If playback is unavailable or blocked, show the original source link and the concise description, with a clear “Playback unavailable here” notice. Never show an empty media card or imply that media was reviewed when it was not accessible.
+5. **Pre-publication checklist:** Verify headline, non-empty description, original source link, source attribution, media type/availability, embed permission, verification label (confirmed / unverified / speculation), and the rendered item on the live site. Fix or hold any item that fails.
+6. **Accuracy and attribution:** Separate official facts from commentary, predictions and unverified RV/GCR claims. Attribute statements to the speaker/source. Never present an alleged revaluation, exchange, redemption or government program as confirmed without authoritative evidence.
+7. **Podcasts and long recordings:** Do not repost full podcasts. Link to the original episode and publish concise, attributed RV-relevant highlights or permitted short clips only.
+
+Agent QA must independently sample and verify these requirements against the actual published RV items and their source links.
+
 ## Scheduling and queue
 
 - **Every 15 minutes:** Agent 3's RV collection starts first. The current workflow then processes general news, Disclosure intake and the remaining enabled sections in the same run.
-- **After each run and every 5 minutes:** Agent QO checks Python/JSON validity, website JavaScript syntax, live homepage/news JSON availability and workflow outcomes. It may apply only explicitly allowlisted deterministic repairs, must re-run validation before committing, and must stop/escalate unknown or unsafe faults. Daily reports record detection, repair, verification and duration.
+- **After each run and every 30 minutes:** Agent QO checks Python/JSON validity, website JavaScript syntax, live homepage/news JSON availability and workflow outcomes. It may apply only explicitly allowlisted deterministic repairs, must re-run validation before committing, and must stop/escalate unknown or unsafe faults. Daily reports record detection, repair, verification and duration.
 - **Daily:** QA performs two independent passes and produces a dated report with evidence, failures, missed runs, stale sources, duplicate checks and unresolved blockers.
 - **Daily / scheduled:** Agent 2 prepares organic growth and SEO work; external publishing remains approval-gated.
 - **On intake / scheduled:** Agent D researches items marked Disclosure/Disclosures and labels source provenance.
@@ -59,6 +73,7 @@ A Cloudflare Workers Free cron-trigger relay is the second candidate. It has a f
 - Prioritized RV collection first while preserving website tab order.
 - Added the Disclosure website section and intake restricted to posts explicitly marked Disclosure/Disclosures.
 - Added the WAW media overlay window.
+- Added mandatory RV description, media permission, attribution, verification and pre-publication QA requirements for Agent 3.
 
 ## Still being built
 
