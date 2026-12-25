@@ -155,6 +155,113 @@ def recover_stale_news(age_seconds):
     temporary.replace(state_path)
     return {"action": "DISPATCHED", "last_dispatch_at": state["last_dispatch_at"]}
 
+def update_agent1_handoff(issues, timestamp_et):
+    path = ROOT / "ops" / "agent1_newsroom_handoff.json"
+    if issues:
+        existing = {}
+        if path.exists():
+            try:
+                existing = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                existing = {}
+        if existing.get("status") == "OPEN" and existing.get("issues") == issues:
+            return {"status": "OPEN", "issue_count": len(issues), "changed": False}
+        payload = {
+            "owner": "Agent 1 — WAW Newsroom & Site Operations",
+            "status": "OPEN",
+            "created_at_et": timestamp_et,
+            "issue_count": len(issues),
+            "instructions": [
+                "Review every listed source and its exact error.",
+                "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
+                "For HTTP 403, do not bypass access controls; verify whether another official/public endpoint exists.",
+                "For HTTP 404, find and validate a current official endpoint before changing the registry.",
+                "For missing feeds or invalid XML, locate a valid feed or repair the parser only after testing the endpoint.",
+                "Preserve every user-provided source; do not delete a source silently.",
+                "After each repair, run tests and verify a successful fetch before closing the item."
+            ],
+            "issues": issues,
+        }
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temporary.replace(path)
+        return {"status": "OPEN", "issue_count": len(issues), "changed": True}
+
+    if path.exists():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            existing = {}
+        if existing.get("status") == "OPEN":
+            existing["status"] = "CLOSED"
+            existing["closed_at_et"] = timestamp_et
+            existing["issue_count"] = 0
+            temporary = path.with_suffix(".tmp")
+            temporary.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            temporary.replace(path)
+            return {"status": "CLOSED", "issue_count": 0, "changed": True}
+    return {"status": "NONE", "issue_count": 0, "changed": False}
+
+def sync_final_qo_status(report, handoff):
+    ops = ROOT / "ops"
+    latest_path = ops / "qo_latest_report.json"
+    if latest_path.exists():
+        try:
+            latest = json.loads(latest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            latest = {}
+        latest["status"] = report.get("result", "BLOCKED")
+        latest["live_health_verification"] = {
+            "status": report.get("result"),
+            "timestamp_et": report.get("timestamp_et"),
+            "freshness": report.get("freshness"),
+            "recovery": report.get("recovery"),
+            "source_fault_count": len(report.get("source_faults", [])),
+            "agent1_handoff": handoff,
+        }
+        latest.setdefault("results", []).append({
+            "stage": "live_health_verification",
+            "status": report.get("result"),
+            "source_fault_count": len(report.get("source_faults", [])),
+            "agent1_handoff": handoff.get("status"),
+        })
+        temporary = latest_path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(latest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temporary.replace(latest_path)
+
+    run_id = os.getenv("GITHUB_RUN_ID", "local")
+    attempt = os.getenv("GITHUB_RUN_ATTEMPT", "1")
+    history_path = ops / "repair_history.jsonl"
+    identity = (run_id, attempt, "live_health_verification")
+    existing = []
+    if history_path.exists():
+        existing = history_path.read_text(encoding="utf-8").splitlines()
+    already_recorded = False
+    for line in existing:
+        try:
+            item = json.loads(line)
+            if (str(item.get("workflow_run_id")), str(item.get("workflow_run_attempt")), item.get("phase")) == identity:
+                already_recorded = True
+                break
+        except ValueError:
+            continue
+    if not already_recorded:
+        record = {
+            "timestamp_et": report.get("timestamp_et"),
+            "workflow_run_id": run_id,
+            "workflow_run_attempt": attempt,
+            "commit": os.getenv("GITHUB_SHA"),
+            "agent": "Agent 2 — Operations / QO",
+            "phase": "live_health_verification",
+            "status": report.get("result"),
+            "freshness": report.get("freshness"),
+            "recovery": report.get("recovery"),
+            "source_fault_count": len(report.get("source_faults", [])),
+            "agent1_handoff": handoff,
+        }
+        with history_path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+
 def save_health_report(payload):
     ops = ROOT / "ops"
     ops.mkdir(parents=True, exist_ok=True)
@@ -226,18 +333,34 @@ def main():
         source_health = json.loads((ROOT / "source_health.json").read_text(encoding="utf-8"))
         if not isinstance(source_health, dict):
             raise RuntimeError("Source health state is invalid")
-        source_faults = [key for key, value in source_health.items() if value.get("status") in ("FAILING", "QUARANTINED")]
+        source_fault_details = [
+            {
+                "source": key,
+                "status": value.get("status"),
+                "consecutive_failures": value.get("consecutive_failures", 0),
+                "last_error": value.get("last_error"),
+                "last_failure": value.get("last_failure"),
+                "disabled_until": value.get("disabled_until"),
+            }
+            for key, value in source_health.items()
+            if isinstance(value, dict) and value.get("status") in ("FAILING", "QUARANTINED")
+        ]
+        source_faults = [item["source"] for item in source_fault_details]
         checks.append(f"Source circuit breaker: {len(source_faults)} source(s) failing or quarantined")
+        handoff = update_agent1_handoff(source_fault_details, stamp)
+        checks.append(f"Agent 1 newsroom repair handoff: {handoff['status']} ({handoff['issue_count']} source issue(s))")
         if freshness and freshness["stale"]:
             result = "RECOVERY_DISPATCHED" if recovery.get("action") == "DISPATCHED" else "RECOVERY_PENDING"
         else:
             result = "DEGRADED" if uncertain or source_faults else "HEALTHY"
-        report = {"agent":"QO-repairman","timestamp_et":stamp,"result":result,"repaired":repaired,"checks":checks,"freshness":freshness,"recovery":recovery,"duration_seconds":round(time.monotonic()-started,2),"commit":os.environ.get("GITHUB_SHA")}
+        report = {"agent":"QO-repairman","timestamp_et":stamp,"result":result,"repaired":repaired,"checks":checks,"freshness":freshness,"recovery":recovery,"source_faults":source_fault_details,"duration_seconds":round(time.monotonic()-started,2),"commit":os.environ.get("GITHUB_SHA")}
         save_health_report(report)
+        sync_final_qo_status(report, handoff)
         print(json.dumps(report))
     except Exception as e:
         report = {"agent":"QO-repairman","timestamp_et":stamp,"result":"BLOCKED","repaired":repaired,"checks":checks,"freshness":freshness,"recovery":recovery,"error":str(e),"duration_seconds":round(time.monotonic()-started,2),"commit":os.environ.get("GITHUB_SHA")}
         save_health_report(report)
+        sync_final_qo_status(report, {"status": "UNRESOLVED", "issue_count": 0})
         print(json.dumps(report))
         sys.exit(1)
 if __name__ == "__main__": main()
