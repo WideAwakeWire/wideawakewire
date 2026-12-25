@@ -44,10 +44,14 @@ def record_failure(state, key, error, now=None):
 def record_success(state, key, item_count, now=None):
     now = now or datetime.now(timezone.utc)
     entry = state.setdefault(key, {})
+    previous_success = _parse(entry.get("last_success"))
+    recovering = entry.get("status") != "HEALTHY" or int(entry.get("consecutive_failures", 0)) > 0
+    refresh_due = previous_success is None or now - previous_success >= timedelta(hours=24)
+    if recovering or refresh_due:
+        entry["last_success"] = now.isoformat()
+        entry["last_item_count"] = int(item_count)
     entry.update({
         "consecutive_failures": 0,
-        "last_success": now.isoformat(),
-        "last_item_count": int(item_count),
         "status": "HEALTHY",
         "disabled_until": None,
         "last_error": None
