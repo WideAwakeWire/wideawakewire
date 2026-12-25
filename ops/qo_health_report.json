@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T13:46:15.751112-05:00",
+  "timestamp_et": "2026-12-25T13:48:22.654687-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=946s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=1073s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 1",
-    "Source circuit breaker: 27 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
+    "Source circuit breaker: 28 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
   ],
   "freshness": {
     "updated": "2026-12-25T18:30:29.695880+00:00",
-    "age_seconds": 946,
+    "age_seconds": 1073,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,14 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/Dinar Opinions",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinaropinions.com/feed/ failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2026-12-25T18:46:59.090892+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -246,6 +254,6 @@
       "disabled_until": "2026-12-25T19:30:29.695880+00:00"
     }
   ],
-  "duration_seconds": 0.7,
-  "commit": "a8780f5de5cc11b52804b4c824af2ca02c548931"
+  "duration_seconds": 0.24,
+  "commit": "5e16bd41adc2053facbecafdc08e215ad7e19087"
 }
