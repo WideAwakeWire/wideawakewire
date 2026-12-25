@@ -16,7 +16,6 @@ on:
       - '.github/workflows/update.yml'
   schedule:
     - cron: "*/30 * * * *"
-      timezone: "America/New_York"
   workflow_run:
     workflows: ["Update news"]
     types: [completed]
@@ -24,7 +23,6 @@ on:
 concurrency:
   group: wideawakewire-qo-repairman
   cancel-in-progress: false
-  queue: max
 permissions:
   contents: write
   actions: write
