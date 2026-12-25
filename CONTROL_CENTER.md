@@ -75,7 +75,7 @@ A Cloudflare Workers Free cron-trigger relay is the second candidate. It has a f
 ## Implemented in the current pass
 
 - Removed the Texas Snake special-case RV classifier and added an explicit exclusion for Texas Snake references in RV Telegram and X intake.
-- Added Eastern Time scheduling, queued concurrency and workflow validation checks.
+- Added Eastern Time scheduling, queued concurrency and workflow validation checks. Agent 1 now tracks per-source failures and quarantines only a repeatedly failing source for one hour, then automatically probes recovery.
 - Made Telegram delivery failures visible as workflow failures instead of silently masking them.
 - Prioritized RV collection first while preserving website tab order.
 - Added the Disclosure website section and intake restricted to posts explicitly marked Disclosure/Disclosures.
@@ -85,7 +85,7 @@ A Cloudflare Workers Free cron-trigger relay is the second candidate. It has a f
 ## Still being built
 
 - Full shared publication ledger and reliable bidirectional Telegram reconciliation.
-- QO has registered execute-correct-test-commit-verify authority, transactional playbooks, a durable Eastern Time repair ledger, and live checks for the homepage, news JSON, PWA manifest/icon, RSS, sitemap and RV route. The repair set remains bounded: unknown code faults and uncertain Telegram deliveries are escalated rather than guessed. Broader source circuit breakers, Telegram reconciliation and independent QA execution remain in progress.
+- QO has registered execute-correct-test-commit-verify authority, transactional playbooks, a durable Eastern Time repair ledger, and live checks for the homepage, news JSON, PWA manifest/icon, RSS, sitemap and RV route. The repair set remains bounded: unknown code faults and uncertain Telegram deliveries are escalated rather than guessed. Agent 1 now applies a three-failure, one-hour source-level circuit breaker and probes the source again after cooldown; cached replay of last-good source items and automated Telegram uncertainty reconciliation remain in progress. Independent QA execution also remains in progress.
 - Separate Agent 2 social analytics/growth workflow and Agent D research workflow.
 - Reliable extraction/review of inaccessible Telegram/X media and clips.
 - A measured decision on whether cron-job.org is needed.
