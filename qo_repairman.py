@@ -69,6 +69,9 @@ def freshness_age_seconds(updated, now=None):
         current = current.replace(tzinfo=timezone.utc)
     return max(0, int((current.astimezone(timezone.utc) - published.astimezone(timezone.utc)).total_seconds()))
 
+def is_news_stale(age_seconds, max_age_seconds=2700):
+    return int(age_seconds) > int(max_age_seconds)
+
 def github_api(path, method="GET", payload=None):
     token = os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
     if not token:
@@ -192,7 +195,7 @@ def main():
             "updated": data.get("updated"),
             "age_seconds": age_seconds,
             "max_age_seconds": 2700,
-            "stale": age_seconds > 2700,
+            "stale": is_news_stale(age_seconds, 2700),
         }
         checks.append(f"Live news.json HTTP and structure: PASS; age={age_seconds}s; stale={freshness['stale']}")
         if freshness["stale"]:
