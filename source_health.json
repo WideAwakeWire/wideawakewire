@@ -410,10 +410,11 @@
   "usa/Reuters": {
     "last_success": "2026-12-25T08:38:22.405335+00:00",
     "last_item_count": 20,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "last_failure": "2026-12-25T10:15:24.629750+00:00"
   },
   "usa/CBS News": {
     "last_success": "2026-12-25T08:38:22.405335+00:00",
