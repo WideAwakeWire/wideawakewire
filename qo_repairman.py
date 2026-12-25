@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parent
 HTML = ROOT / "docs" / "index.html"
 NEWS_URL = "https://wideawakewire.github.io/wideawakewire/news.json"
 SITE_URL = "https://wideawakewire.github.io/wideawakewire/"
-KNOWN_BAD = r'/^[\\w]+\\/\\d+$/'
-KNOWN_GOOD = r'/^[\w]+\/\d+$/'
+KNOWN_BAD = r'/^[\\w]+/\\d+$/'
+KNOWN_GOOD = r'/^[\\w]+\\/\\d+$/'
 def run(cmd):
     return subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, timeout=180)
 def js_check():
