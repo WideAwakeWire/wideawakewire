@@ -24,7 +24,7 @@ jobs:
 
       - name: Validate source code and data
         run: |
-          python -m py_compile fetch_news.py telegram_publish.py
+          python -m py_compile fetch_news.py telegram_publish.py source_health.py
           python -m unittest discover -s tests -v
           python -m json.tool feeds.json > /dev/null
           python -m json.tool my_summaries.json > /dev/null
@@ -69,7 +69,7 @@ jobs:
         run: |
           git config user.name "wideawakewire-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add docs/ telegram_sent.json
+          git add docs/ telegram_sent.json telegram_uncertain.json source_health.json
           if ! git diff --cached --quiet; then
             git commit -m "Update news and Telegram history"
             git pull --rebase origin main
