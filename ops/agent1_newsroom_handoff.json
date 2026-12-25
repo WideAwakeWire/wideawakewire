@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-25T08:48:55.659277-05:00",
-  "issue_count": 29,
+  "created_at_et": "2026-12-25T09:01:42.525628-05:00",
+  "issue_count": 28,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -198,14 +198,6 @@
       "disabled_until": "2026-12-25T15:45:28.912403+00:00"
     },
     {
-      "source": "world/Global Research",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-25T13:45:28.912403+00:00",
-      "disabled_until": null
-    },
-    {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
       "consecutive_failures": 7,
@@ -245,6 +237,5 @@
       "last_failure": "2026-12-25T13:45:28.912403+00:00",
       "disabled_until": "2026-12-25T14:45:28.912403+00:00"
     }
-  ],
-  "updated_at_et": "2026-12-25T08:51:30-05:00"
+  ]
 }
