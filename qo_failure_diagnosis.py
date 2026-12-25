@@ -63,6 +63,7 @@ def main():
     # Replaying a job that has reached Telegram publication can duplicate a post.
     publish_was_attempted = any(
         "publish" in str(step.get("name", "")).lower()
+        and step.get("conclusion") in ("success", "failure")
         for job in jobs_data.get("jobs", []) for step in job.get("steps", [])
     )
     safe_retry = run.get("name") == "Update news" and not publish_was_attempted
