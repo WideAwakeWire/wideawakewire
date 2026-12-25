@@ -60,6 +60,12 @@ def main():
         raise RuntimeError(f"Could not retrieve failed jobs (HTTP {jobs_status})")
     jobs_data = json.loads(jobs_raw)
     failed_jobs = [j for j in jobs_data.get("jobs", []) if j.get("conclusion") == "failure"]
+    # Replaying a job that has reached Telegram publication can duplicate a post.
+    publish_was_attempted = any(
+        "publish" in str(step.get("name", "")).lower()
+        for job in jobs_data.get("jobs", []) for step in job.get("steps", [])
+    )
+    safe_retry = run.get("name") == "Update news" and not publish_was_attempted
     failed_steps = [
         {"job": j.get("name"), "step": s.get("name")}
         for j in failed_jobs for s in j.get("steps", [])
@@ -106,7 +112,7 @@ def main():
 
     # A single failed-job retry is permitted only for transient infrastructure faults.
     # run_attempt prevents workflow_run events caused by the retry from looping.
-    if retry_reason and attempt < 2:
+    if retry_reason and attempt < 2 and safe_retry:
         status, body = request(f"/repos/{REPO}/actions/runs/{run_id}/rerun-failed-jobs", "POST")
         if status in (201, 202):
             outcome = "RETRY_REQUESTED"
@@ -114,7 +120,7 @@ def main():
         else:
             action = f"Transient failure identified, but safe retry request was rejected (HTTP {status}); escalated. {body.decode('utf-8', 'replace')[:300]}"
     elif retry_reason:
-        action = "Transient failure identified, but the one-retry limit is already used. Escalated; no retry loop."
+        action = "Transient failure identified, but replay is unsafe because publication may have been attempted, the workflow is not allowlisted, or the one-retry limit is used. Escalated; no retry loop."
 
     report = {
         "agent": "QO Failure Investigator",
