@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-25T12:18:19.995849-05:00",
+  "created_at_et": "2026-12-25T12:31:46.673918-05:00",
   "issue_count": 28,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -16,42 +16,42 @@
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T15:30:28.385806+00:00",
-      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
+      "last_failure": "2026-12-25T17:30:47.971081+00:00",
+      "disabled_until": "2026-12-25T19:30:47.971081+00:00"
     },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T15:30:28.385806+00:00",
-      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
+      "last_failure": "2026-12-25T17:30:47.971081+00:00",
+      "disabled_until": "2026-12-25T19:30:47.971081+00:00"
     },
     {
       "source": "rv/X @ChristineEM2000",
       "status": "QUARANTINED",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T15:30:28.385806+00:00",
-      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
+      "last_failure": "2026-12-25T17:30:47.971081+00:00",
+      "disabled_until": "2026-12-25T19:30:47.971081+00:00"
     },
     {
       "source": "rv/X @PaulGoldEagle",
       "status": "QUARANTINED",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T15:30:28.385806+00:00",
-      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
+      "last_failure": "2026-12-25T17:30:47.971081+00:00",
+      "disabled_until": "2026-12-25T19:30:47.971081+00:00"
     },
     {
       "source": "rv/X @argosaki",
       "status": "QUARANTINED",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T15:30:28.385806+00:00",
-      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
+      "last_failure": "2026-12-25T17:30:47.971081+00:00",
+      "disabled_until": "2026-12-25T19:30:47.971081+00:00"
     },
     {
       "source": "rv/X @EXIT_FIAT",
@@ -142,14 +142,6 @@
       "disabled_until": "2026-12-25T18:15:27.585818+00:00"
     },
     {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T15:30:28.385806+00:00",
-      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
-    },
-    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 10,
@@ -196,6 +188,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-25T16:00:40.955095+00:00",
       "disabled_until": "2026-12-25T18:00:40.955095+00:00"
+    },
+    {
+      "source": "world/Global Research",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2026-12-25T17:30:47.971081+00:00",
+      "disabled_until": null
     },
     {
       "source": "world/Epoch Times World",
