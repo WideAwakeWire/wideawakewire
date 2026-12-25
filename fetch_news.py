@@ -5,6 +5,7 @@ import json, re, html, os, shutil, subprocess, urllib.request, urllib.parse, con
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
+from source_health import load_health, should_skip, record_success, record_failure, save_health
 
 KEEP = timedelta(hours=36)
 MAX_GROUPS = 150
@@ -521,6 +522,7 @@ def main():
     except Exception: manual = []
     sections = []
     routed_to_usa = []
+    source_health = load_health()
     section_order = {section["id"]: index for index, section in enumerate(cfg["sections"])}
     try:
         control = json.load(open("control_center.json", encoding="utf-8"))
@@ -547,26 +549,38 @@ def main():
                          required_labels=c.get("required_labels"))))
         for h in s.get("x_accounts", []):
             jobs.append(("X @" + h, lambda h=h: read_x(h, topics)))
-        def run_source_job(pair):
-            label, job = pair
-            try:
-                return label, job(), None
-            except Exception as error:
-                return label, [], error
+        active_jobs = []
+        for label, job in jobs:
+            health_key = f"{s['id']}/{label}"
+            if should_skip(source_health, health_key, now):
+                print(f"QUARANTINED {health_key}: cooldown active; source remains configured")
+                continue
+            active_jobs.append((label, job, health_key))
 
-        # Independent feeds and public channels are fetched concurrently so a slow
-        # X/Telegram endpoint does not hold the entire 15-minute newsroom cycle.
+        def run_source_job(pair):
+            label, job, health_key = pair
+            try:
+                return label, health_key, job(), None
+            except Exception as error:
+                return label, health_key, [], error
+
+        # Independent feeds and public channels are fetched concurrently; the
+        # source circuit breaker isolates only the failing source, never its desk.
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
-            for label, raw_items, error in executor.map(run_source_job, jobs):
+            for label, health_key, raw_items, error in executor.map(run_source_job, active_jobs):
                 if error:
-                    print(f"FAIL {s['id']}/{label}: {error}")
+                    entry = record_failure(source_health, health_key, error, now)
+                    save_health(source_health)
+                    print(f"FAIL {health_key}: {error} (consecutive={entry['consecutive_failures']}, state={entry['status']})")
                     continue
                 got = [i for i in raw_items if now - keep < i["time"] <= now + timedelta(minutes=5)]
+                record_success(source_health, health_key, len(got), now)
+                save_health(source_health)
                 if s["id"] == "rv":
                     routed_to_usa.extend(i for i in got if i.get("route_section") == "usa")
                     got = [i for i in got if i.get("route_section") != "usa"]
                 items += got
-                print(f"ok   {s['id']}/{label}: {len(got)}")
+                print(f"ok   {health_key}: {len(got)}")
         # Keep publisher-authored long-form notes linked, not copied into WAW.
         mine = []   # hand-written summary cards (my_summaries.json) sit beside the automatic ones
         for m in manual:
