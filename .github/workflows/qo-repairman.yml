@@ -29,7 +29,6 @@ permissions:
   pages: read
 jobs:
   monitor-diagnose-repair:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -40,7 +39,7 @@ jobs:
           python -m py_compile qo_failure_diagnosis.py qo_repairman.py qo_repair_playbooks.py fetch_news.py telegram_publish.py source_health.py
           python -m unittest discover -s tests -v
       - name: Diagnose failed Update news run and recover safely
-        if: github.event_name == 'workflow_run'
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_EVENT_PATH: ${{ github.event_path }}
