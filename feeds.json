@@ -106,18 +106,25 @@
         {
           "name": "Epoch Times US",
           "kind": "alt",
-          "url": "https://www.theepochtimes.com/c-us/feed",
-          "site": "https://www.theepochtimes.com"
+          "url": "https://feed.theepochtimes.com/us/feed",
+          "site": "https://www.theepochtimes.com/rssfeeds",
+          "legacy_url": "https://www.theepochtimes.com/c-us/feed"
         },
         {
           "name": "Breaking Points",
           "kind": "alt",
-          "site": "https://www.breakingpoints.com"
+          "site": "https://breakingpoints.com",
+          "legacy_site": "https://www.breakingpoints.com",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/e7fd5ae7-7621-4e41-9b85-b0ab0164b634/4c1a5135-4197-47c9-b19b-b0ab0164b667/podcast.rss",
+          "source_type": "public_podcast_rss"
         },
         {
           "name": "Real America's Voice",
           "kind": "alt",
-          "site": "https://www.realamericasvoice.com"
+          "site": "https://americasvoice.news/",
+          "legacy_site": "https://www.realamericasvoice.com",
+          "url": "https://rss.libsyn.com/shows/629460/destinations/5550680.xml",
+          "source_type": "public_podcast_rss"
         }
       ],
       "telegram": [
@@ -635,8 +642,9 @@
         {
           "name": "MuckRock",
           "kind": "alt",
-          "url": "https://www.muckrock.com/news/archives/feed/",
-          "site": "https://www.muckrock.com/"
+          "url": "https://www.muckrock.com/news/feeds",
+          "site": "https://www.muckrock.com/",
+          "legacy_url": "https://www.muckrock.com/news/archives/feed/"
         }
       ],
       "telegram": [],
