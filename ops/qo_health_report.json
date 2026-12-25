@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T06:16:04.719209-05:00",
+  "timestamp_et": "2026-12-25T06:17:11.790873-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=618s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=685s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 0",
-    "Source circuit breaker: 31 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
+    "Source circuit breaker: 30 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
     "updated": "2026-12-25T11:05:46.516073+00:00",
-    "age_seconds": 618,
+    "age_seconds": 685,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -31,43 +31,43 @@
   "source_faults": [
     {
       "source": "rv/X @PatriotRodSteel",
-      "status": "FAILING",
-      "consecutive_failures": 2,
+      "status": "QUARANTINED",
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:05:46.516073+00:00",
-      "disabled_until": null
+      "last_failure": "2026-12-25T11:15:29.152720+00:00",
+      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
     },
     {
       "source": "rv/X @wolviechosenone",
-      "status": "FAILING",
-      "consecutive_failures": 2,
+      "status": "QUARANTINED",
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:05:46.516073+00:00",
-      "disabled_until": null
+      "last_failure": "2026-12-25T11:15:29.152720+00:00",
+      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
     },
     {
       "source": "rv/X @ChristineEM2000",
-      "status": "FAILING",
-      "consecutive_failures": 2,
+      "status": "QUARANTINED",
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:05:46.516073+00:00",
-      "disabled_until": null
+      "last_failure": "2026-12-25T11:15:29.152720+00:00",
+      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
     },
     {
       "source": "rv/X @PaulGoldEagle",
-      "status": "FAILING",
-      "consecutive_failures": 2,
+      "status": "QUARANTINED",
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:05:46.516073+00:00",
-      "disabled_until": null
+      "last_failure": "2026-12-25T11:15:29.152720+00:00",
+      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
     },
     {
       "source": "rv/X @argosaki",
-      "status": "FAILING",
-      "consecutive_failures": 2,
+      "status": "QUARANTINED",
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:05:46.516073+00:00",
-      "disabled_until": null
+      "last_failure": "2026-12-25T11:15:29.152720+00:00",
+      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
     },
     {
       "source": "rv/X @EXIT_FIAT",
@@ -156,14 +156,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-25T10:45:30.789609+00:00",
       "disabled_until": "2026-12-25T11:45:30.789609+00:00"
-    },
-    {
-      "source": "usa/Reuters",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:05:46.516073+00:00",
-      "disabled_until": null
     },
     {
       "source": "usa/Newsmax",
@@ -278,6 +270,6 @@
       "disabled_until": "2026-12-25T11:22:10.953775+00:00"
     }
   ],
-  "duration_seconds": 0.42,
-  "commit": "43841fe0a8418284b470565cea0a29ae33d2309f"
+  "duration_seconds": 1.01,
+  "commit": "49a1d702162877afb90fdbdde76acd8c9fa520c0"
 }
