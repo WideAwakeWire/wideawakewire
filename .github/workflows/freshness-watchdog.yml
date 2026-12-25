@@ -21,11 +21,9 @@ jobs:
   freshness:
     runs-on: ubuntu-latest
     steps:
-      - name: Check published news age and restart stale updates
-        id: watchdog
+      - name: Check published news age
+        id: freshness
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -Eeuo pipefail
           python - <<'PY' >> "$GITHUB_OUTPUT"
@@ -43,41 +41,42 @@ jobs:
               print(f"age_seconds={age}")
               print(f"updated={stamp.isoformat()}")
               print(f"stale={'true' if age > 2700 else 'false'}")
-              print(f"check_error=")
+              print("check_error=")
           except Exception as exc:
               print("age_seconds=-1")
               print("updated=unavailable")
               print("stale=true")
-              print("check_error=" + str(exc).replace("\n"," ")[:400])
+              print("check_error=" + str(exc).replace("\\n"," ")[:400])
           PY
-          echo "Published news age: ${{ steps.watchdog.outputs.age_seconds }} seconds"
-          echo "Published timestamp: ${{ steps.watchdog.outputs.updated }}"
-          if [ "${{ steps.watchdog.outputs.stale }}" = "true" ]; then
-            echo "News is older than 45 minutes (or unavailable); checking for an active update."
-            active="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow update.yml --status in_progress --json databaseId --jq 'length')"
-            if [ "$active" -eq 0 ]; then
-              gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/update.yml/dispatches" --method POST -f ref=main
-              echo "Recovery dispatch accepted at $(date -u +%FT%TZ)."
-              echo "restart_requested=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "An Update news run is already in progress; no duplicate dispatch."
-              echo "restart_requested=false" >> "$GITHUB_OUTPUT"
-            fi
+      - name: Restart update when news is older than 45 minutes
+        id: recovery
+        if: steps.freshness.outputs.stale == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          active="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow update.yml --status in_progress --json databaseId --jq 'length')"
+          if [ "$active" -eq 0 ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/update.yml/dispatches" --method POST -f ref=main
+            echo "restart_requested=true" >> "$GITHUB_OUTPUT"
+            echo "Recovery dispatch accepted at $(date -u +%FT%TZ)."
           else
-            echo "News is within the 45-minute freshness limit."
             echo "restart_requested=false" >> "$GITHUB_OUTPUT"
+            echo "An Update news run is already in progress; no duplicate dispatch."
           fi
-      - name: Preserve watchdog repair report
+      - name: Record freshness result
         if: always()
         shell: bash
         run: |
           {
             echo "## WAW news freshness watchdog"
             echo "- Checked: $(date -u +%FT%TZ)"
-            echo "- Published age (seconds): ${{ steps.watchdog.outputs.age_seconds }}"
-            echo "- Published updated timestamp: ${{ steps.watchdog.outputs.updated }}"
-            echo "- Restart requested: ${{ steps.watchdog.outputs.restart_requested }}"
-            echo "- Check error: ${{ steps.watchdog.outputs.check_error }}"
+            echo "- Published age (seconds): ${{ steps.freshness.outputs.age_seconds }}"
+            echo "- Published updated timestamp: ${{ steps.freshness.outputs.updated }}"
+            echo "- Stale: ${{ steps.freshness.outputs.stale }}"
+            echo "- Restart requested: ${{ steps.recovery.outputs.restart_requested }}"
+            echo "- Check error: ${{ steps.freshness.outputs.check_error }}"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Retain watchdog report artifact
         if: always()
