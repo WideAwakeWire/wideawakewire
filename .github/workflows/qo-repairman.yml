@@ -69,7 +69,7 @@ jobs:
         run: |
           {
             echo "## QO Repairman"
-            echo "- Time: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+            echo "- Time: $(TZ=America/New_York date +'%Y-%m-%d %H:%M:%S %Z')"
             echo "- Outcome: ${{ job.status }}"
             echo "- Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } >> "$GITHUB_STEP_SUMMARY"
