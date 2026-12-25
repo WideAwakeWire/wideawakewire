@@ -12,7 +12,7 @@ SITE_URL = "https://wideawakewire.github.io/wideawakewire/"
 KNOWN_BAD = r'/^[\\w]+\\/\\d+$/'
 KNOWN_GOOD = r'/^[\w]+\/\d+$/'
 def run(cmd):
-    return subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True)
+    return subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, timeout=180)
 def js_check():
     page = HTML.read_text(encoding="utf-8")
     m = re.search(r"<script>(.*?)</script>", page, re.S)
@@ -97,6 +97,6 @@ def main():
             checks.append(f"Live {label}: PASS")
         print(json.dumps({"agent":"QO-repairman","timestamp_et":stamp,"result":"HEALTHY","repaired":repaired,"checks":checks,"duration_seconds":round(time.monotonic()-started,2)}))
     except Exception as e:
-        print(json.dumps({"agent":"QO-repairman","timestamp_utc":stamp,"result":"BLOCKED","repaired":repaired,"checks":checks,"error":str(e),"duration_seconds":round(time.monotonic()-started,2)}))
+        print(json.dumps({"agent":"QO-repairman","timestamp_et":stamp,"result":"BLOCKED","repaired":repaired,"checks":checks,"error":str(e),"duration_seconds":round(time.monotonic()-started,2)}))
         sys.exit(1)
 if __name__ == "__main__": main()
