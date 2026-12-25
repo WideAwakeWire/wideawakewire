@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T18:10:18.394085-05:00",
+  "timestamp_et": "2026-12-25T18:16:16.454662-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=584s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=420s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-25T23:00:34.354230+00:00",
-    "age_seconds": 584,
+    "updated": "2026-12-25T23:09:15.848341+00:00",
+    "age_seconds": 420,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,14 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-25T23:09:15.848341+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -166,6 +158,14 @@
       "disabled_until": "2026-12-26T00:45:25.555204+00:00"
     },
     {
+      "source": "usa/Reuters",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-25T23:15:23.903692+00:00",
+      "disabled_until": "2026-12-26T01:15:23.903692+00:00"
+    },
+    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 15,
@@ -254,6 +254,6 @@
       "disabled_until": "2026-12-26T00:00:34.354230+00:00"
     }
   ],
-  "duration_seconds": 0.94,
-  "commit": "175b5949f036c3f5b8fb9384e4e7eb332030d3ef"
+  "duration_seconds": 0.81,
+  "commit": "eca03d3a718ce59a3e04a1436fe06c0374f6b359"
 }
