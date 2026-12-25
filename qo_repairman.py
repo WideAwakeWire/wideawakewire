@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """QO-repairman: bounded WAW operations watchdog and safe self-repair."""
 import json, re, subprocess, sys, time
-from datetime import datetime, timezone
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent
@@ -48,7 +49,7 @@ def fetch(url):
     with urlopen(req, timeout=20) as r: return r.status, r.read()
 def main():
     started = time.monotonic()
-    stamp = datetime.now(timezone.utc).isoformat()
+    stamp = datetime.now(ZoneInfo("America/New_York")).isoformat()
     repaired = False
     checks = []
     try:
@@ -73,9 +74,20 @@ def main():
             raise RuntimeError("Published news JSON failed validation")
         checks.append("Live news.json HTTP and structure: PASS")
         status, body = fetch(SITE_URL)
-        if status != 200: raise RuntimeError(f"Live site returned HTTP {status}")
-        checks.append("Live homepage HTTP: PASS")
-        print(json.dumps({"agent":"QO-repairman","timestamp_utc":stamp,"result":"HEALTHY","repaired":repaired,"checks":checks,"duration_seconds":round(time.monotonic()-started,2)}))
+        if status != 200 or b"Wide Awake Wire" not in body:
+            raise RuntimeError(f"Live homepage failed content check (HTTP {status})")
+        checks.append("Live homepage HTTP and content: PASS")
+        for label, url in (
+            ("PWA manifest", "https://wideawakewire.github.io/wideawakewire/manifest.json"),
+            ("service worker", "https://wideawakewire.github.io/wideawakewire/service-worker.js"),
+            ("RSS feed", "https://wideawakewire.github.io/wideawakewire/rss.xml"),
+            ("sitemap", "https://wideawakewire.github.io/wideawakewire/sitemap.xml"),
+        ):
+            status, body = fetch(url)
+            if status != 200 or not body:
+                raise RuntimeError(f"Live {label} check failed (HTTP {status})")
+            checks.append(f"Live {label}: PASS")
+        print(json.dumps({"agent":"QO-repairman","timestamp_et":stamp,"result":"HEALTHY","repaired":repaired,"checks":checks,"duration_seconds":round(time.monotonic()-started,2)}))
     except Exception as e:
         print(json.dumps({"agent":"QO-repairman","timestamp_utc":stamp,"result":"BLOCKED","repaired":repaired,"checks":checks,"error":str(e),"duration_seconds":round(time.monotonic()-started,2)}))
         sys.exit(1)
