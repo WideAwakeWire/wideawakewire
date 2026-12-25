@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-25T08:22:35.765585-05:00",
-  "issue_count": 29,
+  "created_at_et": "2026-12-25T08:30:45.015863-05:00",
+  "issue_count": 28,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -14,52 +14,44 @@
   ],
   "issues": [
     {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-25T13:15:24.170645+00:00",
-      "disabled_until": null
-    },
-    {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:15:29.152720+00:00",
-      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
+      "last_failure": "2026-12-25T13:29:50.533194+00:00",
+      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
     },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:15:29.152720+00:00",
-      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
+      "last_failure": "2026-12-25T13:29:50.533194+00:00",
+      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
     },
     {
       "source": "rv/X @ChristineEM2000",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:15:29.152720+00:00",
-      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
+      "last_failure": "2026-12-25T13:29:50.533194+00:00",
+      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
     },
     {
       "source": "rv/X @PaulGoldEagle",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:15:29.152720+00:00",
-      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
+      "last_failure": "2026-12-25T13:29:50.533194+00:00",
+      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
     },
     {
       "source": "rv/X @argosaki",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T11:15:29.152720+00:00",
-      "disabled_until": "2026-12-25T13:15:29.152720+00:00"
+      "last_failure": "2026-12-25T13:29:50.533194+00:00",
+      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
     },
     {
       "source": "rv/X @EXIT_FIAT",
