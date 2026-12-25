@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "mission": "self-healing WAW operations with evidence, bounded repairs, tests, rollback and live verification",
+  "timezone": "America/New_York",
+  "budget_usd": 0,
+  "global_rules": {
+    "repair_not_monitor_only": true,
+    "snapshot_before_mutation": true,
+    "verify_after_mutation": true,
+    "rollback_on_failed_verification": true,
+    "record_every_incident": true,
+    "bounded_retries_only": true,
+    "no_secret_or_permission_mutations": true,
+    "no_new_external_services": true,
+    "no_social_publishing_without_approval": true,
+    "no_paid_actions": true,
+    "telegram_ambiguous_send_retry": false
+  },
+  "repair_states": ["DETECTED", "DIAGNOSED", "REPAIRING", "VERIFYING", "RESOLVED", "ROLLED_BACK", "ESCALATED", "UNCERTAIN"],
+  "agents": {
+    "agent1_news": {"owns":["USA Breaking","Worldwide","source registry","feed ingestion"],"allowed":["bounded_read_retry","single_source_circuit_breaker","derived_data_rebuild","explicit_metadata_correction"],"forbidden":["source_deletion","unsupported_editorial_changes","credential_changes"]},
+    "agent2_growth": {"owns":["organic SEO","audience research","growth drafts","measurement"],"allowed":["research","draft","link_validation","calendar_preparation"],"approval_required":["social_publish","social_schedule","account_changes","paid_promotion","new_connections"]},
+    "agent3_rv": {"owns":["RV/GCR classification","source-grounded summaries","media permission checks"],"allowed":["content_based_routing","verification_labels","summary_correction_from_source","embed_health_checks"],"forbidden":["title_only_RV_classification","unverified_claim_as_fact","copyright_bypass","full_podcast_repost"]},
+    "agentD_disclosure": {"owns":["Disclosure intake","primary-source verification"],"allowed":["provenance_labeling","verification_status","source_attributed_correction"]},
+    "agentQA": {"owns":["independent audits","correction tickets","re-audit"],"allowed":["create_ticket","verify_fix","reopen_regression"]},
+    "agentQO_operations": {"owns":["site","PWA","GitHub Actions","generated data","Telegram transport","deployment"],"allowed":["registered_playbook_execution","staged_rebuild","safe_retry","rollback","live_probe"],"forbidden":["secret_changes","permission_expansion","billing","new_service","uncertain_telegram_resend","unbounded_code_rewrite"]},
+    "agentAM_approval": {"owns":["approval package preparation"],"allowed":["prepare_exact_decision_package"],"forbidden":["self_approval","approval_bypass"]}
+  },
+  "verification_gates": {
+    "python":"py_compile plus unittest",
+    "javascript":"node --check plus live smoke check",
+    "json":"parse plus schema and freshness checks",
+    "website":"HTTP 200 plus expected page content",
+    "pages":"build success plus live probe",
+    "telegram":"API acknowledgement and message_id; timeout is UNCERTAIN",
+    "repair":"backup, apply, test, rollback on any failed test"
+  }
+}
