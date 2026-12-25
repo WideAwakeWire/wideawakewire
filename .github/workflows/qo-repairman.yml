@@ -6,6 +6,8 @@ on:
       - 'qo_repairman.py'
       - 'qo_failure_diagnosis.py'
       - 'qo_repair_playbooks.py'
+      - 'source_health.py'
+      - 'source_health.json'
       - 'tests/**'
       - 'ops/repair_policy.json'
       - 'AGENT_OPERATING_MANUAL.md'
@@ -39,7 +41,7 @@ jobs:
           ref: main
       - name: Validate agent scripts
         run: |
-          python -m py_compile qo_failure_diagnosis.py qo_repairman.py qo_repair_playbooks.py fetch_news.py telegram_publish.py
+          python -m py_compile qo_failure_diagnosis.py qo_repairman.py qo_repair_playbooks.py fetch_news.py telegram_publish.py source_health.py
           python -m unittest discover -s tests -v
       - name: Diagnose failed Update news run and recover safely
         if: github.event_name == 'workflow_run'
