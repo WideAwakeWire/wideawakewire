@@ -37,6 +37,8 @@ def record_failure(state, key, error, now=None):
         "last_error": str(error)[:500],
         "status": "FAILING"
     })
+    entry.pop("manual_retry_pending", None)
+    entry.pop("manual_retry_note", None)
     message = str(error).lower()
     # Respect upstream rate limits immediately. Repeating a 429 every 15 minutes
     # worsens the problem and creates no useful new evidence.
@@ -66,6 +68,8 @@ def record_success(state, key, item_count, now=None):
         "last_error": None
     })
     entry.pop("quarantine_reason", None)
+    entry.pop("manual_retry_pending", None)
+    entry.pop("manual_retry_note", None)
     return entry
 
 def save_health(state, path=STATE_FILE):
