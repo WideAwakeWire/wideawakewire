@@ -65,6 +65,7 @@ def record_success(state, key, item_count, now=None):
         "disabled_until": None,
         "last_error": None
     })
+    entry.pop("quarantine_reason", None)
     return entry
 
 def save_health(state, path=STATE_FILE):
