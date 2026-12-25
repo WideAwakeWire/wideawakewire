@@ -58,7 +58,7 @@ class TelegramPublisherTests(unittest.TestCase):
         }]}]}
         stories = publisher.build_stories(news)
         self.assertEqual(len(stories), 1)
-        self.assertIn("RV UPDATE", publisher.render_message(stories[0]))
+        self.assertIn("<b>RV update</b>", publisher.render_message(stories[0]))
         self.assertEqual(stories[0]["key"], publisher.hashlib.sha256(b"https://example.com").hexdigest())
 
 if __name__ == "__main__":
