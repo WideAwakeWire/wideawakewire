@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-25T14:01:34.899273-05:00",
-  "issue_count": 28,
+  "created_at_et": "2026-12-25T14:17:00.127931-05:00",
+  "issue_count": 30,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -206,6 +206,14 @@
       "disabled_until": "2026-12-25T19:30:29.695880+00:00"
     },
     {
+      "source": "world/France 24",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2026-12-25T19:15:37.827414+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
       "consecutive_failures": 11,
@@ -236,6 +244,14 @@
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
       "last_failure": "2026-12-25T18:30:29.695880+00:00",
       "disabled_until": "2026-12-25T19:30:29.695880+00:00"
+    },
+    {
+      "source": "disclosure/U.S. Department of Justice — Press Releases (Official)",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.justice.gov/news/rss?type=press_release&m=1 failed (HTTPError: HTTP Error 401: Unauthorized); site fallback https://www.justice.gov/news/press-releases also failed (RuntimeError: no feed found for https://www.justice.gov/news/press-releases)",
+      "last_failure": "2026-12-25T19:15:37.827414+00:00",
+      "disabled_until": null
     }
   ]
 }

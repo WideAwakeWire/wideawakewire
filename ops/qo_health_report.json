@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T14:15:08.529270-05:00",
+  "timestamp_et": "2026-12-25T14:17:00.127931-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=875s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=986s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 1",
-    "Source circuit breaker: 28 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
+    "Source circuit breaker: 30 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
     "updated": "2026-12-25T19:00:33.573543+00:00",
-    "age_seconds": 875,
+    "age_seconds": 986,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -222,6 +222,14 @@
       "disabled_until": "2026-12-25T19:30:29.695880+00:00"
     },
     {
+      "source": "world/France 24",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2026-12-25T19:15:37.827414+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
       "consecutive_failures": 11,
@@ -252,8 +260,16 @@
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
       "last_failure": "2026-12-25T18:30:29.695880+00:00",
       "disabled_until": "2026-12-25T19:30:29.695880+00:00"
+    },
+    {
+      "source": "disclosure/U.S. Department of Justice — Press Releases (Official)",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.justice.gov/news/rss?type=press_release&m=1 failed (HTTPError: HTTP Error 401: Unauthorized); site fallback https://www.justice.gov/news/press-releases also failed (RuntimeError: no feed found for https://www.justice.gov/news/press-releases)",
+      "last_failure": "2026-12-25T19:15:37.827414+00:00",
+      "disabled_until": null
     }
   ],
-  "duration_seconds": 0.44,
-  "commit": "09103513f0ccd96fda7027f4c2974b88a5021c48"
+  "duration_seconds": 0.89,
+  "commit": "260db47710a682cdfa053190cc56e2e4d197ed01"
 }
