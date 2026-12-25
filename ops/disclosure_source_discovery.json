@@ -23,7 +23,7 @@
         "provenance": "repository_configured",
         "last_success": "2026-12-25T10:45:30Z",
         "items": 0,
-        "status": "fetch success; zero parsed entries; investigate"
+        "status": "fetch succeeded; zero qualifying items in the configured 168-hour window; feed-content/format comparison still needed"
       },
       {
         "name": "NARA News",
@@ -31,7 +31,7 @@
         "provenance": "repository_configured",
         "last_success": "2026-12-25T10:45:30Z",
         "items": 0,
-        "status": "fetch success; zero parsed entries; current content unconfirmed"
+        "status": "fetch succeeded; zero qualifying items in the configured 168-hour window; low-frequency feed may explain this, current endpoint still needs content verification"
       }
     ],
     "investigations_are_separate": true,
@@ -76,7 +76,7 @@
       "platform": "official RSS candidate",
       "provenance": "repository_configured",
       "owner": "National Archives and Records Administration",
-      "validation": "Collector success but zero parsed items; historical official documentation confirms its former RSS role; current content not confirmed.",
+      "validation": "Collector fetch succeeded but zero items qualified within the 168-hour retention window; historical official documentation confirms its RSS role. This is not proof of parser failure or dead endpoint.",
       "status": "needs current endpoint test"
     }
   ],
@@ -92,8 +92,8 @@
     }
   ],
   "gaps": [
-    "FBI National Press Releases fetches but parses zero items despite official index showing Dec 22 releases; compare RSS 1.0, RSS 2.0 and Atom in collector environment.",
-    "NARA configured RSS endpoint fetches but parses zero items; no replacement endpoint verified, so none guessed into feeds.json.",
+    "FBI National Press Releases fetches but has zero qualifying items in the 168-hour window despite official index showing Dec 22 releases; compare RSS 1.0, RSS 2.0 and Atom in collector environment.",
+    "NARA configured RSS endpoint fetches but has zero qualifying items in the 168-hour window; no replacement endpoint verified, so none guessed into feeds.json.",
     "House Oversight and CIA FOIA are verified HTML indexes, not validated RSS/API endpoints; automated parsing remains outstanding.",
     "FOIA.gov API documentation requires an API key; no key or account was created.",
     "Disclosure includes noisy forwarded Telegram material; non-forwarded WAW posts are excluded by existing code, but forwarded items remain distinct from official records."
