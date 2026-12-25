@@ -71,7 +71,7 @@ def main():
         p = run([sys.executable, "-m", "py_compile", "fetch_news.py", "telegram_publish.py"])
         if p.returncode: raise RuntimeError("Python compile failed: "+p.stderr)
         checks.append("Python syntax: PASS")
-        for name in ("feeds.json","my_summaries.json","rv_daily_summary.json","docs/news.json"):
+        for name in ("feeds.json","my_summaries.json","rv_daily_summary.json","docs/news.json","source_health.json"):
             json.loads((ROOT/name).read_text(encoding="utf-8"))
         checks.append("JSON data files: PASS")
         if repair_ticker(): repaired = True
@@ -108,7 +108,12 @@ def main():
         if not isinstance(uncertain, dict):
             raise RuntimeError("Telegram uncertain-delivery ledger is invalid")
         checks.append(f"Telegram delivery uncertainty holds: {len(uncertain)}")
-        report = {"agent":"QO-repairman","timestamp_et":stamp,"result":"DEGRADED" if uncertain else "HEALTHY","repaired":repaired,"checks":checks,"duration_seconds":round(time.monotonic()-started,2),"commit":os.environ.get("GITHUB_SHA")}
+        source_health = json.loads((ROOT / "source_health.json").read_text(encoding="utf-8"))
+        if not isinstance(source_health, dict):
+            raise RuntimeError("Source health state is invalid")
+        source_faults = [key for key, value in source_health.items() if value.get("status") in ("FAILING", "QUARANTINED")]
+        checks.append(f"Source circuit breaker: {len(source_faults)} source(s) failing or quarantined")
+        report = {"agent":"QO-repairman","timestamp_et":stamp,"result":"DEGRADED" if uncertain or source_faults else "HEALTHY","repaired":repaired,"checks":checks,"duration_seconds":round(time.monotonic()-started,2),"commit":os.environ.get("GITHUB_SHA")}
         save_health_report(report)
         print(json.dumps(report))
     except Exception as e:
