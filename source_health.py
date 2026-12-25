@@ -6,6 +6,7 @@ from pathlib import Path
 STATE_FILE = Path("source_health.json")
 FAILURE_THRESHOLD = 3
 COOLDOWN = timedelta(hours=1)
+RATE_LIMIT_COOLDOWN = timedelta(hours=2)
 
 def load_health(path=STATE_FILE):
     try:
@@ -36,9 +37,17 @@ def record_failure(state, key, error, now=None):
         "last_error": str(error)[:500],
         "status": "FAILING"
     })
-    if failures >= FAILURE_THRESHOLD:
+    message = str(error).lower()
+    # Respect upstream rate limits immediately. Repeating a 429 every 15 minutes
+    # worsens the problem and creates no useful new evidence.
+    if "429" in message or "too many requests" in message or "rate limit" in message:
+        entry["disabled_until"] = (now + RATE_LIMIT_COOLDOWN).isoformat()
+        entry["status"] = "QUARANTINED"
+        entry["quarantine_reason"] = "RATE_LIMIT"
+    elif failures >= FAILURE_THRESHOLD:
         entry["disabled_until"] = (now + COOLDOWN).isoformat()
         entry["status"] = "QUARANTINED"
+        entry["quarantine_reason"] = "REPEATED_FAILURE"
     return entry
 
 def record_success(state, key, item_count, now=None):
