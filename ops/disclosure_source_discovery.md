@@ -5,8 +5,8 @@ Run: 2026-12-25 08:44:45 America/New_York
 ## Baseline
 - Disclosure is enabled with DOJ, FBI National Press Releases and NARA feeds.
 - DOJ: last successful collector fetch 2026-12-25 10:45 UTC, 21 entries; 15 DOJ-origin items visible in the pre-update Disclosure snapshot.
-- FBI National Press Releases: successful fetch but zero parsed items although the official press-release index lists Dec 22 entries.
-- NARA: successful fetch but zero parsed items; current alternative not verified.
+- FBI National Press Releases: successful fetch but zero qualifying items in the configured 168-hour window although the official press-release index lists Dec 22 entries.
+- NARA: successful fetch but zero qualifying items in the configured 168-hour window; current alternative not verified.
 - Investigations feeds are separate and are not counted as Disclosure coverage.
 
 ## Candidates evaluated
