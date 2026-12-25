@@ -16,23 +16,140 @@
     "no_paid_actions": true,
     "telegram_ambiguous_send_retry": false
   },
-  "repair_states": ["DETECTED", "DIAGNOSED", "REPAIRING", "VERIFYING", "RESOLVED", "ROLLED_BACK", "ESCALATED", "UNCERTAIN"],
+  "repair_states": [
+    "DETECTED",
+    "DIAGNOSED",
+    "REPAIRING",
+    "VERIFYING",
+    "RESOLVED",
+    "ROLLED_BACK",
+    "ESCALATED",
+    "UNCERTAIN"
+  ],
   "agents": {
-    "agent1_news": {"owns":["USA Breaking","Worldwide","source registry","feed ingestion"],"allowed":["bounded_read_retry","single_source_circuit_breaker","derived_data_rebuild","explicit_metadata_correction"],"forbidden":["source_deletion","unsupported_editorial_changes","credential_changes"]},
-    "agent2_growth": {"owns":["organic SEO","audience research","growth drafts","measurement"],"allowed":["research","draft","link_validation","calendar_preparation"],"approval_required":["social_publish","social_schedule","account_changes","paid_promotion","new_connections"]},
-    "agent3_rv": {"owns":["RV/GCR classification","source-grounded summaries","media permission checks"],"allowed":["content_based_routing","verification_labels","summary_correction_from_source","embed_health_checks"],"forbidden":["title_only_RV_classification","unverified_claim_as_fact","copyright_bypass","full_podcast_repost"]},
-    "agentD_disclosure": {"owns":["Disclosure intake","primary-source verification"],"allowed":["provenance_labeling","verification_status","source_attributed_correction"]},
-    "agentQA": {"owns":["independent audits","correction tickets","re-audit"],"allowed":["create_ticket","verify_fix","reopen_regression"]},
-    "agentQO_operations": {"owns":["site","PWA","GitHub Actions","generated data","Telegram transport","deployment"],"allowed":["registered_playbook_execution","staged_rebuild","safe_retry","rollback","live_probe"],"forbidden":["secret_changes","permission_expansion","billing","new_service","uncertain_telegram_resend","unbounded_code_rewrite"]},
-    "agentAM_approval": {"owns":["approval package preparation"],"allowed":["prepare_exact_decision_package"],"forbidden":["self_approval","approval_bypass"]}
+    "agent1_newsroom_site": {
+      "owns": [
+        "news collection and editorial verification",
+        "source discovery and registry",
+        "USA Breaking and Worldwide newsroom coverage",
+        "RV and Wealth Preservation editorial content",
+        "website/PWA content and features",
+        "story-level Telegram distribution"
+      ],
+      "allowed": [
+        "safe feed/parser repair",
+        "content-based classification correction",
+        "derived-news rebuild",
+        "source health remediation within policy",
+        "website/PWA bug fixes with tests",
+        "source-attributed summary correction"
+      ],
+      "must": [
+        "diagnose root cause",
+        "implement safe $0 repair directly",
+        "add regression test where practical",
+        "verify published/live result",
+        "hand off workflow infrastructure to Agent 2"
+      ],
+      "forbidden": [
+        "social publishing without approval",
+        "secret/permission changes",
+        "paid services",
+        "unverified claim presented as fact"
+      ]
+    },
+    "agent2_operations": {
+      "owns": [
+        "GitHub Actions and workflow orchestration",
+        "scheduling and freshness monitoring",
+        "Telegram transport reliability and delivery reconciliation",
+        "deployment and system health",
+        "incident management and agent coordination",
+        "QO deterministic repair scripts and recovery"
+      ],
+      "allowed": [
+        "bounded safe retries",
+        "registered transactional repair playbooks",
+        "staged rebuilds",
+        "workflow configuration repairs",
+        "live health probes",
+        "rollback and escalation"
+      ],
+      "must": [
+        "diagnose exact cause from logs and state",
+        "repair directly when safe and authorized",
+        "rerun validation and relevant workflows",
+        "verify live freshness and delivery",
+        "persist incident and repair evidence",
+        "coordinate Agent 1 and Agent 3 handoffs"
+      ],
+      "forbidden": [
+        "secret/credential/permission changes",
+        "billing or new services",
+        "uncertain Telegram resend",
+        "unbounded source rewrites",
+        "social publishing without approval"
+      ]
+    },
+    "agent3_social_growth": {
+      "owns": [
+        "organic audience growth",
+        "SEO and discoverability recommendations",
+        "social channel research and analytics",
+        "growth experiments and content drafts",
+        "traffic and subscriber performance measurement"
+      ],
+      "allowed": [
+        "research",
+        "drafts",
+        "link validation",
+        "analytics",
+        "calendar preparation"
+      ],
+      "approval_required": [
+        "social publishing",
+        "social scheduling",
+        "account changes",
+        "paid promotion",
+        "new connections"
+      ],
+      "forbidden": [
+        "modifying newsroom collection pipeline",
+        "changing website code directly",
+        "publishing without approval"
+      ]
+    },
+    "agentD_disclosure": {
+      "status": "Disclosure research workstream currently embedded in Agent 1 instructions; not a separately scheduled automation until an automation slot is authorized.",
+      "owns": [
+        "Disclosure source discovery",
+        "primary-source document verification",
+        "Disclosure intake and provenance"
+      ],
+      "allowed": [
+        "source registration",
+        "provenance labeling",
+        "verification status updates",
+        "source-attributed corrections"
+      ]
+    }
   },
   "verification_gates": {
-    "python":"py_compile plus unittest",
-    "javascript":"node --check plus live smoke check",
-    "json":"parse plus schema and freshness checks",
-    "website":"HTTP 200 plus expected page content",
-    "pages":"build success plus live probe",
-    "telegram":"API acknowledgement and message_id; timeout is UNCERTAIN",
-    "repair":"backup, apply, test, rollback on any failed test"
+    "python": "py_compile plus unittest",
+    "javascript": "node --check plus live smoke check",
+    "json": "parse plus schema and freshness checks",
+    "website": "HTTP 200 plus expected page content",
+    "pages": "build success plus live probe",
+    "telegram": "API acknowledgement and message_id; timeout is UNCERTAIN",
+    "repair": "backup, apply, test, rollback on any failed test"
+  },
+  "execution_model": {
+    "scheduled_agents": [
+      "agent1_newsroom_site",
+      "agent2_operations",
+      "agent3_social_growth"
+    ],
+    "qo_is": "deterministic repair code executed under Agent 2, not an independently scheduled AI agent",
+    "disclosure_is": "an Agent 1 workstream until a separate scheduled slot is available"
   }
 }
