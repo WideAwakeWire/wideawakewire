@@ -59,7 +59,7 @@ def save_health_report(payload):
     ops.mkdir(parents=True, exist_ok=True)
     target = ops / "qo_health_report.json"
     temporary = target.with_suffix(".tmp")
-    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(target)
 
 def main():
