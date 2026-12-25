@@ -73,6 +73,11 @@ jobs:
               break
             fi
             if [ "$attempt" -lt 5 ]; then
+              stashed=false
+              if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
+                git stash push --include-untracked -m "waw-preserve-generated-files-during-ledger-retry"
+                stashed=true
+              fi
               fetched=false
               for fetch_attempt in 1 2 3; do
                 if git fetch origin main; then fetched=true; break; fi
@@ -82,9 +87,13 @@ jobs:
               if [ "$fetched" = true ]; then
                 if ! git rebase origin/main; then
                   git rebase --abort || true
+                  if [ "$stashed" = true ]; then git stash pop || true; fi
                   echo "::error::Telegram state persistence rebase conflicted."
                   exit 1
                 fi
+              fi
+              if [ "$stashed" = true ]; then
+                git stash pop
               fi
               sleep $((attempt * 5))
             fi
