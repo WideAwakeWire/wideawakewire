@@ -95,7 +95,12 @@ def main():
             if status != 200 or not body:
                 raise RuntimeError(f"Live {label} check failed (HTTP {status})")
             checks.append(f"Live {label}: PASS")
-        print(json.dumps({"agent":"QO-repairman","timestamp_et":stamp,"result":"HEALTHY","repaired":repaired,"checks":checks,"duration_seconds":round(time.monotonic()-started,2)}))
+        uncertain_path = ROOT / "telegram_uncertain.json"
+        uncertain = json.loads(uncertain_path.read_text(encoding="utf-8")) if uncertain_path.exists() else {}
+        if not isinstance(uncertain, dict):
+            raise RuntimeError("Telegram uncertain-delivery ledger is invalid")
+        checks.append(f"Telegram delivery uncertainty holds: {len(uncertain)}")
+        print(json.dumps({"agent":"QO-repairman","timestamp_et":stamp,"result":"DEGRADED" if uncertain else "HEALTHY","repaired":repaired,"checks":checks,"duration_seconds":round(time.monotonic()-started,2)}))
     except Exception as e:
         print(json.dumps({"agent":"QO-repairman","timestamp_et":stamp,"result":"BLOCKED","repaired":repaired,"checks":checks,"error":str(e),"duration_seconds":round(time.monotonic()-started,2)}))
         sys.exit(1)
