@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -84,15 +85,24 @@ def regenerate_news():
         return False
     except Exception:
         pass
-    def apply():
-        result = run([sys.executable, "fetch_news.py"])
-        if result.returncode:
-            raise RuntimeError("Feed rebuild failed: " + (result.stderr or result.stdout)[-1200:])
-        return True
-    changed = transaction([NEWS], apply, validate_news)
-    if changed:
-        print("PLAYBOOK_APPLIED: generated news JSON rebuilt and verified")
-    return changed
+    # fetch_news.py writes multiple derived assets, not only news.json.
+    # Snapshot the complete published docs tree so a failed rebuild cannot
+    # leave mixed-generation HTML, RSS, sitemap or department pages.
+    with tempfile.TemporaryDirectory(prefix="waw-qo-backup-") as temporary:
+        backup = Path(temporary) / "docs"
+        shutil.copytree(ROOT / "docs", backup)
+        try:
+            result = run([sys.executable, "fetch_news.py"])
+            if result.returncode:
+                raise RuntimeError("Feed rebuild failed: " + (result.stderr or result.stdout)[-1200:])
+            validate_news()
+            validate_js()
+        except Exception:
+            shutil.rmtree(ROOT / "docs", ignore_errors=True)
+            shutil.copytree(backup, ROOT / "docs")
+            raise
+    print("PLAYBOOK_APPLIED: complete generated docs tree rebuilt and verified")
+    return True
 
 def persist_report(results, status):
     OPS.mkdir(parents=True, exist_ok=True)
