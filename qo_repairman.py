@@ -78,8 +78,9 @@ def main():
             raise RuntimeError(f"Live homepage failed content check (HTTP {status})")
         checks.append("Live homepage HTTP and content: PASS")
         for label, url in (
-            ("PWA manifest", "https://wideawakewire.github.io/wideawakewire/manifest.json"),
-            ("service worker", "https://wideawakewire.github.io/wideawakewire/service-worker.js"),
+            ("PWA manifest", "https://wideawakewire.github.io/wideawakewire/manifest.webmanifest"),
+            ("PWA icon", "https://wideawakewire.github.io/wideawakewire/icon-192.png"),
+            ("RV department", "https://wideawakewire.github.io/wideawakewire/rv/"),
             ("RSS feed", "https://wideawakewire.github.io/wideawakewire/rss.xml"),
             ("sitemap", "https://wideawakewire.github.io/wideawakewire/sitemap.xml"),
         ):
