@@ -416,11 +416,11 @@
   "usa/Reuters": {
     "last_success": "2026-12-25T11:15:29.152720+00:00",
     "last_item_count": 24,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-25T11:05:46.516073+00:00"
+    "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
+    "last_failure": "2026-12-25T11:43:26.574131+00:00"
   },
   "usa/CBS News": {
     "last_success": "2026-12-25T08:38:22.405335+00:00",
