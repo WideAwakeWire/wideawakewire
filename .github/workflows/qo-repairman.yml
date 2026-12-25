@@ -11,7 +11,6 @@ on:
       - 'ops/repair_policy.json'
       - 'AGENT_OPERATING_MANUAL.md'
       - '.github/workflows/qo-repairman.yml'
-      - 'docs/index.html'
       - 'fetch_news.py'
       - 'telegram_publish.py'
       - '.github/workflows/update.yml'
@@ -56,12 +55,11 @@ jobs:
       - name: Commit verified repair and diagnostic report
         if: always()
         run: |
-          git add -A -- docs/index.html docs/news.json ops/
-          if [ -f qo_failure_report.json ]; then git add qo_failure_report.json; fi
+          git add -A -- docs/index.html docs/news.json
           if ! git diff --cached --quiet; then
             git config user.name "WAW QO Repairman"
             git config user.email "qo-repairman@users.noreply.github.com"
-            git commit -m "QO: record diagnosis and verified safe repair"
+            git commit -m "QO: apply verified site repair"
             git push origin main
           fi
       - name: Record QO result
