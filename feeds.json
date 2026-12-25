@@ -574,7 +574,26 @@
       "name": "Disclosure",
       "enabled": true,
       "keep_hours": 168,
-      "feeds": [],
+      "feeds": [
+        {
+          "name": "U.S. Department of Justice — Press Releases (Official)",
+          "kind": "alt",
+          "url": "https://www.justice.gov/news/rss?type=press_release&m=1",
+          "site": "https://www.justice.gov/news/press-releases"
+        },
+        {
+          "name": "FBI — National Press Releases (Official)",
+          "kind": "alt",
+          "url": "https://www.fbi.gov/feeds/national-press-releases/atom.xml",
+          "site": "https://www.fbi.gov/news/press-releases"
+        },
+        {
+          "name": "National Archives — News (Official)",
+          "kind": "alt",
+          "url": "https://www.archives.gov/news/rss.php",
+          "site": "https://www.archives.gov/news"
+        }
+      ],
       "telegram": [
         {
           "name": "breaking911_911",
