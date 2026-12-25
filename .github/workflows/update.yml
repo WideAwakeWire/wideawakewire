@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - feeds.json
+      - fetch_news.py
+      - source_health.py
+      - tests/test_source_health.py
+      - tests/test_feed_job_errors.py
 
 concurrency:
   group: wideawakewire-news-update
