@@ -34,11 +34,11 @@
   "rv/Dinar Opinions": {
     "last_success": "2026-12-25T12:24:56.125829+00:00",
     "last_item_count": 10,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-25T12:15:46.655172+00:00"
+    "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+    "last_failure": "2026-12-25T13:15:24.170645+00:00"
   },
   "rv/Frank26 / KTFA": {
     "last_success": "2026-12-25T08:38:22.405335+00:00",
@@ -562,12 +562,12 @@
     "last_error": null
   },
   "world/Global Research": {
-    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_success": "2026-12-25T13:15:24.170645+00:00",
     "last_item_count": 2,
-    "consecutive_failures": 1,
-    "status": "FAILING",
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
     "disabled_until": null,
-    "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
+    "last_error": null,
     "last_failure": "2026-12-25T13:00:49.952697+00:00"
   },
   "world/Antiwar.com": {
