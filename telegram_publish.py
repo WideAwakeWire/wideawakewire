@@ -1,83 +1,134 @@
-import json
-import os
-import urllib.request
-import urllib.parse
+#!/usr/bin/env python3
+"""Reliable WAW Telegram publisher.
+
+A send is attempted once. Network timeouts are delivery-uncertain: blind retries
+can duplicate a message because Telegram sendMessage has no client idempotency key.
+Only an explicit HTTP 429 rejection is retried once.
+"""
 import hashlib
 import html
+import json
+import os
+import socket
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone, timedelta
+from pathlib import Path
 
-NEWS_FILE = "docs/news.json"
-STATE_FILE = "telegram_sent.json"
-
+NEWS_FILE = Path("docs/news.json")
+STATE_FILE = Path("telegram_sent.json")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
-
-ICONS = {
-    "usa": "🇺🇸",
-    "worldwide": "🌎",
-    "rv": "🚐",
-    "wealth": "🏦",
-    "disclosure": "🔎",
-    "investigations": "📂"
-}
-
+ICONS = {"usa":"🇺🇸","worldwide":"🌎","rv":"🚐","wealth":"🏦","disclosure":"🔎","investigations":"📂"}
 
 def load_json(path, default):
     try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
+        with path.open(encoding="utf-8") as stream:
+            return json.load(stream)
     except FileNotFoundError:
         return default
 
+def atomic_write_json(path, value):
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
 
-def send_message(message):
-    import time
-from datetime import datetime, timezone, timedelta
-
-def _parse_time(value):
+def parse_time(value):
     try:
         return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
     except (AttributeError, TypeError, ValueError):
         return None
-    import socket
 
+def validate_news(news):
+    if not isinstance(news, dict) or not isinstance(news.get("sections"), list):
+        raise ValueError("news.json must contain a sections array")
+    for section in news["sections"]:
+        if not isinstance(section, dict) or not isinstance(section.get("groups", []), list):
+            raise ValueError("Each news section must contain a groups array")
+    return news
+
+def send_message(message, opener=None, sleeper=time.sleep):
+    """Send once; retry only an explicit Telegram rate-limit rejection."""
+    if not BOT_TOKEN or not CHAT_ID:
+        raise RuntimeError("Telegram credentials are not configured")
+    opener = opener or urllib.request.urlopen
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-
     data = urllib.parse.urlencode({
-        "chat_id": CHAT_ID,
-        "text": message,
-        "parse_mode": "HTML",
+        "chat_id": CHAT_ID, "text": message, "parse_mode": "HTML",
         "disable_web_page_preview": "false"
-    }).encode()
-
-    for attempt in range(5):
+    }).encode("utf-8")
+    for attempt in range(2):
+        request = urllib.request.Request(url, data=data)
         try:
-            request = urllib.request.Request(url, data=data)
-
-            with urllib.request.urlopen(request, timeout=90) as response:
+            with opener(request, timeout=30) as response:
                 result = json.loads(response.read())
-
             if not result.get("ok"):
-                raise RuntimeError(str(result))
-
-            print("Telegram message delivered.")
-            return
-
+                raise RuntimeError("Telegram returned an unsuccessful response")
+            return result.get("result", {}).get("message_id")
+        except urllib.error.HTTPError as error:
+            if error.code == 429 and attempt == 0:
+                try:
+                    payload = json.loads(error.read().decode("utf-8", "replace"))
+                    delay = int(payload.get("parameters", {}).get("retry_after", 5))
+                except (ValueError, TypeError, AttributeError):
+                    delay = 5
+                sleeper(min(max(delay, 1), 60))
+                continue
+            raise
         except (urllib.error.URLError, TimeoutError, socket.timeout) as error:
-            print(f"Connection attempt {attempt + 1}: {error}")
+            raise RuntimeError("Telegram delivery is UNCERTAIN; do not auto-retry this story") from error
+    raise RuntimeError("Telegram rate limit persisted after one safe retry")
 
-            if attempt == 4:
-                raise
+def build_stories(news):
+    stories = []
+    for section in news["sections"]:
+        if section.get("enabled") is not True:
+            continue
+        section_id = section.get("id", "")
+        category = section.get("name", "News")
+        icon = ICONS.get(section_id, "📰")
+        for group in section.get("groups", []):
+            headline = str(group.get("headline", "")).strip()
+            sources = group.get("sources", [])
+            if not headline or not isinstance(sources, list) or not sources:
+                continue
+            link = str(sources[0].get("link", "")).strip()
+            if not link:
+                continue
+            source_names = list(dict.fromkeys(
+                str(source.get("name", "")).strip()
+                for source in sources if source.get("name")
+            ))
+            key = hashlib.sha256(link.encode("utf-8")).hexdigest()
+            stories.append({
+                "key":key,"category":category,"icon":icon,"headline":headline,
+                "source":", ".join(source_names[:3]),"link":link,
+                "summary":str(group.get("summary", "")),"sources":sources[:4]
+            })
+    return stories
 
-            time.sleep(10 * (attempt + 1))
-
+def render_message(story):
+    source_links = "\n".join(
+        f"🔗 <a href=\"{html.escape(str(source.get('link', '')), quote=True)}\">"
+        f"{html.escape(str(source.get('name', 'Source')))}</a>"
+        for source in story["sources"][:4] if source.get("link")
+    )
+    return (
+        f"{story['icon']} <b>{html.escape(story['category'].upper())}</b>\n"
+        f"━━━━━━━━━━━━━━\n\n"
+        f"<b>{html.escape(story['headline'])}</b>\n\n"
+        f"{html.escape(story['summary'][:850])}\n\n"
+        f"📰 Source: {html.escape(story['source'])}\n"
+        f"{source_links}\n\n<i>Wide Awake Wire</i>"
+    )
 
 def main():
     if not BOT_TOKEN or not CHAT_ID:
         print("Telegram publishing skipped: bot token or chat ID secret is not configured.")
-        return
-
-    news = load_json(NEWS_FILE, {})
+        return 0
+    news = validate_news(load_json(NEWS_FILE, {}))
     sent = load_json(STATE_FILE, None)
     first_run = sent is None
     now = datetime.now(timezone.utc)
@@ -86,102 +137,31 @@ def main():
         sent = {key: now.isoformat() for key in sent}
     elif not isinstance(sent, dict):
         sent = {}
-    sent = {key: stamp for key, stamp in sent.items()
-            if _parse_time(stamp) and _parse_time(stamp) >= cutoff}
-
-    stories = []
-
-    for section in news.get("sections", []):
-
-        if section.get("enabled") is not True:
-            continue
-
-        section_id = section.get("id", "")
-        category = section.get("name", "News")
-        icon = ICONS.get(section_id, "📰")
-
-        for group in section.get("groups", []):
-
-            headline = group.get("headline", "").strip()
-            sources = group.get("sources", [])
-
-            if not headline or not sources:
-                continue
-
-            link = sources[0].get("link", "")
-
-            if not link:
-                continue
-
-            source_names = list(dict.fromkeys(
-                s.get("name", "")
-                for s in sources if s.get("name")
-            ))
-
-            key = hashlib.sha256(
-                link.encode("utf-8")
-            ).hexdigest()
-
-            stories.append({
-                "key": key,
-                "category": category,
-                "icon": icon,
-                "headline": headline,
-                "source": ", ".join(source_names[:3]),
-                "link": link,
-                "summary": group.get("summary", ""),
-                "sources": sources[:4]
-            })
-
+    sent = {key:stamp for key,stamp in sent.items() if parse_time(stamp) and parse_time(stamp) >= cutoff}
+    stories = build_stories(news)
     if first_run:
-        sent = {story["key"]: now.isoformat() for story in stories}
-        with open(STATE_FILE, "w", encoding="utf-8") as f:
-            json.dump(sent, f, indent=2)
+        atomic_write_json(STATE_FILE, {story["key"]:now.isoformat() for story in stories})
         print("Initial baseline saved.")
-        return
-
+        return 0
     sent_keys = set(sent)
-
-    new_stories = [
-        s for s in stories if s["key"] not in sent_keys
-    ]
-
+    new_stories = [story for story in stories if story["key"] not in sent_keys]
     failed = []
-
+    delivered = 0
     for story in reversed(new_stories):
-
-        message = (
-            f"{story['icon']} <b>{html.escape(story['category'].upper())}</b>\n"
-            f"━━━━━━━━━━━━━━\n\n"
-            f"<b>{html.escape(story['headline'])}</b>\n\n"
-            f"{html.escape(story.get('summary', '')[:850])}\n\n"
-            f"📰 Source: {html.escape(story['source'])}\n"
-            + "\n".join(
-                f"🔗 <a href=\"{html.escape(s.get('link', ''), quote=True)}\">{html.escape(s.get('name', 'Source'))}</a>"
-                for s in story.get('sources', [])[:4] if s.get('link')
-            )
-            + f"\n\n<i>Wide Awake Wire</i>"
-        )
-
         try:
-            send_message(message)
+            message_id = send_message(render_message(story))
         except Exception as error:
-            print("Telegram delivery failed:", story["headline"], str(error)[:180])
+            print("Telegram delivery not confirmed:", story["headline"], str(error)[:180])
             failed.append(story["headline"])
-            continue
+            break
         sent[story["key"]] = datetime.now(timezone.utc).isoformat()
-        with open(STATE_FILE, "w", encoding="utf-8") as f:
-            json.dump(sent, f, indent=2)
-
-        print("Published:", story["headline"])
-
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(sent, f, indent=2)
-
-    print(f"Published {len(new_stories) - len(failed)} of {len(new_stories)} new stories.")
+        atomic_write_json(STATE_FILE, sent)
+        delivered += 1
+        print("Published:", story["headline"], "message_id:", message_id)
+    print(f"Published {delivered} of {len(new_stories)} new stories.")
     if failed:
-        raise RuntimeError(f"Telegram delivery failed for {len(failed)} story/stories: " + "; ".join(failed[:5]))
-
+        raise RuntimeError("Telegram delivery failed or is uncertain for: " + "; ".join(failed[:5]))
+    return 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
