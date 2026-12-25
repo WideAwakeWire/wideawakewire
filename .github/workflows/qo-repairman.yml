@@ -5,6 +5,10 @@ on:
     paths:
       - 'qo_repairman.py'
       - 'qo_failure_diagnosis.py'
+      - 'qo_repair_playbooks.py'
+      - 'tests/**'
+      - 'ops/**'
+      - 'AGENT_OPERATING_MANUAL.md'
       - '.github/workflows/qo-repairman.yml'
       - 'docs/index.html'
       - 'fetch_news.py'
@@ -51,10 +55,10 @@ jobs:
       - name: Commit verified repair and diagnostic report
         if: always()
         run: |
-          if ! git diff --quiet -- docs/index.html docs/news.json qo_failure_report.json; then
+          if ! git diff --quiet -- docs/index.html docs/news.json qo_failure_report.json ops/; then
             git config user.name "WAW QO Repairman"
             git config user.email "qo-repairman@users.noreply.github.com"
-            git add docs/index.html docs/news.json qo_failure_report.json
+            git add docs/index.html docs/news.json qo_failure_report.json ops/
             git commit -m "QO: record diagnosis and verified safe repair"
             git push origin main
           fi
