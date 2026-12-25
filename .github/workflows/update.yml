@@ -72,11 +72,18 @@ jobs:
               break
             fi
             if [ "$attempt" -lt 5 ]; then
-              git fetch origin main
-              if ! git rebase origin/main; then
-                git rebase --abort || true
-                echo "::error::Telegram state persistence rebase conflicted."
-                exit 1
+              fetched=false
+              for fetch_attempt in 1 2 3; do
+                if git fetch origin main; then fetched=true; break; fi
+                echo "Fetch attempt $fetch_attempt failed; retrying."
+                sleep $((fetch_attempt * 3))
+              done
+              if [ "$fetched" = true ]; then
+                if ! git rebase origin/main; then
+                  git rebase --abort || true
+                  echo "::error::Telegram state persistence rebase conflicted."
+                  exit 1
+                fi
               fi
               sleep $((attempt * 5))
             fi
@@ -107,11 +114,18 @@ jobs:
             fi
             if [ "$attempt" -lt 5 ]; then
               echo "Push failed; fetching latest main and rebasing before retry."
-              git fetch origin main
-              if ! git rebase origin/main; then
-                git rebase --abort || true
-                echo "::error::Save retry stopped because rebase conflicted; preserving generated files in the job workspace."
-                exit 1
+              fetched=false
+              for fetch_attempt in 1 2 3; do
+                if git fetch origin main; then fetched=true; break; fi
+                echo "Fetch attempt $fetch_attempt failed; retrying."
+                sleep $((fetch_attempt * 3))
+              done
+              if [ "$fetched" = true ]; then
+                if ! git rebase origin/main; then
+                  git rebase --abort || true
+                  echo "::error::Save retry stopped because rebase conflicted; preserving generated files in the job workspace."
+                  exit 1
+                fi
               fi
               sleep $((attempt * 5))
             fi
