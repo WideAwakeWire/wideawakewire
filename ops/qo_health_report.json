@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T16:39:56.333469-05:00",
+  "timestamp_et": "2026-12-25T16:48:40.783954-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=564s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=577s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-25T21:30:32.436295+00:00",
-    "age_seconds": 564,
+    "updated": "2026-12-25T21:39:03.222465+00:00",
+    "age_seconds": 577,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -160,10 +160,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 13,
+      "consecutive_failures": 14,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-25T20:45:25.394418+00:00",
-      "disabled_until": "2026-12-25T21:45:25.394418+00:00"
+      "last_failure": "2026-12-25T21:45:28.587149+00:00",
+      "disabled_until": "2026-12-25T22:45:28.587149+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -208,26 +208,26 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 13,
+      "consecutive_failures": 14,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-25T20:45:25.394418+00:00",
-      "disabled_until": "2026-12-25T21:45:25.394418+00:00"
+      "last_failure": "2026-12-25T21:45:28.587149+00:00",
+      "disabled_until": "2026-12-25T22:45:28.587149+00:00"
     },
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 13,
+      "consecutive_failures": 14,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2026-12-25T20:45:25.394418+00:00",
-      "disabled_until": "2026-12-25T21:45:25.394418+00:00"
+      "last_failure": "2026-12-25T21:45:28.587149+00:00",
+      "disabled_until": "2026-12-25T22:45:28.587149+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 13,
+      "consecutive_failures": 14,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2026-12-25T20:45:25.394418+00:00",
-      "disabled_until": "2026-12-25T21:45:25.394418+00:00"
+      "last_failure": "2026-12-25T21:45:28.587149+00:00",
+      "disabled_until": "2026-12-25T22:45:28.587149+00:00"
     },
     {
       "source": "wealth/CoinDesk",
@@ -240,12 +240,12 @@
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 13,
+      "consecutive_failures": 14,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-25T20:45:25.394418+00:00",
-      "disabled_until": "2026-12-25T21:45:25.394418+00:00"
+      "last_failure": "2026-12-25T21:45:28.587149+00:00",
+      "disabled_until": "2026-12-25T22:45:28.587149+00:00"
     }
   ],
-  "duration_seconds": 0.92,
-  "commit": "d884373321bf2f31df0422a822d72d8503177480"
+  "duration_seconds": 0.57,
+  "commit": "efd2628323f330307617929cf07e71a317d29025"
 }
