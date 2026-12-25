@@ -1,5 +1,5 @@
 {
-  "note": "CONTROL PANEL. Each source has a kind: alt (main sources) or mainstream (only shown when it is a big story). To add a source: copy one line inside a feeds list, change name and url. To add a Telegram channel: type its name (no @) inside a telegram list. To add a section: copy a whole section block. Set enabled to true when a section is ready. Source endpoints refreshed 2026-12-25; changes to feeds.json, fetch_news.py, or source-health logic trigger an immediate newsroom collection run.",
+  "note": "CONTROL PANEL. Each source has a kind: alt (main sources) or mainstream (only shown when it is a big story). To add a source: copy one line inside a feeds list, change name and url. To add a Telegram channel: type its name (no @) inside a telegram list. To add a section: copy a whole section block. Set enabled to true when a section is ready. Source endpoints refreshed 2026-12-25; changes to feeds.json, fetch_news.py, or source-health logic trigger an immediate newsroom collection run. One-shot validation cycle queued for corrected feeds on 2026-12-25.",
   "settings": {
     "big_news_min_mainstream": 3
   },
