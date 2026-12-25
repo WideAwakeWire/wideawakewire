@@ -31,3 +31,13 @@ House Oversight and Science Committees publish staff report on National Academie
 - New Disclosure record manually ingested: 1.
 - Workflow/live page verification: pending.
 - Cost: $0.
+
+## Latest collector evidence — December 25, 2026, 08:48 ET
+
+- Run: https://github.com/WideAwakeWire/wideawakewire/actions/runs/51794444117 — completed successfully.
+- Source scan log at 08:48:16 ET: DOJ 14 qualifying items; FBI National Press Releases 0; NARA News 0; WAW Telegram Disclosure intake 32 forwarded items.
+- The run's checked-out revision predates the newly added FBI Top Stories feed and the manual House Oversight summary, so neither appears in the generated Disclosure snapshot from this run.
+- Validation: source/data checks passed; 25 unit tests passed; Fetch news, Telegram publish, Telegram-state persistence and Save updates all succeeded.
+- Output commit: 3b1a0071787b602c4cf8661888bfd807176db9fb.
+- The Pages build associated with that commit was cancelled amid repeated deployment triggers. A later build remains pending/in progress; live publication of the newest Disclosure item is not confirmed.
+- Telegram messages sent by this run: https://t.me/breaking911_911/6033 through https://t.me/breaking911_911/6042 (10 items). Website-first/live-deployment ordering was not independently verified.
