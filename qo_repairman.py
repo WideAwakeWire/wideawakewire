@@ -157,6 +157,7 @@ def recover_stale_news(age_seconds):
 
 def update_agent1_handoff(issues, timestamp_et):
     path = ROOT / "ops" / "agent1_newsroom_handoff.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
     if issues:
         existing = {}
         if path.exists():
