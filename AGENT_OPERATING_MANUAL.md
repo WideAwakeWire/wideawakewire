@@ -29,7 +29,7 @@ Keep Wide Awake Wire available, fresh, accurate, synchronized and free to operat
 ## Recovery rules
 - Source failures: isolate one source, not its whole section. Retain configuration and last-good record. Use exponential backoff with jitter and cooldown; probe recovery.
 - Generated data: build into staging, validate schema and freshness, then atomically replace. Preserve and restore last-known-good output on failure.
-- Website/PWA: check homepage, manifest, service worker, core JavaScript, news JSON, RSS, sitemap and department routes; verify HTTP success and expected content.
+- Website/PWA: check homepage, manifest, core JavaScript, news JSON, RSS, sitemap and department routes; verify HTTP success and expected content.
 - GitHub Actions: one bounded retry for clearly transient, idempotent work only. Never retry after an external side effect may have happened. Prevent self-trigger loops and concurrent writes.
 - Telegram: sendMessage has no client idempotency key. A timeout after transmission is uncertain. Do not resend automatically. Mark uncertain and reconcile channel history before any approved resend. Retry only explicit HTTP 429 rejection using retry_after.
 - Deployment: distinguish source commit, Pages build and live deployment. Confirm deployed SHA and probe the live site.
