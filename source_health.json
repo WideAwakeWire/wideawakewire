@@ -1,1 +1,646 @@
-{}
+{
+  "rv/Dinar Detectives": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 20,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Dinar Chronicles": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 10,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Search 4 Dinar": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Dinar Updates": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 10,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Dinar Opinions": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 10,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Frank26 / KTFA": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 8,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Dinar Recaps — MilitiaMan": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 2,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/TNT News / Dinar Chronicles": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 3,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Dinar Recaps — MarkZ highlights": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 2,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Dinar Recaps — Frank26 highlights": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 4,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Dinar Chronicles — Bruce's Big Call": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/Big Call Universe official archive": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/RVhighlights": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 6,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/DailyRvXrpMain": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 259,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/mikebara33": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 6,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/MelaniastasiaRomanov": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 10,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/bigdad1976": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/GESARA_Show_Intel": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 29,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/GESARAShow": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/ResetIntelligenceOfficial": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 16,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/breaking911_911": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 3,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "rv/X @PatriotRodSteel": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @wolviechosenone": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @ChristineEM2000": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @PaulGoldEagle": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @argosaki": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @EXIT_FIAT": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @majeed66224499": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @DavidXRPLion": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @AlexWestQNEWS": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @Melaniefarleyh": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @swisher1776": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @kalehalen": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @debbiedubois222": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @originalmarkz": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @BatDudeUpdates": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "rv/X @stacyj722": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "usa/U.S. Space Force (Official)": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/The White House (Official)": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 10,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/ZeroHedge": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 25,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/Gateway Pundit": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 16,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/Breitbart": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 41,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/Daily Caller": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 5,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/The Federalist": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 2,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/Daily Wire": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 23,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/The Blaze": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 16,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/Racket News": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 1,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/Fox News": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 25,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/NBC News": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 21,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/Reuters": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 20,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/CBS News": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 29,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/ABC News": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 17,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/NPR": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 10,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/Newsmax": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "no feed found for https://www.newsmax.com",
+    "status": "FAILING"
+  },
+  "usa/OANN": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 6,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/Epoch Times US": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "no feed found for https://www.theepochtimes.com",
+    "status": "FAILING"
+  },
+  "usa/Breaking Points": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "no feed found for https://www.breakingpoints.com",
+    "status": "FAILING"
+  },
+  "usa/Real America's Voice": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 404: Not Found",
+    "status": "FAILING"
+  },
+  "usa/RealDonaldoTrumpo": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "usa/X @timcastIRL": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "usa/X @mattwalsh": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "usa/X @megynkelly": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "usa/X @glennbeck": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "usa/X @realDonaldTrump": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "world/RT": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 17,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "world/Global Research": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 2,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "world/Antiwar.com": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "world/The Grayzone": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 1,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "world/Consortium News": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 4,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "world/Epoch Times World": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "not well-formed (invalid token): line 2, column 110",
+    "status": "FAILING"
+  },
+  "world/BBC World": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 23,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "world/Al Jazeera": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 25,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "world/DW": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 17,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "world/France 24": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 24,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "world/The Guardian": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 28,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "disclosure/breaking911_911": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 31,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "investigations/National Security Archive": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "no feed found for https://nsarchive.gwu.edu/",
+    "status": "FAILING"
+  },
+  "investigations/ProPublica Investigations": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 18,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "investigations/American Oversight": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "investigations/MuckRock": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "no feed found for https://www.muckrock.com/",
+    "status": "FAILING"
+  },
+  "wealth/Bitcoin Magazine": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 10,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "wealth/CoinDesk": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "FAILING"
+  },
+  "wealth/Cointelegraph": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 30,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "wealth/Decrypt": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 17,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "wealth/The Block": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 16,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "wealth/Coinbase Blog": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-25T08:38:22.405335+00:00",
+    "last_error": "HTTP Error 403: Forbidden",
+    "status": "FAILING"
+  },
+  "wealth/Ethereum Foundation": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 1,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  },
+  "wealth/Bitcoin Core": {
+    "last_success": "2026-12-25T08:38:22.405335+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
+  }
+}
