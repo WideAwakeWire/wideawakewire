@@ -12,7 +12,7 @@ How it works: GitHub runs `fetch_news.py` every 15 minutes, saves `docs/news.jso
 
 Add a Telegram channel: open `feeds.json`, put the channel name (no @) inside a `"telegram": []` list, e.g. `"telegram": ["somechannel"]`. Only public channels work.
 Add a section later: set its `"enabled"` to `true` and add feeds. No code changes needed.
-If a source fails, the Actions log shows `FAIL` with the reason. Fix or delete that line in `feeds.json`.
+A source that repeatedly fails is automatically isolated by the Agent 1 circuit breaker after three consecutive failures, then probed again after a one-hour cooldown. Its entry remains in `feeds.json`; do not delete it just because of a temporary outage.
 
 ## Sources: main vs. extra
 - `"kind": "alt"` = your main sources. Every story from them is shown.
@@ -23,6 +23,6 @@ If a source fails, the Actions log shows `FAIL` with the reason. Fix or delete t
 
 ## Control Center and operations
 
-See [CONTROL_CENTER.md](CONTROL_CENTER.md) for the WAW desk responsibilities, Eastern Time schedule, approval boundaries, Telegram synchronization rules, and implementation status. The machine-readable execution settings are in [control_center.json](control_center.json). The RV desk is first in each scheduled collection cycle; the public website tab order is unchanged.
+See [CONTROL_CENTER.md](CONTROL_CENTER.md) for the WAW desk responsibilities, Eastern Time schedule, approval boundaries, Telegram synchronization rules, and implementation status. The [Agent Operating Manual](AGENT_OPERATING_MANUAL.md) defines executable repair authority and verification rules. The machine-readable execution settings are in [control_center.json](control_center.json). The RV desk is first in each scheduled collection cycle; the public website tab order is unchanged.
 
 The workflow validates Python, JSON and the website's inline JavaScript before collecting news. Failed Telegram deliveries are reported as failed workflow runs rather than silently hidden. Scheduled runs use the `America/New_York` time zone. GitHub scheduling can still be delayed; an external free scheduler is only a fallback and is not enabled unless the run history shows it is needed.
