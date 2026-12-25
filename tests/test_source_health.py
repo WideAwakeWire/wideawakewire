@@ -31,6 +31,13 @@ class SourceHealthTests(unittest.TestCase):
         self.assertEqual(self.state["rv/Feed B"]["status"], "HEALTHY")
         self.assertFalse(should_skip(self.state, "rv/Feed B", self.now + timedelta(hours=2)))
 
+
+    def test_success_clears_quarantine_reason(self):
+        record_failure(self.state, "rv/X @example", "HTTP Error 429: Too Many Requests", self.now)
+        record_success(self.state, "rv/X @example", 3, self.now + timedelta(hours=3))
+        self.assertNotIn("quarantine_reason", self.state["rv/X @example"])
+        self.assertIsNone(self.state["rv/X @example"]["disabled_until"])
+
     def test_one_or_two_failures_do_not_quarantine(self):
         record_failure(self.state, "world/Feed C", "timeout", self.now)
         record_failure(self.state, "world/Feed C", "timeout", self.now)
