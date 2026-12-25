@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T10:08:32.349672-05:00",
+  "timestamp_et": "2026-12-25T10:16:17.997384-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=480s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=945s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 0",
-    "Source circuit breaker: 28 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
+    "Source circuit breaker: 27 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
     "updated": "2026-12-25T15:00:32.598983+00:00",
-    "age_seconds": 480,
+    "age_seconds": 945,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -158,14 +158,6 @@
       "disabled_until": "2026-12-25T16:15:26.974845+00:00"
     },
     {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T13:00:49.952697+00:00",
-      "disabled_until": "2026-12-25T15:00:49.952697+00:00"
-    },
-    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 8,
@@ -254,6 +246,6 @@
       "disabled_until": "2026-12-25T16:00:32.598983+00:00"
     }
   ],
-  "duration_seconds": 0.92,
-  "commit": "c261b6abea75fd3af415147c2e38f162b3c826bf"
+  "duration_seconds": 0.88,
+  "commit": "2f312aef6e4dce21e17277b2fd3465630daaa6d6"
 }
