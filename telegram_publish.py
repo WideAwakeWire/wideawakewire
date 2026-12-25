@@ -19,9 +19,14 @@ from pathlib import Path
 
 NEWS_FILE = Path("docs/news.json")
 STATE_FILE = Path("telegram_sent.json")
+UNCERTAIN_FILE = Path("telegram_uncertain.json")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 ICONS = {"usa":"🇺🇸","worldwide":"🌎","rv":"🚐","wealth":"🏦","disclosure":"🔎","investigations":"📂"}
+
+class DeliveryUncertain(RuntimeError):
+    """The remote side may have accepted a send; automatic replay is unsafe."""
+
 
 def load_json(path, default):
     try:
@@ -78,7 +83,7 @@ def send_message(message, opener=None, sleeper=time.sleep):
                 continue
             raise
         except (urllib.error.URLError, TimeoutError, socket.timeout) as error:
-            raise RuntimeError("Telegram delivery is UNCERTAIN; do not auto-retry this story") from error
+            raise DeliveryUncertain("Telegram delivery is UNCERTAIN; do not auto-retry this story") from error
     raise RuntimeError("Telegram rate limit persisted after one safe retry")
 
 def build_stories(news):
@@ -124,6 +129,15 @@ def render_message(story):
         f"{source_links}\n\n<i>Wide Awake Wire</i>"
     )
 
+def record_uncertain(uncertain, story, error):
+    uncertain[story["key"]] = {
+        "headline": story["headline"], "link": story["link"],
+        "recorded_at": datetime.now(timezone.utc).isoformat(),
+        "status": "UNCERTAIN", "reason": str(error)[:240]
+    }
+    atomic_write_json(UNCERTAIN_FILE, uncertain)
+
+
 def main():
     if not BOT_TOKEN or not CHAT_ID:
         print("Telegram publishing skipped: bot token or chat ID secret is not configured.")
@@ -143,15 +157,26 @@ def main():
         atomic_write_json(STATE_FILE, {story["key"]:now.isoformat() for story in stories})
         print("Initial baseline saved.")
         return 0
+    uncertain = load_json(UNCERTAIN_FILE, {})
+    if not isinstance(uncertain, dict):
+        raise ValueError("telegram_uncertain.json must contain an object")
     sent_keys = set(sent)
-    new_stories = [story for story in stories if story["key"] not in sent_keys]
+    uncertain_keys = set(uncertain)
+    new_stories = [story for story in stories if story["key"] not in sent_keys and story["key"] not in uncertain_keys]
+    if uncertain_keys:
+        print(f"Telegram has {len(uncertain_keys)} unresolved delivery outcome(s); these stories are held to prevent duplicates.")
     failed = []
     delivered = 0
     for story in reversed(new_stories):
         try:
             message_id = send_message(render_message(story))
+        except DeliveryUncertain as error:
+            record_uncertain(uncertain, story, error)
+            print("Telegram delivery UNCERTAIN; story held from automatic resend:", story["headline"])
+            failed.append(story["headline"])
+            break
         except Exception as error:
-            print("Telegram delivery not confirmed:", story["headline"], str(error)[:180])
+            print("Telegram delivery rejected or failed:", story["headline"], str(error)[:180])
             failed.append(story["headline"])
             break
         sent[story["key"]] = datetime.now(timezone.utc).isoformat()
