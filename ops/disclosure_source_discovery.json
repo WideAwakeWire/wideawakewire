@@ -103,5 +103,49 @@
     "Test FBI RSS 1.0 and RSS 2.0 in GitHub Actions.",
     "Find a current NARA primary feed or retain explicit zero-item status.",
     "Implement source-specific HTML index parsing for House Oversight and CIA FOIA with regression tests."
-  ]
+  ],
+  "latest_collector_scan": {
+    "run_id": 51794444117,
+    "run_url": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/51794444117",
+    "job_completed_at_utc": "2026-12-25T13:48:43Z",
+    "source_scan_log_time_utc": "2026-12-25T13:48:16Z",
+    "results": [
+      {
+        "name": "U.S. Department of Justice — Press Releases (Official)",
+        "items_qualifying": 14,
+        "status": "success"
+      },
+      {
+        "name": "FBI — National Press Releases (Official)",
+        "items_qualifying": 0,
+        "status": "success; no qualifying items"
+      },
+      {
+        "name": "National Archives — News (Official)",
+        "items_qualifying": 0,
+        "status": "success; no qualifying items"
+      },
+      {
+        "name": "Wide Awake Wire Telegram — Disclosure intake",
+        "items_qualifying": 32,
+        "status": "success; forwarded tip intake only; not official records"
+      }
+    ],
+    "important": "The run started before the newly registered FBI Top Stories feed and the newly added manual House Oversight story were on its checked-out revision. Therefore neither is reflected in the generated docs/news.json snapshot from this run. A subsequent run on the current main revision is required.",
+    "validation": "Workflow Validate source code and data passed; 25 unit tests passed; Fetch news, Telegram publish, Telegram state persistence and Save updates all succeeded.",
+    "commit": "3b1a0071787b602c4cf8661888bfd807176db9fb",
+    "deployment": "Pages build associated with this commit was cancelled during subsequent build churn; latest live deployment of these changes not confirmed.",
+    "telegram_messages": [
+      "https://t.me/breaking911_911/6033",
+      "https://t.me/breaking911_911/6034",
+      "https://t.me/breaking911_911/6035",
+      "https://t.me/breaking911_911/6036",
+      "https://t.me/breaking911_911/6037",
+      "https://t.me/breaking911_911/6038",
+      "https://t.me/breaking911_911/6039",
+      "https://t.me/breaking911_911/6040",
+      "https://t.me/breaking911_911/6041",
+      "https://t.me/breaking911_911/6042"
+    ]
+  }
 }
