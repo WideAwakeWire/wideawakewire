@@ -130,10 +130,24 @@ def feed_job(f):
             items = [i for i in items if any(k.lower() in i["title"].lower() for k in f["title_match"])]
         return items
     if f.get("url"):
-        try: return go(f["url"])
-        except Exception:
-            if not f.get("site"): raise
-    return go(discover_feed(f["site"]))
+        try:
+            return go(f["url"])
+        except Exception as feed_error:
+            if not f.get("site"):
+                raise RuntimeError(f"configured feed {f['url']} failed: {type(feed_error).__name__}: {feed_error}") from feed_error
+            try:
+                discovered = discover_feed(f["site"])
+                return go(discovered)
+            except Exception as fallback_error:
+                raise RuntimeError(
+                    f"configured feed {f['url']} failed ({type(feed_error).__name__}: {feed_error}); "
+                    f"site fallback {f['site']} also failed ({type(fallback_error).__name__}: {fallback_error})"
+                ) from fallback_error
+    try:
+        discovered = discover_feed(f["site"])
+        return go(discovered)
+    except Exception as fallback_error:
+        raise RuntimeError(f"site feed discovery failed for {f['site']}: {type(fallback_error).__name__}: {fallback_error}") from fallback_error
 
 def norm(t):
     return html.unescape(t).lower().replace("\u2019", "'").replace("\u2018", "'")
