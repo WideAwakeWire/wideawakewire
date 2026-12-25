@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """QO-repairman: bounded WAW operations watchdog and safe self-repair."""
-import json, re, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -54,6 +54,14 @@ def safe_repair():
 def fetch(url):
     req = Request(url, headers={"User-Agent":"WAW-QO-Repairman/1.0","Cache-Control":"no-cache"})
     with urlopen(req, timeout=20) as r: return r.status, r.read()
+def save_health_report(payload):
+    ops = ROOT / "ops"
+    ops.mkdir(parents=True, exist_ok=True)
+    target = ops / "qo_health_report.json"
+    temporary = target.with_suffix(".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    temporary.replace(target)
+
 def main():
     started = time.monotonic()
     stamp = datetime.now(ZoneInfo("America/New_York")).isoformat()
@@ -100,8 +108,12 @@ def main():
         if not isinstance(uncertain, dict):
             raise RuntimeError("Telegram uncertain-delivery ledger is invalid")
         checks.append(f"Telegram delivery uncertainty holds: {len(uncertain)}")
-        print(json.dumps({"agent":"QO-repairman","timestamp_et":stamp,"result":"DEGRADED" if uncertain else "HEALTHY","repaired":repaired,"checks":checks,"duration_seconds":round(time.monotonic()-started,2)}))
+        report = {"agent":"QO-repairman","timestamp_et":stamp,"result":"DEGRADED" if uncertain else "HEALTHY","repaired":repaired,"checks":checks,"duration_seconds":round(time.monotonic()-started,2),"commit":os.environ.get("GITHUB_SHA")}
+        save_health_report(report)
+        print(json.dumps(report))
     except Exception as e:
-        print(json.dumps({"agent":"QO-repairman","timestamp_et":stamp,"result":"BLOCKED","repaired":repaired,"checks":checks,"error":str(e),"duration_seconds":round(time.monotonic()-started,2)}))
+        report = {"agent":"QO-repairman","timestamp_et":stamp,"result":"BLOCKED","repaired":repaired,"checks":checks,"error":str(e),"duration_seconds":round(time.monotonic()-started,2),"commit":os.environ.get("GITHUB_SHA")}
+        save_health_report(report)
+        print(json.dumps(report))
         sys.exit(1)
 if __name__ == "__main__": main()
