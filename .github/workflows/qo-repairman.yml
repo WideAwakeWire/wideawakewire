@@ -7,7 +7,6 @@ on:
       - 'qo_failure_diagnosis.py'
       - 'qo_repair_playbooks.py'
       - 'source_health.py'
-      - 'source_health.json'
       - 'tests/**'
       - 'ops/repair_policy.json'
       - 'AGENT_OPERATING_MANUAL.md'
