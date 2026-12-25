@@ -7,7 +7,7 @@ on:
       - 'qo_failure_diagnosis.py'
       - 'qo_repair_playbooks.py'
       - 'tests/**'
-      - 'ops/**'
+      - 'ops/repair_policy.json'
       - 'AGENT_OPERATING_MANUAL.md'
       - '.github/workflows/qo-repairman.yml'
       - 'docs/index.html'
