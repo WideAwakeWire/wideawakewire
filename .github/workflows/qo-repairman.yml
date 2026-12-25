@@ -49,16 +49,42 @@ jobs:
       - name: Execute transactional repair playbooks
         run: python qo_repair_playbooks.py
       - name: Run QO health checks and bounded auto-repair
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python qo_repairman.py
-      - name: Commit verified repair and diagnostic report
+      - name: Commit verified repairs and durable incident evidence
         if: always()
+        shell: bash
         run: |
-          git add -A -- docs/index.html docs/news.json
-          if ! git diff --cached --quiet; then
-            git config user.name "WAW QO Repairman"
-            git config user.email "qo-repairman@users.noreply.github.com"
-            git commit -m "QO: apply verified site repair"
-            git push origin main
+          set -Eeuo pipefail
+          git config user.name "WAW QO Repairman"
+          git config user.email "qo-repairman@users.noreply.github.com"
+          git add -A -- docs/index.html docs/news.json ops/
+          if git diff --cached --quiet; then
+            echo "No QO repair or incident artifacts to persist."
+            exit 0
+          fi
+          git commit -m "QO: persist repair and incident evidence"
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            echo "QO evidence push attempt $attempt of 5"
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "::error::QO evidence rebase conflicted; artifact remains available in this workflow run."
+                exit 1
+              fi
+              sleep $((attempt * 4))
+            fi
+          done
+          if [ "$pushed" != true ]; then
+            echo "::error::QO could not persist repair evidence after five attempts."
+            exit 1
           fi
       - name: Record QO result
         if: always()
