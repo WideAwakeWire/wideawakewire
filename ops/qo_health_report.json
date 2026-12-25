@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T06:17:11.790873-05:00",
+  "timestamp_et": "2026-12-25T06:18:09.196830-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=685s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=742s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -21,7 +21,7 @@
   ],
   "freshness": {
     "updated": "2026-12-25T11:05:46.516073+00:00",
-    "age_seconds": 685,
+    "age_seconds": 742,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -159,35 +159,35 @@
     },
     {
       "source": "usa/Newsmax",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://www.newsmax.com",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "usa/Epoch Times US",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://www.theepochtimes.com",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "usa/Breaking Points",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://www.breakingpoints.com",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "usa/Real America's Voice",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "HTTP Error 404: Not Found",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "usa/X @timcastIRL",
@@ -239,19 +239,19 @@
     },
     {
       "source": "investigations/National Security Archive",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://nsarchive.gwu.edu/",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "investigations/MuckRock",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://www.muckrock.com/",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "wealth/CoinDesk",
@@ -270,6 +270,6 @@
       "disabled_until": "2026-12-25T11:22:10.953775+00:00"
     }
   ],
-  "duration_seconds": 1.01,
-  "commit": "49a1d702162877afb90fdbdde76acd8c9fa520c0"
+  "duration_seconds": 0.34,
+  "commit": "063bf5538b2c77e82a2ee4c0449a5a43263dd61e"
 }

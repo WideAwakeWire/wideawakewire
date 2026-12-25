@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-25T06:17:11.790873-05:00",
+  "created_at_et": "2026-12-25T06:18:09.196830-05:00",
   "issue_count": 30,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -143,35 +143,35 @@
     },
     {
       "source": "usa/Newsmax",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://www.newsmax.com",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "usa/Epoch Times US",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://www.theepochtimes.com",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "usa/Breaking Points",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://www.breakingpoints.com",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "usa/Real America's Voice",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "HTTP Error 404: Not Found",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "usa/X @timcastIRL",
@@ -223,19 +223,19 @@
     },
     {
       "source": "investigations/National Security Archive",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://nsarchive.gwu.edu/",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "investigations/MuckRock",
-      "status": "QUARANTINED",
+      "status": "FAILING",
       "consecutive_failures": 4,
       "last_error": "no feed found for https://www.muckrock.com/",
       "last_failure": "2026-12-25T10:22:10.953775+00:00",
-      "disabled_until": "2026-12-25T11:22:10.953775+00:00"
+      "disabled_until": null
     },
     {
       "source": "wealth/CoinDesk",
