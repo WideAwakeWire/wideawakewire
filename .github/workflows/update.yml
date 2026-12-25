@@ -51,16 +51,39 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
-      - name: Persist Telegram delivery state even when a send is uncertain
+      - name: Persist Telegram delivery state even when a send is uncertain (retry)
         if: always()
+        shell: bash
         run: |
+          set -Eeuo pipefail
           git config user.name "wideawakewire-bot"
           git config user.email "bot@users.noreply.github.com"
           git add telegram_sent.json telegram_uncertain.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Record Telegram delivery state"
-            git pull --rebase origin main
-            git push origin main
+          if git diff --cached --quiet; then
+            echo "No Telegram delivery state changes to persist."
+            exit 0
+          fi
+          git commit -m "Record Telegram delivery state"
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            echo "Telegram state persistence attempt $attempt of 5"
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "::error::Telegram state persistence rebase conflicted."
+                exit 1
+              fi
+              sleep $((attempt * 5))
+            fi
+          done
+          if [ "$pushed" != true ]; then
+            echo "::error::Could not persist Telegram delivery state after 5 attempts."
+            exit 1
           fi
 
       - name: Save updates (retry transient Git/network failures)
