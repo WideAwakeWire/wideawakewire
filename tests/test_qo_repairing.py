@@ -55,6 +55,50 @@ class RepairPlaybookTests(unittest.TestCase):
             self.assertEqual(fixture.read_text(encoding="utf-8"), original)
 
 
+class OperationsHandoffTests(unittest.TestCase):
+
+    def test_agent1_source_handoff_is_persistent_and_closes_when_repaired(self):
+        issue = {
+            "source": "usa/example",
+            "status": "FAILING",
+            "last_error": "HTTP Error 404: Not Found",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(qo_repairman, "ROOT", Path(directory)):
+                first = qo_repairman.update_agent1_handoff([issue], "2026-12-25T06:30:00-05:00")
+                self.assertEqual(first["status"], "OPEN")
+                handoff_path = Path(directory) / "ops" / "agent1_newsroom_handoff.json"
+                handoff = json.loads(handoff_path.read_text(encoding="utf-8"))
+                self.assertEqual(handoff["issues"], [issue])
+                second = qo_repairman.update_agent1_handoff([issue], "2026-12-25T07:00:00-05:00")
+                self.assertFalse(second["changed"])
+                closed = qo_repairman.update_agent1_handoff([], "2026-12-25T08:00:00-05:00")
+                self.assertEqual(closed["status"], "CLOSED")
+
+    def test_live_health_result_overrides_local_only_healthy_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ops = root / "ops"
+            ops.mkdir()
+            latest = ops / "qo_latest_report.json"
+            latest.write_text(json.dumps({"status": "HEALTHY", "results": []}), encoding="utf-8")
+            report = {
+                "result": "DEGRADED",
+                "timestamp_et": "2026-12-25T06:30:00-05:00",
+                "freshness": {"age_seconds": 400, "stale": False},
+                "recovery": {"action": "NOT_NEEDED"},
+                "source_faults": ["usa/example"],
+            }
+            with patch.object(qo_repairman, "ROOT", root), patch.dict(
+                "os.environ", {"GITHUB_RUN_ID": "test-run", "GITHUB_RUN_ATTEMPT": "1"}
+            ):
+                qo_repairman.sync_final_qo_status(report, {"status": "OPEN", "issue_count": 1})
+            saved = json.loads(latest.read_text(encoding="utf-8"))
+            self.assertEqual(saved["status"], "DEGRADED")
+            history = (ops / "repair_history.jsonl").read_text(encoding="utf-8")
+            self.assertIn("live_health_verification", history)
+
+
 class AgentPolicyTests(unittest.TestCase):
     def test_policy_maps_three_scheduled_agents_to_their_actual_roles(self):
         policy_path = Path(__file__).resolve().parents[1] / "ops" / "repair_policy.json"
