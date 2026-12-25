@@ -2,6 +2,8 @@
 
 ## Operating rules
 
+- The executable agent boundaries and repair process are defined in [AGENT_OPERATING_MANUAL.md](AGENT_OPERATING_MANUAL.md); machine-readable authority is in [ops/repair_policy.json](ops/repair_policy.json), with append-only repair history in [ops/repair_history.jsonl](ops/repair_history.jsonl).
+
 - All schedules and reports use **Eastern Time** (`America/New_York`), not Singapore time.
 - Budget ceiling: **$0** until revenue begins. No paid service, upgrade, promotion or new subscription.
 - One central GitHub Actions workflow owns the scheduled collection queue. Agent stages run in priority order; source requests within a stage may use bounded parallel I/O.
@@ -83,7 +85,7 @@ A Cloudflare Workers Free cron-trigger relay is the second candidate. It has a f
 ## Still being built
 
 - Full shared publication ledger and reliable bidirectional Telegram reconciliation.
-- QO now has explicit execute-correct-test-commit-verify authority and two deterministic repair playbooks: the known Telegram URL-regex correction and the latest-banner URL/generic-fallback correction. This is still a limited first repair set, not a claim that every operational fault can self-heal. Additional tested repair playbooks, a durable repair ledger, broader Telegram delivery reconciliation, social checks and full daily two-pass QA remain to be implemented.
+- QO has registered execute-correct-test-commit-verify authority, transactional playbooks, a durable Eastern Time repair ledger, and live checks for the homepage, news JSON, PWA manifest/icon, RSS, sitemap and RV route. The repair set remains bounded: unknown code faults and uncertain Telegram deliveries are escalated rather than guessed. Broader source circuit breakers, Telegram reconciliation and independent QA execution remain in progress.
 - Separate Agent 2 social analytics/growth workflow and Agent D research workflow.
 - Reliable extraction/review of inaccessible Telegram/X media and clips.
 - A measured decision on whether cron-job.org is needed.
