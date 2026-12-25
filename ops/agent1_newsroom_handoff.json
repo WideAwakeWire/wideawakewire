@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-25T13:48:22.654687-05:00",
+  "created_at_et": "2026-12-25T14:01:34.899273-05:00",
   "issue_count": 28,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -13,14 +13,6 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-25T18:46:59.090892+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -148,6 +140,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-25T18:30:29.695880+00:00",
       "disabled_until": "2026-12-25T20:30:29.695880+00:00"
+    },
+    {
+      "source": "usa/Reuters",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-25T19:00:33.573543+00:00",
+      "disabled_until": "2026-12-25T21:00:33.573543+00:00"
     },
     {
       "source": "usa/Newsmax",
