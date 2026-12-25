@@ -1,0 +1,107 @@
+{
+  "generated_at_et": "2026-12-25T08:44:45-05:00",
+  "role": "Agent D — Disclosure Source Discovery & Intake",
+  "provenance_legend": {
+    "user_provided": "Supplied by user or prior project instruction",
+    "repository_configured": "Present in existing repository configuration",
+    "agent_discovered": "Found and evaluated in this run"
+  },
+  "baseline": {
+    "disclosure_enabled": true,
+    "feeds": [
+      {
+        "name": "DOJ Press Releases",
+        "url": "https://www.justice.gov/news/rss?type=press_release&m=1",
+        "provenance": "repository_configured",
+        "last_success": "2026-12-25T10:45:30Z",
+        "items": 21,
+        "status": "healthy"
+      },
+      {
+        "name": "FBI National Press Releases",
+        "url": "https://www.fbi.gov/feeds/national-press-releases/atom.xml",
+        "provenance": "repository_configured",
+        "last_success": "2026-12-25T10:45:30Z",
+        "items": 0,
+        "status": "fetch success; zero parsed entries; investigate"
+      },
+      {
+        "name": "NARA News",
+        "url": "https://www.archives.gov/news/rss.php",
+        "provenance": "repository_configured",
+        "last_success": "2026-12-25T10:45:30Z",
+        "items": 0,
+        "status": "fetch success; zero parsed entries; current content unconfirmed"
+      }
+    ],
+    "investigations_are_separate": true,
+    "prechange_snapshot": {
+      "total_items": 44,
+      "doj_official_items": 15,
+      "telegram_forwarded_items": 29,
+      "warning": "Telegram items are not official disclosure records."
+    }
+  },
+  "discovery": [
+    {
+      "name": "FBI Top Stories",
+      "url": "https://www.fbi.gov/feeds/fbi-top-stories/rss.xml",
+      "platform": "official RSS 2.0",
+      "provenance": "agent_discovered",
+      "owner": "Federal Bureau of Investigation",
+      "validation": "Official FBI feed page lists RSS 1.0, RSS 2.0 and Atom formats; exact RSS 2.0 path surfaced from its official link. Collector ingestion pending.",
+      "status": "registered; fetch pending"
+    },
+    {
+      "name": "House Oversight press release index",
+      "url": "https://oversight.house.gov/release/",
+      "platform": "official HTML index",
+      "provenance": "agent_discovered",
+      "owner": "U.S. House Committee on Oversight and Government Reform",
+      "validation": "Public index and Dec 22, 2026 report release opened and inspected. No RSS/API validated; not added as a feed.",
+      "status": "validated index; one item ingested manually"
+    },
+    {
+      "name": "CIA FOIA Reading Room",
+      "url": "https://www.cia.gov/readingroom/",
+      "platform": "official HTML/JS records repository",
+      "provenance": "agent_discovered",
+      "owner": "Central Intelligence Agency",
+      "validation": "Official reading-room page inspected; declassified collections visible; JavaScript required for full display; no RSS/API validated.",
+      "status": "validated discovery index; not added as feed"
+    },
+    {
+      "name": "NARA News RSS",
+      "url": "https://www.archives.gov/news/rss.php",
+      "platform": "official RSS candidate",
+      "provenance": "repository_configured",
+      "owner": "National Archives and Records Administration",
+      "validation": "Collector success but zero parsed items; historical official documentation confirms its former RSS role; current content not confirmed.",
+      "status": "needs current endpoint test"
+    }
+  ],
+  "ingested": [
+    {
+      "title": "House Oversight and Science Committees publish staff report on National Academies climate-report process",
+      "date": "2026-12-22",
+      "url": "https://oversight.house.gov/release/house-oversight-and-science-committees-release-investigative-findings-on-politicization-of-national-academies-climate-reports/",
+      "inspection": "official committee release page inspected; linked full report not independently opened",
+      "classification": "official committee announcement; findings attributed to committee",
+      "target": "my_summaries.json section disclosure",
+      "status": "committed; workflow/live page verification pending"
+    }
+  ],
+  "gaps": [
+    "FBI National Press Releases fetches but parses zero items despite official index showing Dec 22 releases; compare RSS 1.0, RSS 2.0 and Atom in collector environment.",
+    "NARA configured RSS endpoint fetches but parses zero items; no replacement endpoint verified, so none guessed into feeds.json.",
+    "House Oversight and CIA FOIA are verified HTML indexes, not validated RSS/API endpoints; automated parsing remains outstanding.",
+    "FOIA.gov API documentation requires an API key; no key or account was created.",
+    "Disclosure includes noisy forwarded Telegram material; non-forwarded WAW posts are excluded by existing code, but forwarded items remain distinct from official records."
+  ],
+  "next_actions": [
+    "Verify FBI Top Stories ingestion on next Update news run.",
+    "Test FBI RSS 1.0 and RSS 2.0 in GitHub Actions.",
+    "Find a current NARA primary feed or retain explicit zero-item status.",
+    "Implement source-specific HTML index parsing for House Oversight and CIA FOIA with regression tests."
+  ]
+}
