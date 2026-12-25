@@ -1,6 +1,6 @@
 {
   "project": "Wide Awake Wire",
-  "updated_at": "2026-12-24T16:48:00-05:00",
+  "updated_at": "2026-12-25T08:47:30-05:00",
   "budget_usd": 0,
   "operating_rules": {
     "publish_requires_explicit_approval": true,
@@ -14,22 +14,39 @@
     "verified_completed_runs": 3,
     "connected_accounts": [
       {
-        "platform": "Facebook Page",
+        "platform": "Facebook Pages",
         "account": "Wide Awake Wire",
+        "platform_account_id": "1529943756864995",
         "connection": "active",
-        "can_publish": true
+        "can_publish": true,
+        "verified_at": "2026-12-25"
       },
       {
         "platform": "YouTube",
         "account": "@wideawakewire",
+        "platform_account_id": "UC7DRN1XaRvdZkqazCbyhD9g",
         "connection": "active",
-        "can_publish": true
+        "can_publish": true,
+        "verified_at": "2026-12-25"
+      },
+      {
+        "platform": "X",
+        "account": "@WideAwakeWire",
+        "platform_account_id": "1886473751023214592",
+        "connection": "active",
+        "can_publish": true,
+        "verified_at": "2026-12-25"
+      },
+      {
+        "platform": "TikTok",
+        "account": "@wideawakewire",
+        "platform_account_id": "_000A4Y75a3pup4QWKH8rMw3ErdYJGTXGrr0",
+        "connection": "active",
+        "can_publish": true,
+        "verified_at": "2026-12-25"
       }
     ],
-    "not_connected_accounts": [
-      "X @WideAwakeWire",
-      "TikTok @WideAwakeWire"
-    ],
+    "not_connected_accounts": [],
     "confirmed_publications": [
       {
         "platform": "Facebook",
@@ -37,7 +54,17 @@
         "post_id": "1529943756864995_122100808485595665",
         "url": "https://www.facebook.com/1529943756864995_122100808485595665",
         "verified_by": "vidIQ social post history",
-        "published_at": "2026-12-24T20:40:29Z"
+        "published_at": "2026-12-24T20:40:29Z",
+        "content": "RV claims vs official Iraq banking news"
+      },
+      {
+        "platform": "Facebook",
+        "status": "completed",
+        "post_id": "1529943756864995_122100863301595665",
+        "url": "https://www.facebook.com/1529943756864995_122100863301595665",
+        "verified_by": "vidIQ social post history",
+        "published_at": "2026-12-24T22:54:01Z",
+        "content": "21Shares closure and liquidation of six US-listed crypto ETFs"
       }
     ],
     "youtube_public_metrics_last_reported": {
@@ -72,6 +99,28 @@
       "next_action": "User approval required before publishing. Agent 1 handoff: add a WAW story page summarizing the 21Shares issuer notice and link it from the crypto/digital-finance section.",
       "vidIQ_credits_used_for_measurement": 5,
       "measurement_note": "A YouTube video-list read returned an empty list and consumed 5 vidIQ credits. This is recorded as credit usage; no paid promotion or purchase was made. Avoid further credit-consuming reads unless the user approves."
+    },
+    {
+      "date_et": "2026-12-25",
+      "time_et": "08:47",
+      "status": "completed",
+      "latest_site_content_reviewed": "docs/news.json updated 2026-12-25T13:29:50Z. Latest RV items include two Dinar Opinions posts with guru/speculation claims; latest wealth items include BTC price and ETF flow articles. No claim was promoted as official.",
+      "opportunity_and_evidence": "Official CBI report dated 2026-12-23 directs banks to clear outstanding transfers, especially remittances deposited before 2026-10-07, before year-end; it states dollar requests for foreign-trade imports can be met. Source https://cbi.iq/news/print_news/3435. This is banking operations news, not an RV or rate announcement.",
+      "asset_or_post_url": "vidIQ draft 1596abe6-ad99-4da2-be5e-31aa30e6ab33; draft ID only, not a public URL.",
+      "platform": "Facebook Page — Wide Awake Wire (1529943756864995)",
+      "status_detail": "draft",
+      "approval_reference_if_any": null,
+      "exact_content": "IRAQ BANKING UPDATE: CENTRAL BANK SETS YEAR-END TARGET FOR DELAYED TRANSFERS\n\nThe Central Bank of Iraq says banks must follow up on outstanding transfers and transactions, especially foreign remittances deposited before October 7, 2026, and work to complete them before the end of the year.\n\nThe December 23 statement followed the CBI governor’s visits to private banks. It also says the CBI can meet dollar requests connected with foreign-trade imports.\n\nWhy it matters: clearing delayed transfers and keeping banking services operating are practical steps in Iraq’s banking system. They are worth watching—but they do not establish a new dinar exchange rate or confirm an RV, redemption schedule or QFS launch.\n\nOriginal source: https://cbi.iq/news/print_news/3435\n\nMore updates: https://wideawakewire.github.io/wideawakewire/\n\nWide Awake Wire — facts separated from speculation.",
+      "proposed_timing_et": "2026-12-25; not scheduled",
+      "visibility": "Facebook Page post; public page distribution",
+      "measured_results": "Not published; no post metrics. vidIQ post history (2026-11-25 through 2026-12-25) returned two completed Facebook destinations and no YouTube/X/TikTok destinations in the returned page.",
+      "cost_usd": 0,
+      "vidiq_credits_used_for_draft": 0,
+      "next_action": "User approval of exact draft required before publication.",
+      "account_audit": "vidIQ account list verified Facebook, YouTube, X and TikTok all active with canPublish=true. YouTube channel identity verified as Wide Awake Wire, ID UC7DRN1XaRvdZkqazCbyhD9g. Never use Flying Around the World.",
+      "growth_findings": "Google Discover documentation last updated 2026-12-01: indexed content meeting policy is eligible; no special schema required; avoid clickbait and use accurate headlines, timely original reporting and relevant high-quality images. Source https://developers.google.com/search/docs/appearance/google-discover.",
+      "agent1_handoff": "For CBI report https://cbi.iq/news/print_news/3435, ensure the WAW RV/Iraq coverage links directly to the original CBI statement and explains that pre-Oct 7 foreign remittances are to be cleared before year-end. Avoid implying any exchange-rate change. If no dedicated article exists, consider a concise article and internal link from the RV daily summary.",
+      "cost_usd_total": 0
     }
   ],
   "required_run_record_fields": [
@@ -84,5 +133,39 @@
     "measured_results",
     "cost_usd",
     "next_action"
+  ],
+  "connected_accounts": [
+    {
+      "platform": "Facebook Pages",
+      "account": "Wide Awake Wire",
+      "platform_account_id": "1529943756864995",
+      "connection": "active",
+      "can_publish": true,
+      "verified_at": "2026-12-25"
+    },
+    {
+      "platform": "YouTube",
+      "account": "@wideawakewire",
+      "platform_account_id": "UC7DRN1XaRvdZkqazCbyhD9g",
+      "connection": "active",
+      "can_publish": true,
+      "verified_at": "2026-12-25"
+    },
+    {
+      "platform": "X",
+      "account": "@WideAwakeWire",
+      "platform_account_id": "1886473751023214592",
+      "connection": "active",
+      "can_publish": true,
+      "verified_at": "2026-12-25"
+    },
+    {
+      "platform": "TikTok",
+      "account": "@wideawakewire",
+      "platform_account_id": "_000A4Y75a3pup4QWKH8rMw3ErdYJGTXGrr0",
+      "connection": "active",
+      "can_publish": true,
+      "verified_at": "2026-12-25"
+    }
   ]
 }
