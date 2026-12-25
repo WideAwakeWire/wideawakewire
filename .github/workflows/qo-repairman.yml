@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'qo_repairman.py'
+      - 'qo_failure_diagnosis.py'
       - '.github/workflows/qo-repairman.yml'
       - 'docs/index.html'
       - 'fetch_news.py'
@@ -22,26 +23,33 @@ concurrency:
   queue: max
 permissions:
   contents: write
-  actions: read
+  actions: write
   pages: read
 jobs:
-  monitor-and-repair:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
+  monitor-diagnose-repair:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
+      - name: Diagnose failed Update news run
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python qo_failure_diagnosis.py
       - name: Run QO health checks and bounded auto-repair
         run: python qo_repairman.py
-      - name: Commit verified safe repair
-        if: success()
+      - name: Commit verified repair and diagnostic report
+        if: always()
         run: |
-          if ! git diff --quiet -- docs/index.html; then
+          if ! git diff --quiet -- docs/index.html qo_failure_report.json; then
             git config user.name "WAW QO Repairman"
             git config user.email "qo-repairman@users.noreply.github.com"
-            git add docs/index.html
-            git commit -m "QO: apply verified safe website repair"
+            git add docs/index.html qo_failure_report.json
+            git commit -m "QO: record diagnosis and verified safe repair"
             git push origin main
           fi
       - name: Record QO result
@@ -50,6 +58,6 @@ jobs:
           {
             echo "## QO Repairman"
             echo "- Time: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
-            echo "- Outcome: \${{ job.status }}"
+            echo "- Outcome: ${{ job.status }}"
             echo "- Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } >> "$GITHUB_STEP_SUMMARY"
