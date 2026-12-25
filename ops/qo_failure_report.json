@@ -1,0 +1,64 @@
+{
+  "agent": "QO Failure Investigator",
+  "workflow": "Update news",
+  "run_id": 51776699872,
+  "run_attempt": 1,
+  "failed_workflow_url": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/51776699872",
+  "failed_jobs": [
+    {
+      "name": "update",
+      "conclusion": "failure"
+    }
+  ],
+  "failed_steps": [
+    {
+      "job": "update",
+      "step": "Persist Telegram delivery state even when a send is uncertain (retry)"
+    }
+  ],
+  "diagnosis": "TRANSIENT_NETWORK_OR_UPSTREAM_FAILURE",
+  "recovery_action": "Transient failure identified, but replay is unsafe because publication may have been attempted, the workflow is not allowlisted, or the one-retry limit is used. Escalated; no retry loop.",
+  "result": "ESCALATED",
+  "evidence": [
+    "2026-12-25T11:19:18.8878379Z test_direct_feed_failure_keeps_original_exception_context (test_feed_job_errors.FeedJobErrorTests.test_direct_feed_failure_keeps_original_exception_context) ... ok",
+    "2026-12-25T11:19:18.8882048Z test_reports_exact_configured_feed_and_failed_discovery (test_feed_job_errors.FeedJobErrorTests.test_reports_exact_configured_feed_and_failed_discovery) ... ok",
+    "2026-12-25T11:19:18.8930082Z test_one_or_two_failures_do_not_quarantine (test_source_health.SourceHealthTests.test_one_or_two_failures_do_not_quarantine) ... ok",
+    "2026-12-25T11:19:18.8931843Z test_quarantine_after_three_consecutive_failures (test_source_health.SourceHealthTests.test_quarantine_after_three_consecutive_failures) ... ok",
+    "2026-12-25T11:19:18.8934424Z test_success_resets_failure_count_and_cooldown (test_source_health.SourceHealthTests.test_success_resets_failure_count_and_cooldown) ... ok",
+    "2026-12-25T11:19:18.8938691Z test_ambiguous_network_failure_is_not_retried (test_telegram_publish.TelegramPublisherTests.test_ambiguous_network_failure_is_not_retried) ... ok",
+    "2026-12-25T11:19:18.8945935Z test_explicit_429_is_retried_once (test_telegram_publish.TelegramPublisherTests.test_explicit_429_is_retried_once) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 429: 'limited'>",
+    "2026-12-25T11:22:32.5362407Z FAIL rv/Dinar Opinions: configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable> (consecutive=1, state=FAILING)",
+    "2026-12-25T11:22:32.5382488Z FAIL usa/Newsmax: configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com) (consecutive=5, state=QUARANTINED)",
+    "2026-12-25T11:22:32.5392977Z FAIL investigations/National Security Archive: configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/) (consecutive=5, state=QUARANTINED)",
+    "2026-12-25T11:22:32.5397583Z FAIL investigations/MuckRock: configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/) (consecutive=5, state=QUARANTINED)",
+    "2026-12-25T11:23:38.0182834Z Published: Trump Says Rubio Is Talking to Cuba, Calls Island a \u2018Failed Nation\u2019 message_id: 5955",
+    "2026-12-25T11:23:38.0305233Z \u001b[36;1m      echo \"Fetch attempt $fetch_attempt failed; retrying.\"\u001b[0m",
+    "2026-12-25T11:23:38.0307419Z \u001b[36;1m        echo \"::error::Telegram state persistence rebase conflicted.\"\u001b[0m",
+    "2026-12-25T11:23:38.0310357Z \u001b[36;1m  echo \"::error::Could not persist Telegram delivery state after 5 attempts.\"\u001b[0m",
+    "2026-12-25T11:23:38.5219730Z error: failed to push some refs to 'https://github.com/WideAwakeWire/wideawakewire'",
+    "2026-12-25T11:23:38.9919379Z ##[error]Process completed with exit code 1.",
+    "2026-12-25T11:19:18.8878302Z test_direct_feed_failure_keeps_original_exception_context (test_feed_job_errors.FeedJobErrorTests.test_direct_feed_failure_keeps_original_exception_context) ... ok",
+    "2026-12-25T11:19:18.8882020Z test_reports_exact_configured_feed_and_failed_discovery (test_feed_job_errors.FeedJobErrorTests.test_reports_exact_configured_feed_and_failed_discovery) ... ok",
+    "2026-12-25T11:19:18.8930043Z test_one_or_two_failures_do_not_quarantine (test_source_health.SourceHealthTests.test_one_or_two_failures_do_not_quarantine) ... ok",
+    "2026-12-25T11:19:18.8931579Z test_quarantine_after_three_consecutive_failures (test_source_health.SourceHealthTests.test_quarantine_after_three_consecutive_failures) ... ok",
+    "2026-12-25T11:19:18.8934418Z test_success_resets_failure_count_and_cooldown (test_source_health.SourceHealthTests.test_success_resets_failure_count_and_cooldown) ... ok",
+    "2026-12-25T11:19:18.8938685Z test_ambiguous_network_failure_is_not_retried (test_telegram_publish.TelegramPublisherTests.test_ambiguous_network_failure_is_not_retried) ... ok",
+    "2026-12-25T11:19:18.8945885Z test_explicit_429_is_retried_once (test_telegram_publish.TelegramPublisherTests.test_explicit_429_is_retried_once) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 429: 'limited'>",
+    "2026-12-25T11:22:32.5362403Z FAIL rv/Dinar Opinions: configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable> (consecutive=1, state=FAILING)",
+    "2026-12-25T11:22:32.5382483Z FAIL usa/Newsmax: configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com) (consecutive=5, state=QUARANTINED)",
+    "2026-12-25T11:22:32.5392968Z FAIL investigations/National Security Archive: configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/) (consecutive=5, state=QUARANTINED)",
+    "2026-12-25T11:22:32.5397578Z FAIL investigations/MuckRock: configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/) (consecutive=5, state=QUARANTINED)",
+    "2026-12-25T11:23:38.0182829Z Published: Trump Says Rubio Is Talking to Cuba, Calls Island a \u2018Failed Nation\u2019 message_id: 5955",
+    "2026-12-25T11:23:38.0305231Z \u001b[36;1m      echo \"Fetch attempt $fetch_attempt failed; retrying.\"\u001b[0m",
+    "2026-12-25T11:23:38.0307417Z \u001b[36;1m        echo \"::error::Telegram state persistence rebase conflicted.\"\u001b[0m",
+    "2026-12-25T11:23:38.0310355Z \u001b[36;1m  echo \"::error::Could not persist Telegram delivery state after 5 attempts.\"\u001b[0m",
+    "2026-12-25T11:23:38.5219728Z error: failed to push some refs to 'https://github.com/WideAwakeWire/wideawakewire'",
+    "2026-12-25T11:23:38.9919327Z ##[error]Process completed with exit code 1."
+  ],
+  "safety": {
+    "max_automatic_retries_per_run": 1,
+    "no_secret_or_permission_changes": true,
+    "no_editorial_or_source_fact_changes": true,
+    "no_social_publishing_or_monetization": true
+  }
+}
