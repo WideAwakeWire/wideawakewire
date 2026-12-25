@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T10:16:17.997384-05:00",
+  "timestamp_et": "2026-12-25T10:31:24.402503-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=945s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=961s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 0",
-    "Source circuit breaker: 27 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
+    "Source circuit breaker: 29 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-25T15:00:32.598983+00:00",
-    "age_seconds": 945,
+    "updated": "2026-12-25T15:15:23.428387+00:00",
+    "age_seconds": 961,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -32,42 +32,42 @@
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T13:29:50.533194+00:00",
-      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
+      "last_failure": "2026-12-25T15:30:28.385806+00:00",
+      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
     },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T13:29:50.533194+00:00",
-      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
+      "last_failure": "2026-12-25T15:30:28.385806+00:00",
+      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
     },
     {
       "source": "rv/X @ChristineEM2000",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T13:29:50.533194+00:00",
-      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
+      "last_failure": "2026-12-25T15:30:28.385806+00:00",
+      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
     },
     {
       "source": "rv/X @PaulGoldEagle",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T13:29:50.533194+00:00",
-      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
+      "last_failure": "2026-12-25T15:30:28.385806+00:00",
+      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
     },
     {
       "source": "rv/X @argosaki",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T13:29:50.533194+00:00",
-      "disabled_until": "2026-12-25T15:29:50.533194+00:00"
+      "last_failure": "2026-12-25T15:30:28.385806+00:00",
+      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
     },
     {
       "source": "rv/X @EXIT_FIAT",
@@ -158,6 +158,14 @@
       "disabled_until": "2026-12-25T16:15:26.974845+00:00"
     },
     {
+      "source": "usa/Reuters",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-25T15:30:28.385806+00:00",
+      "disabled_until": "2026-12-25T17:30:28.385806+00:00"
+    },
+    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 8,
@@ -214,6 +222,14 @@
       "disabled_until": "2026-12-25T16:00:32.598983+00:00"
     },
     {
+      "source": "world/France 24",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2026-12-25T15:30:28.385806+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
       "consecutive_failures": 8,
@@ -246,6 +262,6 @@
       "disabled_until": "2026-12-25T16:00:32.598983+00:00"
     }
   ],
-  "duration_seconds": 0.88,
-  "commit": "2f312aef6e4dce21e17277b2fd3465630daaa6d6"
+  "duration_seconds": 1.32,
+  "commit": "d7bdf93c0529ba24c9060434cbefe6143272a27a"
 }
