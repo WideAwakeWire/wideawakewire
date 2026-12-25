@@ -99,6 +99,25 @@ class OperationsHandoffTests(unittest.TestCase):
             self.assertIn("live_health_verification", history)
 
 
+
+class FeedRegistryTests(unittest.TestCase):
+    def test_source_repair_endpoints_and_legacy_urls_are_preserved(self):
+        config = json.loads((Path(__file__).resolve().parents[1] / "feeds.json").read_text(encoding="utf-8"))
+        sections = {section["id"]: section for section in config["sections"]}
+        def by_name(section_id, name):
+            return next(feed for feed in sections[section_id]["feeds"] if feed["name"] == name)
+        epoch = by_name("usa", "Epoch Times US")
+        self.assertEqual(epoch["url"], "https://feed.theepochtimes.com/us/feed")
+        self.assertEqual(epoch["legacy_url"], "https://www.theepochtimes.com/c-us/feed")
+        breaking = by_name("usa", "Breaking Points")
+        self.assertIn("podcast.rss", breaking["url"])
+        rav = by_name("usa", "Real America's Voice")
+        self.assertEqual(rav["url"], "https://rss.libsyn.com/shows/629460/destinations/5550680.xml")
+        muckrock = by_name("investigations", "MuckRock")
+        self.assertEqual(muckrock["url"], "https://www.muckrock.com/news/feeds")
+        self.assertEqual(muckrock["legacy_url"], "https://www.muckrock.com/news/archives/feed/")
+
+
 class AgentPolicyTests(unittest.TestCase):
     def test_policy_maps_three_scheduled_agents_to_their_actual_roles(self):
         policy_path = Path(__file__).resolve().parents[1] / "ops" / "repair_policy.json"
