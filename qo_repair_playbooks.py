@@ -17,8 +17,8 @@ NEWS = ROOT / "docs" / "news.json"
 OPS = ROOT / "ops"
 HISTORY = OPS / "repair_history.jsonl"
 LATEST = OPS / "qo_latest_report.json"
-KNOWN_BAD = r'/^[\\w]+/\\d+$/'
-KNOWN_GOOD = r'/^[\\w]+\\/\\d+$/'
+KNOWN_BAD = r'/^[\w]+/\d+$/'
+KNOWN_GOOD = r'/^[\w]+\/\d+$/'
 
 def run(cmd):
     return subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, timeout=180)
