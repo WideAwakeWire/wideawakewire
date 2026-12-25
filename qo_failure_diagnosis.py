@@ -1,83 +1,141 @@
 #!/usr/bin/env python3
-"""QO failure investigator: collect failed Update news evidence and apply only tested repairs."""
-import json, os, re, sys, zipfile, io
+"""QO failure investigator: evidence-led classification and bounded recovery."""
+import io
+import json
+import os
+import re
+import sys
+import zipfile
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError
 
 API = "https://api.github.com"
 REPO = os.environ["GITHUB_REPOSITORY"]
 TOKEN = os.environ["GH_TOKEN"]
 EVENT_FILE = os.environ.get("GITHUB_EVENT_PATH")
 ROOT = Path.cwd()
+HEADERS = {
+    "Authorization": f"Bearer {TOKEN}",
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "WAW-QO-Agent/2.0",
+}
 
-def api(path, accept="application/vnd.github+json"):
-    req = Request(API + path, headers={"Authorization": f"Bearer {TOKEN}",
-        "Accept": accept, "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "WAW-QO-Diagnostics"})
-    with urlopen(req, timeout=30) as response:
-        return response.read()
+def request(path, method="GET"):
+    req = Request(API + path, headers=HEADERS, method=method)
+    try:
+        with urlopen(req, timeout=30) as response:
+            return response.status, response.read()
+    except HTTPError as exc:
+        return exc.code, exc.read()
+
+def get_logs(run_id):
+    req = Request(API + f"/repos/{REPO}/actions/runs/{run_id}/logs",
+                  headers=HEADERS)
+    with urlopen(req, timeout=60) as response:
+        payload = response.read()
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        parts = []
+        for name in archive.namelist():
+            if name.endswith(".txt"):
+                parts.append(archive.read(name).decode("utf-8", "replace"))
+        return "\n".join(parts)
 
 def main():
     if not EVENT_FILE or not Path(EVENT_FILE).exists():
-        print("QO_DIAGNOSTIC: no event payload; routine health-check mode.")
+        print("QO_AGENT: no workflow event; scheduled health-check mode.")
         return 0
-    event = json.loads(Path(EVENT_FILE).read_text())
-    wr = event.get("workflow_run", {})
-    if wr.get("name") != "Update news" or wr.get("conclusion") != "failure":
-        print("QO_DIAGNOSTIC: no failed Update news run to investigate.")
+
+    event = json.loads(Path(EVENT_FILE).read_text(encoding="utf-8"))
+    run = event.get("workflow_run", {})
+    if run.get("name") != "Update news" or run.get("conclusion") != "failure":
+        print("QO_AGENT: event is not a failed Update news run; no recovery action.")
         return 0
-    run_id = int(wr["id"])
-    jobs = json.loads(api(f"/repos/{REPO}/actions/runs/{run_id}/jobs?per_page=100"))
-    failed = [j for j in jobs.get("jobs", []) if j.get("conclusion") == "failure"]
-    evidence = []
-    for job in failed:
-        for step in job.get("steps", []):
-            if step.get("conclusion") == "failure":
-                evidence.append(f"Failed step: {step.get('name')}")
-    raw = api(f"/repos/{REPO}/actions/runs/{run_id}/logs", "application/vnd.github+json")
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        logs = "\n".join(archive.read(n).decode("utf-8", "replace") for n in archive.namelist() if n.endswith(".txt"))
-    evidence.extend(line[-500:] for line in logs.splitlines()
-                    if re.search(r"(Error|Exception|Traceback|SyntaxError|failed|failure|exit code)", line, re.I))
-    diagnosis = "UNCLASSIFIED"
-    repair = "No automatic change made. Preserve evidence and escalate."
-    # Known, narrowly scoped repair: invalid Telegram embed path regex.
-    page_path = ROOT / "docs/index.html"
-    page = page_path.read_text(encoding="utf-8")
-    if "Invalid regular expression flags" in logs and r"/^[\\w]+\\/\\d+$/" in page:
-        page_path.write_text(page.replace(r"/^[\\w]+\\/\\d+$/", r"/^[\w]+\/\d+$/", 1), encoding="utf-8")
-        diagnosis = "KNOWN_JS_REGEX_ESCAPING"
-        repair = "Applied exact Telegram embed regex repair; JavaScript syntax test is required before commit."
-        js = re.search(r"<script>(.*?)</script>", page_path.read_text(encoding="utf-8"), re.S)
-        if not js:
-            raise RuntimeError("Repair rejected: inline JavaScript block missing")
-        Path("/tmp/qo-inline.js").write_text(js.group(1), encoding="utf-8")
-        import subprocess
-        test = subprocess.run(["node", "--check", "/tmp/qo-inline.js"], capture_output=True, text=True)
-        if test.returncode:
-            raise RuntimeError("Repair rejected by node --check: " + test.stderr[-1500:])
-        repair += " Node syntax check passed."
-    elif "Invalid regular expression flags" in logs:
-        diagnosis = "JAVASCRIPT_REGEX_FAILURE"
-        repair = "Regex failure detected but no exact allowlisted signature matched; escalated without editing."
-    elif re.search(r"(TELEGRAM|telegram).*(401|403|unauthorized|forbidden)", logs, re.I):
+
+    run_id = int(run["id"])
+    attempt = int(run.get("run_attempt", 1))
+    jobs_status, jobs_raw = request(f"/repos/{REPO}/actions/runs/{run_id}/jobs?per_page=100")
+    if jobs_status != 200:
+        raise RuntimeError(f"Could not retrieve failed jobs (HTTP {jobs_status})")
+    jobs_data = json.loads(jobs_raw)
+    failed_jobs = [j for j in jobs_data.get("jobs", []) if j.get("conclusion") == "failure"]
+    failed_steps = [
+        {"job": j.get("name"), "step": s.get("name")}
+        for j in failed_jobs for s in j.get("steps", [])
+        if s.get("conclusion") == "failure"
+    ]
+
+    logs = get_logs(run_id)
+    evidence = [
+        line[-600:] for line in logs.splitlines()
+        if re.search(r"(error|exception|traceback|syntaxerror|failed|failure|exit code|timed out|connection reset)", line, re.I)
+    ][-100:]
+
+    diagnosis = "UNCLASSIFIED_FAILURE"
+    action = "No code or account changes made. Evidence recorded for agent escalation."
+    outcome = "ESCALATED"
+    retry_reason = None
+
+    # Retry only failures that are plausibly transient and safe to replay.
+    transient_patterns = [
+        r"connection reset", r"connection aborted", r"remote end closed",
+        r"temporary failure in name resolution", r"name or service not known",
+        r"timed out", r"timeout", r"http(?:error)? 5\d\d",
+        r"502 bad gateway", r"503 service unavailable", r"504 gateway timeout",
+        r"tls.*(eof|connection)", r"network is unreachable"
+    ]
+    if any(re.search(p, logs, re.I) for p in transient_patterns):
+        diagnosis = "TRANSIENT_NETWORK_OR_UPSTREAM_FAILURE"
+        retry_reason = "Transient network/upstream signature in failed job logs."
+    elif re.search(r"(telegram).*(401|403|unauthorized|forbidden)|(401|403).*(telegram)", logs, re.I):
         diagnosis = "TELEGRAM_AUTH_OR_PERMISSION"
-        repair = "Telegram authorization failure detected; credentials/permissions are approval-gated and were not changed."
-    elif re.search(r"(429|rate limit)", logs, re.I):
-        diagnosis = "SOURCE_RATE_LIMIT"
-        repair = "Rate limiting detected; no retry storm initiated. Source backoff is required."
-    elif re.search(r"(JSONDecodeError|Expecting value)", logs):
+        action = "Escalated: credentials and permissions are approval-gated; agent did not alter them."
+    elif re.search(r"(429|rate limit|secondary rate limit)", logs, re.I):
+        diagnosis = "RATE_LIMIT"
+        action = "Escalated with rate-limit evidence; no retry storm or credential changes."
+    elif re.search(r"(JSONDecodeError|Expecting value|Invalid JSON)", logs, re.I):
         diagnosis = "JSON_DATA_FAILURE"
-        repair = "Malformed JSON detected; no guessed data rewrite. Exact file and line must be reviewed."
+        action = "Escalated: exact malformed source and line need diagnosis; no guessed data rewrite."
+    elif re.search(r"(SyntaxError|Invalid regular expression flags|ReferenceError|TypeError)", logs, re.I):
+        diagnosis = "APPLICATION_CODE_FAILURE"
+        action = "Escalated to code-repair playbooks; no unreviewed source rewrite."
+    elif failed_steps:
+        diagnosis = "FAILED_STEP_REQUIRES_PLAYBOOK"
+        action = "Failed job and step identified; no matching safe repair playbook is enabled."
+
+    # A single failed-job retry is permitted only for transient infrastructure faults.
+    # run_attempt prevents workflow_run events caused by the retry from looping.
+    if retry_reason and attempt < 2:
+        status, body = request(f"/repos/{REPO}/actions/runs/{run_id}/rerun-failed-jobs", "POST")
+        if status in (201, 202):
+            outcome = "RETRY_REQUESTED"
+            action = "Requested one retry of failed jobs for a transient failure. No source, credentials, or publishing settings changed."
+        else:
+            action = f"Transient failure identified, but safe retry request was rejected (HTTP {status}); escalated. {body.decode('utf-8', 'replace')[:300]}"
+    elif retry_reason:
+        action = "Transient failure identified, but the one-retry limit is already used. Escalated; no retry loop."
+
     report = {
-        "agent": "QO Failure Investigator", "run_id": run_id,
-        "failed_workflow_url": wr.get("html_url"), "diagnosis": diagnosis,
-        "repair_action": repair, "evidence": evidence[-80:],
-        "automatic_repair_scope": "allowlisted deterministic changes only",
-        "result": "REPAIR_PREPARED" if diagnosis == "KNOWN_JS_REGEX_ESCAPING" else "DIAGNOSED_ESCALATION"
+        "agent": "QO Failure Investigator",
+        "workflow": run.get("name"),
+        "run_id": run_id,
+        "run_attempt": attempt,
+        "failed_workflow_url": run.get("html_url"),
+        "failed_jobs": [{"name": j.get("name"), "conclusion": j.get("conclusion")} for j in failed_jobs],
+        "failed_steps": failed_steps,
+        "diagnosis": diagnosis,
+        "recovery_action": action,
+        "result": outcome,
+        "evidence": evidence,
+        "safety": {
+            "max_automatic_retries_per_run": 1,
+            "no_secret_or_permission_changes": True,
+            "no_editorial_or_source_fact_changes": True,
+            "no_social_publishing_or_monetization": True
+        }
     }
-    Path("qo_failure_report.json").write_text(json.dumps(report, indent=2) + "\n")
+    Path("qo_failure_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0
 
@@ -85,5 +143,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as exc:
-        print(f"QO_DIAGNOSTIC_ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"QO_AGENT_FATAL: {type(exc).__name__}: {exc}", file=sys.stderr)
         sys.exit(1)
