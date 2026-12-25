@@ -11,12 +11,22 @@ KEEP = timedelta(hours=36)
 MAX_GROUPS = 150
 BIG = 3
 UA = {"User-Agent": "Mozilla/5.0 (compatible; WideAwakeWireBot/1.0)"}
+_TELEGRAM_PAGE_CACHE = {}
 STOP = set("the and for with from after over says amid into new has have will that this its are was not but".split())
 
 def get(url, browser=False):
+    # The WAW channel is scanned by more than one desk. Reuse identical public
+    # Telegram preview pages within this run instead of downloading the same
+    # 30-page history twice; the cache is process-local and resets each run.
+    cacheable = url.startswith("https://t.me/s/")
+    if cacheable and url in _TELEGRAM_PAGE_CACHE:
+        return _TELEGRAM_PAGE_CACHE[url]
     h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"} if browser else UA
     with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=20) as r:
-        return r.read().decode("utf-8", "replace")
+        body = r.read().decode("utf-8", "replace")
+    if cacheable:
+        _TELEGRAM_PAGE_CACHE[url] = body
+    return body
 
 def clean(t):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t or ""))).strip()
