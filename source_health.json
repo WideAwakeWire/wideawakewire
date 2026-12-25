@@ -561,12 +561,12 @@
     "last_error": null
   },
   "world/Global Research": {
-    "last_success": "2026-12-25T14:00:32.942038+00:00",
-    "last_item_count": 2,
-    "consecutive_failures": 1,
-    "status": "FAILING",
+    "last_success": "2026-12-25T17:45:24.683464+00:00",
+    "last_item_count": 1,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
     "disabled_until": null,
-    "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
+    "last_error": null,
     "last_failure": "2026-12-25T17:30:47.971081+00:00"
   },
   "world/Antiwar.com": {
