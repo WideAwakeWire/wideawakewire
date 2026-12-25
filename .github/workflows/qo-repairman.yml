@@ -33,7 +33,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
-      - name: Diagnose failed Update news run
+      - name: Validate agent scripts
+        run: |
+          python -m py_compile qo_failure_diagnosis.py qo_repairman.py fetch_news.py telegram_publish.py
+      - name: Diagnose failed Update news run and recover safely
         if: github.event_name == 'workflow_run'
         env:
           GH_TOKEN: ${{ github.token }}
