@@ -1,0 +1,65 @@
+import json
+import unittest
+from unittest.mock import patch
+import telegram_publish as publisher
+
+class FakeResponse:
+    def __init__(self, payload): self.payload = payload
+    def __enter__(self): return self
+    def __exit__(self, *args): return False
+    def read(self): return json.dumps(self.payload).encode()
+
+class TelegramPublisherTests(unittest.TestCase):
+    def test_send_calls_api_and_returns_message_id(self):
+        with patch.object(publisher, "BOT_TOKEN", "test-token"), patch.object(publisher, "CHAT_ID", "@test"):
+            calls = []
+            def opener(request, timeout):
+                calls.append((request.full_url, timeout))
+                return FakeResponse({"ok": True, "result": {"message_id": 42}})
+            self.assertEqual(publisher.send_message("test", opener=opener), 42)
+            self.assertEqual(len(calls), 1)
+            self.assertIn("/sendMessage", calls[0][0])
+            self.assertEqual(calls[0][1], 30)
+
+    def test_ambiguous_network_failure_is_not_retried(self):
+        import urllib.error
+        with patch.object(publisher, "BOT_TOKEN", "test-token"), patch.object(publisher, "CHAT_ID", "@test"):
+            calls = []
+            def opener(request, timeout):
+                calls.append(1)
+                raise urllib.error.URLError("timed out")
+            with self.assertRaisesRegex(RuntimeError, "UNCERTAIN"):
+                publisher.send_message("test", opener=opener, sleeper=lambda _: None)
+            self.assertEqual(len(calls), 1)
+
+    def test_explicit_429_is_retried_once(self):
+        import urllib.error
+        import io
+        with patch.object(publisher, "BOT_TOKEN", "test-token"), patch.object(publisher, "CHAT_ID", "@test"):
+            calls, delays = [], []
+            def opener(request, timeout):
+                calls.append(1)
+                if len(calls) == 1:
+                    raise urllib.error.HTTPError(request.full_url, 429, "limited", {},
+                        io.BytesIO(b'{"parameters":{"retry_after":3}}'))
+                return FakeResponse({"ok": True, "result": {"message_id": 7}})
+            self.assertEqual(publisher.send_message("test", opener=opener, sleeper=delays.append), 7)
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(delays, [3])
+
+    def test_invalid_news_schema_is_rejected(self):
+        with self.assertRaises(ValueError):
+            publisher.validate_news({"updated": "now"})
+
+    def test_story_build_and_render(self):
+        news = {"sections":[{"id":"rv","name":"RV","enabled":True,"groups":[{
+            "headline":"RV update","summary":"Summary",
+            "sources":[{"name":"Source","link":"https://example.com"}]
+        }]}]}
+        stories = publisher.build_stories(news)
+        self.assertEqual(len(stories), 1)
+        self.assertIn("RV UPDATE", publisher.render_message(stories[0]))
+        self.assertEqual(stories[0]["key"], publisher.hashlib.sha256(b"https://example.com").hexdigest())
+
+if __name__ == "__main__":
+    unittest.main()
