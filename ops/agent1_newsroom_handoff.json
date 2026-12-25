@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-25T12:46:21.681079-05:00",
+  "created_at_et": "2026-12-25T13:33:43.658941-05:00",
   "issue_count": 27,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -56,178 +56,178 @@
     {
       "source": "rv/X @EXIT_FIAT",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @majeed66224499",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @DavidXRPLion",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @AlexWestQNEWS",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @Melaniefarleyh",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @swisher1776",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @kalehalen",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @debbiedubois222",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @originalmarkz",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @BatDudeUpdates",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "rv/X @stacyj722",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-25T17:15:03.006302+00:00",
-      "disabled_until": "2026-12-25T18:15:03.006302+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T19:30:29.695880+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "usa/X @mattwalsh",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:15:27.585818+00:00",
-      "disabled_until": "2026-12-25T18:15:27.585818+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "usa/X @megynkelly",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:00:40.955095+00:00",
-      "disabled_until": "2026-12-25T18:00:40.955095+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "usa/X @glennbeck",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:00:40.955095+00:00",
-      "disabled_until": "2026-12-25T18:00:40.955095+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "usa/X @realDonaldTrump",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:00:40.955095+00:00",
-      "disabled_until": "2026-12-25T18:00:40.955095+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-25T17:15:03.006302+00:00",
-      "disabled_until": "2026-12-25T18:15:03.006302+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T19:30:29.695880+00:00"
     },
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2026-12-25T17:15:03.006302+00:00",
-      "disabled_until": "2026-12-25T18:15:03.006302+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T19:30:29.695880+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2026-12-25T17:15:03.006302+00:00",
-      "disabled_until": "2026-12-25T18:15:03.006302+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T19:30:29.695880+00:00"
     },
     {
       "source": "wealth/CoinDesk",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T16:00:40.955095+00:00",
-      "disabled_until": "2026-12-25T18:00:40.955095+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T20:30:29.695880+00:00"
     },
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-25T17:15:03.006302+00:00",
-      "disabled_until": "2026-12-25T18:15:03.006302+00:00"
+      "last_failure": "2026-12-25T18:30:29.695880+00:00",
+      "disabled_until": "2026-12-25T19:30:29.695880+00:00"
     }
   ]
 }
