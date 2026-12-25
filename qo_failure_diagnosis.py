@@ -142,7 +142,11 @@ def main():
             "no_social_publishing_or_monetization": True
         }
     }
-    Path("qo_failure_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    report_dir = ROOT / "ops"
+    report_dir.mkdir(parents=True, exist_ok=True)
+    Path(report_dir / "qo_failure_report.json").write_text(
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
+    )
     print(json.dumps(report, indent=2))
     return 0
 
