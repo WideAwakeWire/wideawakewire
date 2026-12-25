@@ -69,5 +69,14 @@ class AgentPolicyTests(unittest.TestCase):
         )
 
 
+
+class SiteLinkRegressionTests(unittest.TestCase):
+    def test_telegram_chat_link_uses_the_current_public_channel(self):
+        site = Path(__file__).resolve().parents[1] / "docs" / "index.html"
+        html = site.read_text(encoding="utf-8")
+        self.assertIn("https://t.me/breaking911_911", html)
+        self.assertNotIn("https://t.me/Breaking_999", html)
+
+
 if __name__ == "__main__":
     unittest.main()
