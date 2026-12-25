@@ -56,14 +56,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -Eeuo pipefail
+          stale_runs="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow update.yml --status in_progress --json databaseId,createdAt --jq '[.[] | select((now - (.createdAt | fromdateiso8601)) > 1500) | .databaseId] | .[]')"
+          cancelled=false
+          for run_id in $stale_runs; do
+            echo "Cancelling hung Update news run $run_id (running over 25 minutes)."
+            gh run cancel "$run_id" --repo "${GITHUB_REPOSITORY}"
+            cancelled=true
+          done
           active="$(gh run list --repo "${GITHUB_REPOSITORY}" --workflow update.yml --status in_progress --json databaseId --jq 'length')"
-          if [ "$active" -eq 0 ]; then
+          if [ "$active" -eq 0 ] || [ "$cancelled" = true ]; then
             gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/update.yml/dispatches" --method POST -f ref=main
             echo "restart_requested=true" >> "$GITHUB_OUTPUT"
             echo "Recovery dispatch accepted at $(date -u +%FT%TZ)."
           else
             echo "restart_requested=false" >> "$GITHUB_OUTPUT"
-            echo "An Update news run is already in progress; no duplicate dispatch."
+            echo "An Update news run is already in progress and is not yet stale; no duplicate dispatch."
           fi
       - name: Record freshness result
         if: always()
