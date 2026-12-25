@@ -18,7 +18,7 @@ Keep Wide Awake Wire available, fresh, accurate, synchronized and free to operat
 ## Agent authority and ownership
 | Desk | Automatic authority | Escalation boundary |
 |---|---|---|
-| Agent 1 — USA/Worldwide | Bounded retries for read-only source fetches; normalize malformed feed items; quarantine one repeatedly failing feed for a cooldown while retaining its registry entry and last-good content; rebuild derived data; correct metadata when primary evidence is explicit. | No source deletion or unsupported editorial changes. |
+| Agent 1 — USA/Worldwide | Bounded retries for read-only source fetches; normalize malformed feed items; quarantine one repeatedly failing feed for a cooldown while retaining its registry entry; allow the feed to be probed again after cooldown; rebuild derived data; correct metadata when primary evidence is explicit. | No source deletion or unsupported editorial changes. |
 | Agent 2 — Growth | Research keywords, inspect permitted analytics, draft assets, prepare calendars and measurement plans, validate links. | Social publishing/scheduling, account changes, paid promotion and new connections require approval. |
 | Agent 3 — RV | Content-based RV routing; remove title-only false positives; create attributed summaries from accessible source material; label official fact, commentary, speculation and unverified claims; repair internal routing. | No unsupported claims of confirmed exchange/revaluation; no copyright bypass or full podcast repost. |
 | Agent D — Disclosure | Intake items explicitly marked Disclosure/Disclosures; research primary sources; label provenance and verification. | Never present allegations as facts. |
