@@ -28,7 +28,7 @@ class TelegramPublisherTests(unittest.TestCase):
             def opener(request, timeout):
                 calls.append(1)
                 raise urllib.error.URLError("timed out")
-            with self.assertRaisesRegex(RuntimeError, "UNCERTAIN"):
+            with self.assertRaisesRegex(publisher.DeliveryUncertain, "UNCERTAIN"):
                 publisher.send_message("test", opener=opener, sleeper=lambda _: None)
             self.assertEqual(len(calls), 1)
 
@@ -46,6 +46,18 @@ class TelegramPublisherTests(unittest.TestCase):
             self.assertEqual(publisher.send_message("test", opener=opener, sleeper=delays.append), 7)
             self.assertEqual(len(calls), 2)
             self.assertEqual(delays, [3])
+
+    def test_uncertain_story_is_persisted_for_duplicate_protection(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(publisher, "UNCERTAIN_FILE", Path(directory) / "uncertain.json"):
+                record = {}
+                story = {"key":"hash","headline":"Possible duplicate","link":"https://example.com"}
+                publisher.record_uncertain(record, story, "timeout")
+                saved = json.loads((Path(directory) / "uncertain.json").read_text())
+                self.assertEqual(saved["hash"]["status"], "UNCERTAIN")
+                self.assertEqual(saved["hash"]["link"], "https://example.com")
 
     def test_invalid_news_schema_is_rejected(self):
         with self.assertRaises(ValueError):
