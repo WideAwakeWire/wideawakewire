@@ -1,6 +1,10 @@
 name: News freshness watchdog
 
 on:
+  push:
+    paths:
+      - ".github/workflows/freshness-watchdog.yml"
+      - ".github/workflows/update.yml"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
