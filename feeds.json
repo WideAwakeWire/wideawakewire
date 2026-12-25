@@ -599,6 +599,20 @@
           "kind": "alt",
           "url": "https://www.archives.gov/news/rss.php",
           "site": "https://www.archives.gov/news"
+        },
+        {
+          "name": "FBI — Top Stories (Official)",
+          "kind": "alt",
+          "url": "https://www.fbi.gov/feeds/fbi-top-stories/rss.xml",
+          "site": "https://www.fbi.gov/news",
+          "source_type": "official_rss_atom",
+          "provenance": "agent-discovered",
+          "topics": [
+            "federal investigations",
+            "declassified records",
+            "law enforcement",
+            "public briefings"
+          ]
         }
       ],
       "telegram": [
