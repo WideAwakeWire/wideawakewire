@@ -23,6 +23,15 @@ def js_check():
         p = run(["node", "--check", str(js)])
         if p.returncode: raise RuntimeError((p.stderr or p.stdout).strip())
     finally: js.unlink(missing_ok=True)
+def write_html_verified(page):
+    original = HTML.read_bytes()
+    try:
+        HTML.write_text(page, encoding="utf-8")
+        js_check()
+    except Exception:
+        HTML.write_bytes(original)
+        raise
+
 def repair_ticker():
     page = HTML.read_text(encoding="utf-8")
     old = '''const tickerMessage=g=>{const candidates=[g.headline,g.summary,...(g.sources||[]).map(x=>x.summary),...(g.sources||[]).map(x=>x.title)];const message=candidates.find(v=>v&& !/^https?:\\/\\//i.test(String(v).trim()) && String(v).trim().length>12);return message?String(message).trim():\x60Latest update from \x24{(g.sources&&g.sources[0]&&g.sources[0].name)||"Wide Awake Wire"}\x60};
@@ -30,8 +39,7 @@ def repair_ticker():
     new = '''const tickerMessage=g=>{const candidates=[g.headline,g.summary,...(g.sources||[]).map(x=>x.summary),...(g.sources||[]).map(x=>x.title)];const message=candidates.find(v=>v&& !/^https?:\\/\\//i.test(String(v).trim()) && String(v).trim().length>12);return message?String(message).trim():""};
  const line=all.map(g=>{const message=tickerMessage(g);return message?\x60<a href="\x24{esc((g.sources[0]&&g.sources[0].link)||"#")}" target="_blank" rel="noopener"><strong>⚡ \x24{esc(message)}</strong></a>\x60:""}).filter(Boolean).join("");'''
     if old not in page: return False
-    HTML.write_text(page.replace(old, new, 1), encoding="utf-8")
-    js_check()
+    write_html_verified(page.replace(old, new, 1))
     print("AUTO_REPAIR: removed URL/generic fallback from latest ticker; only readable messages are shown")
     return True
 
@@ -40,8 +48,7 @@ def safe_repair():
     if KNOWN_BAD not in page: return False
     fixed = page.replace(KNOWN_BAD, KNOWN_GOOD, 1)
     if fixed == page: return False
-    HTML.write_text(fixed, encoding="utf-8")
-    js_check()
+    write_html_verified(fixed)
     print("AUTO_REPAIR: corrected known Telegram URL regex; Node syntax validation passed")
     return True
 def fetch(url):
