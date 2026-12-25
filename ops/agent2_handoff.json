@@ -1,0 +1,56 @@
+{
+  "created_at_et": "2026-12-25T08:51:30-05:00",
+  "owner": "Agent 2 — WAW Operations / workflow orchestration",
+  "status": "OPEN",
+  "source_agent": "Agent 1 — Newsroom",
+  "issues": [
+    {
+      "id": "A2-20261225-NEWS-TELEGRAM-ORDER",
+      "priority": "HIGH",
+      "symptom": "Telegram posts were sent before the corresponding website data commit and GitHub Pages deployment completed.",
+      "evidence": {
+        "update_run": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/51794444117",
+        "publish_step_time_utc": "2026-12-25T13:48:24Z",
+        "save_commit": "3b1a0071787b602c4cf8661888bfd807176db9fb",
+        "save_push_time_utc": "2026-12-25T13:48:43Z",
+        "pages_run": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/51794907985",
+        "pages_success_time_utc": "2026-12-25T13:49:03Z",
+        "telegram_messages": "6033–6042"
+      },
+      "root_cause": "The current Update news workflow step order is Fetch news → Publish to Telegram → persist Telegram state → Save updates. Telegram publication therefore precedes the website data commit and Pages deployment.",
+      "required_action": "Reorder orchestration so the website data is committed and the Pages deployment is confirmed before Telegram distribution. Keep dedupe/persistence idempotent and ensure a deployment failure blocks Telegram sends or records a recoverable pending send.",
+      "owner_action_boundary": "Agent 2 owns workflow/scheduler orchestration; Agent 1 does not change workflow ordering."
+    },
+    {
+      "id": "A2-20261225-PAGES-CANCEL-CHURN",
+      "priority": "HIGH",
+      "symptom": "Multiple Pages build runs were cancelled or queued during a burst of commits; the latest successful Pages build at the time was commit 7d65f475, while later RV brief/ledger commits had builds queued.",
+      "evidence": {
+        "successful_pages_run": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/51794907985",
+        "later_pending_pages_run": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/51795155482",
+        "news_run": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/51794444117",
+        "latest_news_snapshot_in_repo": "2026-12-25T13:45:28.912403+00:00",
+        "latest_rv_brief_commit": "2aaf83a21ed4537c814a3274301b4fe3eab00885"
+      },
+      "root_cause": "Several successive commits each trigger Pages builds; intermediate deployments are cancelled. The last confirmed live health probe ran before the successful Pages deployment and therefore did not verify the newest snapshot.",
+      "required_action": "Use deployment concurrency/coalescing so the newest main commit deploys once, and add a post-deploy check of docs/news.json plus the actual RV brief and Disclosure item. Confirm the final Pages deployment after the latest commit."
+    },
+    {
+      "id": "A2-20261225-STALE-HEAD",
+      "priority": "MEDIUM",
+      "symptom": "A push-triggered Update news run remained in progress with a head SHA older than the latest manual RV summary and Disclosure commits.",
+      "evidence": {
+        "run": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/51794638490",
+        "run_head_sha": "7b2bf4e454384ca4bc79a809951e86ce3fb9e6e5",
+        "newer_main_rv_summary": "2aaf83a21ed4537c814a3274301b4fe3eab00885",
+        "state_at_handoff": "in progress"
+      },
+      "required_action": "Ensure queued workflow runs either refresh to latest main before collecting or safely avoid pushing generated stale docs over newer editorial files."
+    }
+  ],
+  "operational_state": {
+    "source_health": "62 HEALTHY, 28 QUARANTINED, 1 FAILING (Global Research HTTP 403); Agent 1 handoff remains OPEN with 29 source issues.",
+    "latest_qo_report": "2026-12-25T08:48:55-05:00 — DEGRADED; live homepage/PWA/RSS checks passed, but live news data age was 1,145 seconds.",
+    "budget": "$0 only"
+  }
+}
