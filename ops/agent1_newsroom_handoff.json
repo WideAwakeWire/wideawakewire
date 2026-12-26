@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T15:01:31.702818-05:00",
+  "created_at_et": "2026-12-26T15:05:24.201740-05:00",
   "issue_count": 31,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -200,10 +200,10 @@
     {
       "source": "world/Global Research",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently",
-      "last_failure": "2026-12-26T19:00:40.782748+00:00",
-      "disabled_until": "2026-12-26T20:00:40.782748+00:00"
+      "last_failure": "2026-12-26T20:03:43.981624+00:00",
+      "disabled_until": "2026-12-26T21:03:43.981624+00:00"
     },
     {
       "source": "world/Epoch Times World",

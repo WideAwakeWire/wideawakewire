@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T15:02:37.245990-05:00",
+  "timestamp_et": "2026-12-26T15:05:24.201740-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=123s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=100s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T20:00:33.649444+00:00",
-    "age_seconds": 123,
+    "updated": "2026-12-26T20:03:43.981624+00:00",
+    "age_seconds": 100,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -216,10 +216,10 @@
     {
       "source": "world/Global Research",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently",
-      "last_failure": "2026-12-26T19:00:40.782748+00:00",
-      "disabled_until": "2026-12-26T20:00:40.782748+00:00"
+      "last_failure": "2026-12-26T20:03:43.981624+00:00",
+      "disabled_until": "2026-12-26T21:03:43.981624+00:00"
     },
     {
       "source": "world/Epoch Times World",
@@ -278,6 +278,6 @@
       "disabled_until": "2026-12-26T21:00:33.649444+00:00"
     }
   ],
-  "duration_seconds": 0.56,
-  "commit": "66d6cb9d2b97443780118e85b5a62ba844fc5e4d"
+  "duration_seconds": 1.02,
+  "commit": "1fb7739a33c0158394ec1d6fc2022a355c19e958"
 }
