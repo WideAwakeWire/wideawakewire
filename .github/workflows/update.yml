@@ -30,6 +30,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Validate source code and data
         run: |
@@ -126,6 +128,12 @@ jobs:
           else:
               raise SystemExit("Live website did not publish the generated news revision within 4 minutes; Telegram publication is blocked.")
           PY
+
+      - name: Refresh Telegram delivery ledger from current main
+        run: |
+          git fetch origin main
+          git checkout origin/main -- telegram_sent.json telegram_uncertain.json
+          echo "Loaded the latest duplicate-protection ledger before sending."
 
       - name: Publish to Telegram
         run: python telegram_publish.py
