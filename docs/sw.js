@@ -1,5 +1,6 @@
-const CACHE_NAME = "waw-shell-v2";
+const CACHE_NAME = "waw-shell-v3";
 const SHELL_URLS = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const SHELL_ASSETS = ["manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -62,7 +63,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  if (SHELL_URLS.some(path => url.pathname.endsWith(path.replace("./", "")))) {
+  if (SHELL_ASSETS.some(path => url.pathname.endsWith("/" + path))) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const saved = await cache.match(request);
