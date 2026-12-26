@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T08:09:52.322869-05:00",
+  "created_at_et": "2026-12-26T08:19:28.833198-05:00",
   "issue_count": 30,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -152,10 +152,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 27,
+      "consecutive_failures": 28,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-26T12:15:27.711174+00:00",
-      "disabled_until": "2026-12-26T13:15:27.711174+00:00"
+      "last_failure": "2026-12-26T13:15:28.544052+00:00",
+      "disabled_until": "2026-12-26T14:15:28.544052+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -200,26 +200,26 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 27,
+      "consecutive_failures": 28,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-26T12:15:27.711174+00:00",
-      "disabled_until": "2026-12-26T13:15:27.711174+00:00"
+      "last_failure": "2026-12-26T13:15:28.544052+00:00",
+      "disabled_until": "2026-12-26T14:15:28.544052+00:00"
     },
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 27,
+      "consecutive_failures": 28,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2026-12-26T12:15:27.711174+00:00",
-      "disabled_until": "2026-12-26T13:15:27.711174+00:00"
+      "last_failure": "2026-12-26T13:15:28.544052+00:00",
+      "disabled_until": "2026-12-26T14:15:28.544052+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 27,
+      "consecutive_failures": 28,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2026-12-26T12:15:27.711174+00:00",
-      "disabled_until": "2026-12-26T13:15:27.711174+00:00"
+      "last_failure": "2026-12-26T13:15:28.544052+00:00",
+      "disabled_until": "2026-12-26T14:15:28.544052+00:00"
     },
     {
       "source": "wealth/CoinDesk",
@@ -232,10 +232,10 @@
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 27,
+      "consecutive_failures": 28,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-26T12:15:27.711174+00:00",
-      "disabled_until": "2026-12-26T13:15:27.711174+00:00"
+      "last_failure": "2026-12-26T13:15:28.544052+00:00",
+      "disabled_until": "2026-12-26T14:15:28.544052+00:00"
     },
     {
       "source": "rv/X @DinarWatchTeam",
@@ -248,9 +248,9 @@
     {
       "source": "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)",
       "status": "FAILING",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "configured feed https://www.fbi.gov/news/rss.xml failed (ParseError: XML or text declaration not at start of entity: line 2, column 0); site fallback https://www.fbi.gov/news also failed (ParseError: XML or text declaration not at start of entity: line 2, column 0)",
-      "last_failure": "2026-12-26T13:08:00.467653+00:00",
+      "last_failure": "2026-12-26T13:15:28.544052+00:00",
       "disabled_until": null
     }
   ]
