@@ -1,5 +1,5 @@
 {
-  "generated_at_et": "2026-12-25T08:44:45-05:00",
+  "generated_at_et": "2026-12-26T08:06:25-05:00",
   "role": "Agent D — Disclosure Source Discovery & Intake",
   "provenance_legend": {
     "user_provided": "Supplied by user or prior project instruction",
@@ -147,5 +147,72 @@
       "https://t.me/breaking911_911/6041",
       "https://t.me/breaking911_911/6042"
     ]
+  },
+  "latest_run": {
+    "date_time_et": "2026-12-26T08:06:25-05:00",
+    "candidates_reviewed": 4,
+    "candidates_validated": 3,
+    "candidates_registered": 1,
+    "new_disclosure_records_ingested": 0,
+    "candidates": [
+      {
+        "name": "FBI All News RSS",
+        "url": "https://www.fbi.gov/news/rss.xml",
+        "platform": "official RSS",
+        "owner": "Federal Bureau of Investigation",
+        "provenance": "agent_discovered",
+        "status": "QUALIFIED — MONITOR; registered",
+        "validation": "Opened as XML-like syndicated feed; content exposes FBI news, press releases, testimony, and recent entries. This feed is broader than the narrower national press release feed.",
+        "last_observed_item": "Violent Crime Case Round-Up, October 30, 2026; older than the latest site content but useful supplemental feed.",
+        "collector_test": "Registration committed; collector run pending."
+      },
+      {
+        "name": "FBI Congressional Testimony feed",
+        "url": "https://www.fbi.gov/feeds/congressional-testimony",
+        "platform": "official feed index",
+        "owner": "Federal Bureau of Investigation",
+        "provenance": "agent_discovered",
+        "status": "WATCHLIST — feed formats listed but exact XML endpoint not verified by this run",
+        "validation": "Official FBI page confirms RSS 1.0, RSS 2.0 and Atom syndication formats; direct exact feed endpoint could not be verified through available fetch."
+      },
+      {
+        "name": "House Oversight press-release archive",
+        "url": "https://oversight.house.gov/release/",
+        "platform": "official HTML index",
+        "owner": "U.S. House Committee on Oversight and Government Reform",
+        "provenance": "agent_discovered",
+        "status": "QUALIFIED — MONITOR as HTML index; not registered as RSS",
+        "validation": "Opened current archive and confirmed Dec 22, 2026 joint staff report release. No stable RSS/API endpoint validated."
+      },
+      {
+        "name": "CIA FOIA Electronic Reading Room",
+        "url": "https://www.cia.gov/readingroom/",
+        "platform": "official searchable document repository",
+        "owner": "Central Intelligence Agency",
+        "provenance": "agent_discovered",
+        "status": "QUALIFIED — MONITOR as repository; not registered as feed",
+        "validation": "Official reading room opened; records and collections displayed. No RSS/API endpoint validated in this run."
+      }
+    ],
+    "baseline_retests": [
+      {
+        "name": "DOJ Press Releases RSS",
+        "url": "https://www.justice.gov/news/rss?type=press_release&m=1",
+        "result": "collector source-health last reported HTTP 401 at 2026-12-26T13:00:41Z; browser open also inaccessible. Keep configured; alternate official press-release index does not provide verified feed endpoint in this run."
+      },
+      {
+        "name": "FBI National Press Releases Atom",
+        "url": "https://www.fbi.gov/feeds/national-press-releases/atom.xml",
+        "result": "official FBI feed index confirms Atom/RSS formats; direct endpoint could not be fetched by browser tool. Collector source-health baseline not shown in fault list; last successful prior record 2026-12-25T10:45:30Z."
+      },
+      {
+        "name": "NARA News RSS",
+        "url": "https://www.archives.gov/news/rss.php",
+        "result": "browser open inaccessible; official NARA News page opened and latest visible item dated April 27, 2026. Historical NARA documentation confirms RSS endpoint purpose, but current live endpoint freshness remains uncertain. Keep configured; no replacement registered."
+      }
+    ],
+    "live_page_observation": "Repository Disclosure HTML and XML contain a House Oversight item dated Dec 22, 2026 plus two WAW Telegram-intake posts (Dec 24) and one generic audio intake (Dec 25). The Telegram entries are not official disclosure records; investigate intake classification/routing separately. Collector currently includes a WAW outbound channel in Disclosure config.",
+    "latest_repo_commit": "f21b3ba68d249bbb4bcdf904a6c38954a5c892b7",
+    "deployment_status": "Not yet verified; workflow run and live Pages revision check pending."
   }
 }
