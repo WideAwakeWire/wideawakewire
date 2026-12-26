@@ -48,6 +48,7 @@ jobs:
           Path("/tmp/waw-inline.js").write_text(match.group(1), encoding="utf-8")
           PY
           node --check /tmp/waw-inline.js
+          node --check docs/sw.js
 
       - name: Install caption reader
         continue-on-error: true
@@ -105,13 +106,15 @@ jobs:
           import json, time, urllib.request
           expected = json.load(open("docs/news.json", encoding="utf-8"))["updated"]
           base = "https://wideawakewire.github.io/wideawakewire/news.json"
-          for attempt in range(24):
+          deadline = time.monotonic() + 240
+          while time.monotonic() < deadline:
               try:
                   request = urllib.request.Request(
                       base + "?deploy_check=" + str(time.time_ns()),
                       headers={"Cache-Control": "no-cache", "Pragma": "no-cache",
                                "User-Agent": "WideAwakeWire-deploy-check/1.0"})
-                  with urllib.request.urlopen(request, timeout=15) as response:
+                  timeout = max(1, min(10, deadline - time.monotonic()))
+                  with urllib.request.urlopen(request, timeout=timeout) as response:
                       actual = json.loads(response.read().decode("utf-8")).get("updated")
                   if actual == expected:
                       print("Live website matches generated revision:", expected)
@@ -119,7 +122,7 @@ jobs:
                   print("Waiting for Pages deployment; live revision:", actual)
               except Exception as error:
                   print("Pages not ready yet:", type(error).__name__, str(error)[:160])
-              time.sleep(10)
+              time.sleep(min(5, max(0, deadline - time.monotonic())))
           else:
               raise SystemExit("Live website did not publish the generated news revision within 4 minutes; Telegram publication is blocked.")
           PY
