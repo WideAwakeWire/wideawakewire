@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T09:11:38.654879-05:00",
-  "issue_count": 29,
+  "created_at_et": "2026-12-26T09:17:30.280832-05:00",
+  "issue_count": 30,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -188,6 +188,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-26T13:30:33.934738+00:00",
       "disabled_until": "2026-12-26T15:30:33.934738+00:00"
+    },
+    {
+      "source": "world/Global Research",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.globalresearch.ca/feed failed: TimeoutError: The read operation timed out",
+      "last_failure": "2026-12-26T14:15:28.540191+00:00",
+      "disabled_until": null
     },
     {
       "source": "world/Epoch Times World",

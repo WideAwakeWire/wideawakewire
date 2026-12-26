@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T09:11:38.654879-05:00",
+  "timestamp_et": "2026-12-26T09:17:30.280832-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=104s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=122s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 0",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Source circuit breaker: 30 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T14:09:54.582500+00:00",
-    "age_seconds": 104,
+    "updated": "2026-12-26T14:15:28.540191+00:00",
+    "age_seconds": 122,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -206,6 +206,14 @@
       "disabled_until": "2026-12-26T15:30:33.934738+00:00"
     },
     {
+      "source": "world/Global Research",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.globalresearch.ca/feed failed: TimeoutError: The read operation timed out",
+      "last_failure": "2026-12-26T14:15:28.540191+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
       "consecutive_failures": 28,
@@ -262,6 +270,6 @@
       "disabled_until": "2026-12-26T14:24:33.230543+00:00"
     }
   ],
-  "duration_seconds": 1.42,
-  "commit": "2c235c62654421669fcd9f897ab4ea7f12bf8f52"
+  "duration_seconds": 1.26,
+  "commit": "b632008f75835fae1fb038d15c8f9b541c9381b7"
 }
