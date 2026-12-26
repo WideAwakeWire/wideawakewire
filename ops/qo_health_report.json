@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T12:04:20.888922-05:00",
+  "timestamp_et": "2026-12-26T12:17:18.975651-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=226s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=113s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 0",
-    "Source circuit breaker: 30 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
+    "Source circuit breaker: 32 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (32 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T17:00:34.838343+00:00",
-    "age_seconds": 226,
+    "updated": "2026-12-26T17:15:25.491088+00:00",
+    "age_seconds": 113,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,14 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/Dinar Opinions",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "last_failure": "2026-12-26T17:15:25.491088+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -214,6 +222,14 @@
       "disabled_until": "2026-12-26T17:35:59.172082+00:00"
     },
     {
+      "source": "world/Global Research",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently",
+      "last_failure": "2026-12-26T17:15:25.491088+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
       "consecutive_failures": 31,
@@ -270,6 +286,6 @@
       "disabled_until": "2026-12-26T17:45:24.402493+00:00"
     }
   ],
-  "duration_seconds": 0.82,
-  "commit": "a113704cf60608f522fa97474335ebb2f43fb952"
+  "duration_seconds": 0.5,
+  "commit": "7f623a876d4bbf7ab61d644b8be512aa96b7ebd9"
 }
