@@ -1,6 +1,6 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T12:17:18.975651-05:00",
+  "timestamp_et": "2026-12-26T12:32:25.774189-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
@@ -16,11 +16,11 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 0",
-    "Source circuit breaker: 32 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (32 source issue(s))"
+    "Source circuit breaker: 29 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T17:15:25.491088+00:00",
+    "updated": "2026-12-26T17:30:32.429787+00:00",
     "age_seconds": 113,
     "max_age_seconds": 2700,
     "stale": false
@@ -29,14 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-26T17:15:25.491088+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -166,14 +158,6 @@
       "disabled_until": "2026-12-26T17:35:59.172082+00:00"
     },
     {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T15:30:27.182289+00:00",
-      "disabled_until": "2026-12-26T17:30:27.182289+00:00"
-    },
-    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 31,
@@ -220,14 +204,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-26T15:35:59.172082+00:00",
       "disabled_until": "2026-12-26T17:35:59.172082+00:00"
-    },
-    {
-      "source": "world/Global Research",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently",
-      "last_failure": "2026-12-26T17:15:25.491088+00:00",
-      "disabled_until": null
     },
     {
       "source": "world/Epoch Times World",
@@ -286,6 +262,6 @@
       "disabled_until": "2026-12-26T17:45:24.402493+00:00"
     }
   ],
-  "duration_seconds": 0.5,
-  "commit": "7f623a876d4bbf7ab61d644b8be512aa96b7ebd9"
+  "duration_seconds": 1.32,
+  "commit": "7a162e0d562cf5ecf4d1e68169c2089a682a9e20"
 }
