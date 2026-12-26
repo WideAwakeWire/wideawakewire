@@ -55,6 +55,49 @@ jobs:
       - name: Fetch news
         run: python fetch_news.py
 
+      - name: Publish website data before Telegram (retry transient Git/network failures)
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git config user.name "wideawakewire-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/ source_health.json
+          if git diff --cached --quiet; then
+            echo "No generated changes to save."
+            exit 0
+          fi
+          git commit -m "Update news and Telegram history"
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            echo "Save/push attempt $attempt of 5"
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              echo "Push failed; fetching latest main and rebasing before retry."
+              fetched=false
+              for fetch_attempt in 1 2 3; do
+                if git fetch origin main; then fetched=true; break; fi
+                echo "Fetch attempt $fetch_attempt failed; retrying."
+                sleep $((fetch_attempt * 3))
+              done
+              if [ "$fetched" = true ]; then
+                if ! git rebase origin/main; then
+                  git rebase --abort || true
+                  echo "::error::Save retry stopped because rebase conflicted; preserving generated files in the job workspace."
+                  exit 1
+                fi
+              fi
+              sleep $((attempt * 5))
+            fi
+          done
+          if [ "$pushed" != true ]; then
+            echo "::error::Could not save generated news after 5 attempts."
+            exit 1
+          fi
+          echo "Saved generated website data and source-health state successfully."
+
       - name: Verify the published website revision before Telegram
         run: |
           python - <<'PY'
@@ -136,47 +179,4 @@ jobs:
             echo "::error::Could not persist Telegram delivery state after 5 attempts."
             exit 1
           fi
-
-      - name: Publish website data before Telegram (retry transient Git/network failures)
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          git config user.name "wideawakewire-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add docs/ source_health.json
-          if git diff --cached --quiet; then
-            echo "No generated changes to save."
-            exit 0
-          fi
-          git commit -m "Update news and Telegram history"
-          pushed=false
-          for attempt in 1 2 3 4 5; do
-            echo "Save/push attempt $attempt of 5"
-            if git push origin HEAD:main; then
-              pushed=true
-              break
-            fi
-            if [ "$attempt" -lt 5 ]; then
-              echo "Push failed; fetching latest main and rebasing before retry."
-              fetched=false
-              for fetch_attempt in 1 2 3; do
-                if git fetch origin main; then fetched=true; break; fi
-                echo "Fetch attempt $fetch_attempt failed; retrying."
-                sleep $((fetch_attempt * 3))
-              done
-              if [ "$fetched" = true ]; then
-                if ! git rebase origin/main; then
-                  git rebase --abort || true
-                  echo "::error::Save retry stopped because rebase conflicted; preserving generated files in the job workspace."
-                  exit 1
-                fi
-              fi
-              sleep $((attempt * 5))
-            fi
-          done
-          if [ "$pushed" != true ]; then
-            echo "::error::Could not save generated news after 5 attempts."
-            exit 1
-          fi
-          echo "Saved generated website data and source-health state successfully."
 
