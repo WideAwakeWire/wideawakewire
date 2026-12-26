@@ -20,6 +20,11 @@ class EditorialQualityTests(unittest.TestCase):
         self.assertTrue(item["summary"])
         self.assertIn("did not contain readable post text", item["summary"])
 
+    def test_title_only_preview_gets_transparent_summary(self):
+        summary = fetch_news.safe_summary("")
+        self.assertIn("no written description", summary)
+        self.assertIn("has not inferred its contents", summary)
+
     def test_single_sentence_preview_never_has_empty_summary(self):
         item = fetch_news.build_item(
             self.topic, "The central bank issued a new public notice.",
