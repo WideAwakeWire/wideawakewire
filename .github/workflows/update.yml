@@ -132,7 +132,7 @@ jobs:
       - name: Refresh Telegram delivery ledger from current main
         run: |
           git fetch origin main
-          git checkout origin/main -- telegram_sent.json telegram_uncertain.json
+          git checkout origin/main -- telegram_sent.json telegram_uncertain.json telegram_discarded.json
           echo "Loaded the latest duplicate-protection ledger before sending."
 
       - name: Publish to Telegram
@@ -148,7 +148,7 @@ jobs:
           set -Eeuo pipefail
           git config user.name "wideawakewire-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add telegram_sent.json telegram_uncertain.json
+          git add telegram_sent.json telegram_uncertain.json telegram_discarded.json
           if git diff --cached --quiet; then
             echo "No Telegram delivery state changes to persist."
             exit 0
