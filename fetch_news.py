@@ -37,6 +37,13 @@ def lines(text, n=3, cap=300):
     out = " ".join(parts[:n]).strip()
     return out if len(out) <= cap else out[:cap].rsplit(" ", 1)[0] + "…"
 
+def safe_summary(text):
+    """Return readable preview text or disclose when the publisher exposes no description."""
+    summary = lines(clean(text), 2, 240)
+    return summary or ("The public preview provides a title but no written description. "
+                       "Open the original source to review it; WAW has not inferred its contents.")
+
+
 def find_image(block):
     """Telegram puts photos, video thumbnails and link-preview pictures in a CSS background-image.
     Small emoji pictures inside the text are skipped."""
@@ -336,7 +343,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             if ptitle and purl and not is_x and not topic.get("per_call"):
                 t, pre = clean(ptitle.group(1)), topic.get("prefix", "")
                 it["title"] = ((pre if pre.strip(" :").lower() not in t[:30].lower() else "") + t)[:160]
-                it["summary"] = lines(dtext)
+                it["summary"] = safe_summary(dtext)
             out.append(it)
         if not ids or (cutoff and oldest and oldest < cutoff): break
         url = f"https://t.me/s/{chan}?before={min(ids)}"
