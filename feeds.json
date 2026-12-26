@@ -270,7 +270,8 @@
             "kalehalen",
             "debbiedubois222",
             "stacyj722",
-            "BatDudeUpdates"
+            "BatDudeUpdates",
+            "DinarWatchTeam"
           ],
           "keywords": [
             "rv",
@@ -337,7 +338,8 @@
         "debbiedubois222",
         "originalmarkz",
         "BatDudeUpdates",
-        "stacyj722"
+        "stacyj722",
+        "DinarWatchTeam"
       ],
       "feeds": [
         {
@@ -573,6 +575,18 @@
           "role": "Primary video source for CBI statements and public briefings",
           "monitoring_mode": "manual/agent verification; transcript extraction subject to platform access",
           "access_status": "public channel; individual media access varies"
+        }
+      ],
+      "source_registry": [
+        {
+          "name": "Dinar Watch Team",
+          "handle": "@DinarWatchTeam",
+          "platform": "X",
+          "url": "https://x.com/DinarWatchTeam",
+          "provenance": "user-provided",
+          "qualification": "QUALIFIED — SECONDARY/UNVERIFIED",
+          "notes": "Relevant Iraqi dinar/CBI/banking/RV discussion. Public Dinar Revaluation pages link to this X profile; individual claims require independent primary-source verification. This is an X source, not Telegram.",
+          "last_checked": "2026-12-26"
         }
       ]
     },
