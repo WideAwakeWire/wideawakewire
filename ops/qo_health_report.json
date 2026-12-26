@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T13:47:02.856372-05:00",
+  "timestamp_et": "2026-12-26T13:48:52.613400-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=259s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=92s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 1",
-    "Source circuit breaker: 32 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (32 source issue(s))"
+    "Source circuit breaker: 31 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T18:42:43.647473+00:00",
-    "age_seconds": 259,
+    "updated": "2026-12-26T18:47:20.665093+00:00",
+    "age_seconds": 92,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,14 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-26T18:42:43.647473+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -280,12 +272,12 @@
     {
       "source": "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)",
       "status": "QUARANTINED",
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "last_error": "configured feed https://www.fbi.gov/news/rss.xml failed (ParseError: XML or text declaration not at start of entity: line 2, column 0); site fallback https://www.fbi.gov/news also failed (ParseError: XML or text declaration not at start of entity: line 2, column 0)",
-      "last_failure": "2026-12-26T17:45:41.200959+00:00",
-      "disabled_until": "2026-12-26T18:45:41.200959+00:00"
+      "last_failure": "2026-12-26T18:47:20.665093+00:00",
+      "disabled_until": "2026-12-26T19:47:20.665093+00:00"
     }
   ],
-  "duration_seconds": 1.38,
-  "commit": "780269ad582b5b1af6849875d86d8fa6ffddb912"
+  "duration_seconds": 1.05,
+  "commit": "987a6ca6d8cb0b535cf90853d1459fea4c7995e5"
 }
