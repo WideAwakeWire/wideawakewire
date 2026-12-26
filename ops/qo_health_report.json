@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T13:17:34.542446-05:00",
+  "timestamp_et": "2026-12-26T13:32:23.551215-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=126s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=110s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 1",
-    "Source circuit breaker: 30 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
+    "Source circuit breaker: 31 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T18:15:27.862011+00:00",
-    "age_seconds": 126,
+    "updated": "2026-12-26T18:30:33.547257+00:00",
+    "age_seconds": 110,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -158,6 +158,14 @@
       "disabled_until": "2026-12-26T19:45:41.200959+00:00"
     },
     {
+      "source": "usa/Reuters",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-26T18:30:33.547257+00:00",
+      "disabled_until": "2026-12-26T20:30:33.547257+00:00"
+    },
+    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 32,
@@ -270,6 +278,6 @@
       "disabled_until": "2026-12-26T18:45:41.200959+00:00"
     }
   ],
-  "duration_seconds": 1.25,
-  "commit": "c5a0dac906c58af24221c564e6e1de7817ca1682"
+  "duration_seconds": 1.37,
+  "commit": "97029200a3c8725af3bb9387d02d36c2cd34200f"
 }
