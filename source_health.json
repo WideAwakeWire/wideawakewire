@@ -779,5 +779,13 @@
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
+  },
+  "rv/X @DinarWatchTeam": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-26T09:24:43.351078+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "QUARANTINED",
+    "disabled_until": "2026-12-26T11:24:43.351078+00:00",
+    "quarantine_reason": "RATE_LIMIT"
   }
 }
