@@ -193,9 +193,16 @@ def build_item(topic, body, hay, when, source, link, image, media, tg):
     body = re.sub(r"@\w+", " ", body); body = re.sub(r"https?://\S+", " ", body)
     body = re.sub(r"\s+", " ", body).strip()
     sents = [x for x in re.split(r"(?<=[.!?])\s+", body) if x]
-    title = (sents[0] if sents else "New post")[:160]
+    title = (sents[0] if sents else "")[:160].strip()
     summary = lines(" ".join(sents[1:]) if len(sents) > 1 else body, 2, 240)
-    if summary.lower() == title.lower(): summary = ""
+    # Never publish a bare URL, generic placeholder, or empty description as a headline.
+    # Public social previews sometimes expose the post link but not its text.
+    if not title or re.fullmatch(r"https?://\\S+", title, re.I) or title.lower() in {"new post", "video or audio post"}:
+        title = f"{topic.get('title', topic.get('name', 'RV'))}: source update"
+        summary = ("The public preview did not contain readable post text. Open the original source to review it; "
+                   "no claim is inferred from the link alone.")
+    elif not summary or summary.lower() == title.lower():
+        summary = "The public preview contains a single short statement. Open the original source for its full wording and context."
     item = {"title": title, "source": source, "link": link, "time": when, "kind": "alt",
             "summary": summary, "image": image, "media": media, "tg": tg}
     if topic.get("per_call"):                          # one card per call, whoever posted it

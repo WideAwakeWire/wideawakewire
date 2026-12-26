@@ -12,6 +12,7 @@ on:
       - source_health.py
       - tests/test_source_health.py
       - tests/test_feed_job_errors.py
+      - tests/test_editorial_quality.py
 
 concurrency:
   group: wideawakewire-news-update
@@ -53,6 +54,31 @@ jobs:
 
       - name: Fetch news
         run: python fetch_news.py
+
+      - name: Verify the published website revision before Telegram
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request
+          expected = json.load(open("docs/news.json", encoding="utf-8"))["updated"]
+          base = "https://wideawakewire.github.io/wideawakewire/news.json"
+          for attempt in range(24):
+              try:
+                  request = urllib.request.Request(
+                      base + "?deploy_check=" + str(time.time_ns()),
+                      headers={"Cache-Control": "no-cache", "Pragma": "no-cache",
+                               "User-Agent": "WideAwakeWire-deploy-check/1.0"})
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      actual = json.loads(response.read().decode("utf-8")).get("updated")
+                  if actual == expected:
+                      print("Live website matches generated revision:", expected)
+                      break
+                  print("Waiting for Pages deployment; live revision:", actual)
+              except Exception as error:
+                  print("Pages not ready yet:", type(error).__name__, str(error)[:160])
+              time.sleep(10)
+          else:
+              raise SystemExit("Live website did not publish the generated news revision within 4 minutes; Telegram publication is blocked.")
+          PY
 
       - name: Publish to Telegram
         run: python telegram_publish.py
@@ -111,13 +137,13 @@ jobs:
             exit 1
           fi
 
-      - name: Save updates (retry transient Git/network failures)
+      - name: Publish website data before Telegram (retry transient Git/network failures)
         shell: bash
         run: |
           set -Eeuo pipefail
           git config user.name "wideawakewire-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add docs/ telegram_sent.json telegram_uncertain.json source_health.json
+          git add docs/ source_health.json
           if git diff --cached --quiet; then
             echo "No generated changes to save."
             exit 0
@@ -152,5 +178,5 @@ jobs:
             echo "::error::Could not save generated news after 5 attempts."
             exit 1
           fi
-          echo "Saved generated news and delivery/source-health state successfully."
+          echo "Saved generated website data and source-health state successfully."
 
