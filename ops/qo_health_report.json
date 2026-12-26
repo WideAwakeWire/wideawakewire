@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T08:38:29.803605-05:00",
+  "timestamp_et": "2026-12-26T08:47:38.480078-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=476s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=117s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 0",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Source circuit breaker: 32 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (32 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T13:30:33.934738+00:00",
-    "age_seconds": 476,
+    "updated": "2026-12-26T13:45:40.903046+00:00",
+    "age_seconds": 117,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,14 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/Dinar Opinions",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "last_failure": "2026-12-26T13:45:40.903046+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -158,6 +166,14 @@
       "disabled_until": "2026-12-26T15:30:33.934738+00:00"
     },
     {
+      "source": "usa/Reuters",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
+      "last_failure": "2026-12-26T13:45:40.903046+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 28,
@@ -204,6 +220,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-26T13:30:33.934738+00:00",
       "disabled_until": "2026-12-26T15:30:33.934738+00:00"
+    },
+    {
+      "source": "world/Global Research",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2026-12-26T13:45:40.903046+00:00",
+      "disabled_until": null
     },
     {
       "source": "world/Epoch Times World",
@@ -262,6 +286,6 @@
       "disabled_until": "2026-12-26T14:24:33.230543+00:00"
     }
   ],
-  "duration_seconds": 1.5,
-  "commit": "5d595f441e75f1b182cfce4d206fd2861452a296"
+  "duration_seconds": 0.64,
+  "commit": "4605683796abf58568e9bec9cc62823f2bce7536"
 }
