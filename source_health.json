@@ -628,12 +628,12 @@
     "last_error": null
   },
   "world/France 24": {
-    "last_success": "2026-12-25T19:30:31.633759+00:00",
+    "last_success": "2026-12-26T13:08:00.467653+00:00",
     "last_item_count": 24,
-    "consecutive_failures": 1,
-    "status": "FAILING",
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
     "disabled_until": null,
-    "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+    "last_error": null,
     "last_failure": "2026-12-26T13:00:41.682637+00:00"
   },
   "world/The Guardian": {
@@ -749,12 +749,12 @@
     "last_error": null
   },
   "disclosure/U.S. Department of Justice — Press Releases (Official)": {
-    "last_success": "2026-12-25T19:30:31.633759+00:00",
-    "last_item_count": 14,
-    "consecutive_failures": 1,
-    "status": "FAILING",
+    "last_success": "2026-12-26T13:08:00.467653+00:00",
+    "last_item_count": 13,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
     "disabled_until": null,
-    "last_error": "configured feed https://www.justice.gov/news/rss?type=press_release&m=1 failed (HTTPError: HTTP Error 401: Unauthorized); site fallback https://www.justice.gov/news/press-releases also failed (RuntimeError: no feed found for https://www.justice.gov/news/press-releases)",
+    "last_error": null,
     "last_failure": "2026-12-26T13:00:41.682637+00:00"
   },
   "disclosure/FBI — National Press Releases (Official)": {
@@ -788,5 +788,11 @@
     "status": "QUARANTINED",
     "disabled_until": "2026-12-26T13:30:31.645650+00:00",
     "quarantine_reason": "RATE_LIMIT"
+  },
+  "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-26T13:08:00.467653+00:00",
+    "last_error": "configured feed https://www.fbi.gov/news/rss.xml failed (ParseError: XML or text declaration not at start of entity: line 2, column 0); site fallback https://www.fbi.gov/news also failed (ParseError: XML or text declaration not at start of entity: line 2, column 0)",
+    "status": "FAILING"
   }
 }
