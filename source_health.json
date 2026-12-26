@@ -169,53 +169,53 @@
     "last_error": null
   },
   "rv/X @PatriotRodSteel": {
-    "consecutive_failures": 9,
-    "last_failure": "2026-12-26T00:00:37.008564+00:00",
+    "consecutive_failures": 10,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
     "last_success": "2026-12-25T10:45:30.789609+00:00",
     "last_item_count": 0,
-    "disabled_until": "2026-12-26T02:00:37.008564+00:00",
+    "disabled_until": "2026-12-26T04:15:26.529052+00:00",
     "quarantine_reason": "RATE_LIMIT"
   },
   "rv/X @wolviechosenone": {
-    "consecutive_failures": 9,
-    "last_failure": "2026-12-26T00:00:37.008564+00:00",
+    "consecutive_failures": 10,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
     "last_success": "2026-12-25T10:45:30.789609+00:00",
     "last_item_count": 0,
-    "disabled_until": "2026-12-26T02:00:37.008564+00:00",
+    "disabled_until": "2026-12-26T04:15:26.529052+00:00",
     "quarantine_reason": "RATE_LIMIT"
   },
   "rv/X @ChristineEM2000": {
-    "consecutive_failures": 9,
-    "last_failure": "2026-12-26T00:00:37.008564+00:00",
+    "consecutive_failures": 10,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
     "last_success": "2026-12-25T10:45:30.789609+00:00",
     "last_item_count": 0,
-    "disabled_until": "2026-12-26T02:00:37.008564+00:00",
+    "disabled_until": "2026-12-26T04:15:26.529052+00:00",
     "quarantine_reason": "RATE_LIMIT"
   },
   "rv/X @PaulGoldEagle": {
-    "consecutive_failures": 9,
-    "last_failure": "2026-12-26T00:00:37.008564+00:00",
+    "consecutive_failures": 10,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
     "last_success": "2026-12-25T10:45:30.789609+00:00",
     "last_item_count": 0,
-    "disabled_until": "2026-12-26T02:00:37.008564+00:00",
+    "disabled_until": "2026-12-26T04:15:26.529052+00:00",
     "quarantine_reason": "RATE_LIMIT"
   },
   "rv/X @argosaki": {
-    "consecutive_failures": 9,
-    "last_failure": "2026-12-26T00:00:37.008564+00:00",
+    "consecutive_failures": 10,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
     "last_success": "2026-12-25T10:45:30.789609+00:00",
     "last_item_count": 0,
-    "disabled_until": "2026-12-26T02:00:37.008564+00:00",
+    "disabled_until": "2026-12-26T04:15:26.529052+00:00",
     "quarantine_reason": "RATE_LIMIT"
   },
   "rv/X @EXIT_FIAT": {
@@ -458,11 +458,11 @@
     "last_error": null
   },
   "usa/Newsmax": {
-    "consecutive_failures": 17,
-    "last_failure": "2026-12-26T01:00:49.736100+00:00",
+    "consecutive_failures": 18,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T02:00:49.736100+00:00",
+    "disabled_until": "2026-12-26T03:15:26.529052+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "usa/OANN": {
@@ -594,11 +594,11 @@
     "last_error": null
   },
   "world/Epoch Times World": {
-    "consecutive_failures": 17,
-    "last_failure": "2026-12-26T01:00:49.736100+00:00",
+    "consecutive_failures": 18,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T02:00:49.736100+00:00",
+    "disabled_until": "2026-12-26T03:15:26.529052+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "world/BBC World": {
@@ -651,11 +651,11 @@
     "last_error": null
   },
   "investigations/National Security Archive": {
-    "consecutive_failures": 17,
-    "last_failure": "2026-12-26T01:00:49.736100+00:00",
+    "consecutive_failures": 18,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T02:00:49.736100+00:00",
+    "disabled_until": "2026-12-26T03:15:26.529052+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "investigations/ProPublica Investigations": {
@@ -675,11 +675,11 @@
     "last_error": null
   },
   "investigations/MuckRock": {
-    "consecutive_failures": 17,
-    "last_failure": "2026-12-26T01:00:49.736100+00:00",
+    "consecutive_failures": 18,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T02:00:49.736100+00:00",
+    "disabled_until": "2026-12-26T03:15:26.529052+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "wealth/Bitcoin Magazine": {
@@ -723,11 +723,11 @@
     "last_error": null
   },
   "wealth/Coinbase Blog": {
-    "consecutive_failures": 17,
-    "last_failure": "2026-12-26T01:00:49.736100+00:00",
+    "consecutive_failures": 18,
+    "last_failure": "2026-12-26T02:15:26.529052+00:00",
     "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T02:00:49.736100+00:00",
+    "disabled_until": "2026-12-26T03:15:26.529052+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "wealth/Ethereum Foundation": {
