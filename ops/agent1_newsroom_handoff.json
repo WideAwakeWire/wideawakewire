@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T09:32:09.321373-05:00",
+  "created_at_et": "2026-12-26T09:55:21.694159-05:00",
   "issue_count": 29,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -16,42 +16,42 @@
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T12:45:27.068341+00:00",
-      "disabled_until": "2026-12-26T14:45:27.068341+00:00"
+      "last_failure": "2026-12-26T14:53:34.891762+00:00",
+      "disabled_until": "2026-12-26T16:53:34.891762+00:00"
     },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T12:45:27.068341+00:00",
-      "disabled_until": "2026-12-26T14:45:27.068341+00:00"
+      "last_failure": "2026-12-26T14:53:34.891762+00:00",
+      "disabled_until": "2026-12-26T16:53:34.891762+00:00"
     },
     {
       "source": "rv/X @ChristineEM2000",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T12:45:27.068341+00:00",
-      "disabled_until": "2026-12-26T14:45:27.068341+00:00"
+      "last_failure": "2026-12-26T14:53:34.891762+00:00",
+      "disabled_until": "2026-12-26T16:53:34.891762+00:00"
     },
     {
       "source": "rv/X @PaulGoldEagle",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T12:45:27.068341+00:00",
-      "disabled_until": "2026-12-26T14:45:27.068341+00:00"
+      "last_failure": "2026-12-26T14:53:34.891762+00:00",
+      "disabled_until": "2026-12-26T16:53:34.891762+00:00"
     },
     {
       "source": "rv/X @argosaki",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T12:45:27.068341+00:00",
-      "disabled_until": "2026-12-26T14:45:27.068341+00:00"
+      "last_failure": "2026-12-26T14:53:34.891762+00:00",
+      "disabled_until": "2026-12-26T16:53:34.891762+00:00"
     },
     {
       "source": "rv/X @EXIT_FIAT",
