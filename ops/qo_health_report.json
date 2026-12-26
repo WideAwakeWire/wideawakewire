@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T10:33:24.067072-05:00",
+  "timestamp_et": "2026-12-26T10:34:50.563644-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=1077s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=263s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 0",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Source circuit breaker: 30 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T15:15:26.983193+00:00",
-    "age_seconds": 1077,
+    "updated": "2026-12-26T15:30:27.182289+00:00",
+    "age_seconds": 263,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -158,12 +158,20 @@
       "disabled_until": "2026-12-26T15:30:33.934738+00:00"
     },
     {
+      "source": "usa/Reuters",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-26T15:30:27.182289+00:00",
+      "disabled_until": "2026-12-26T17:30:27.182289+00:00"
+    },
+    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 29,
+      "consecutive_failures": 30,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-26T14:21:08.762863+00:00",
-      "disabled_until": "2026-12-26T15:21:08.762863+00:00"
+      "last_failure": "2026-12-26T15:30:27.182289+00:00",
+      "disabled_until": "2026-12-26T16:30:27.182289+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -208,26 +216,26 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 29,
+      "consecutive_failures": 30,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-26T14:21:08.762863+00:00",
-      "disabled_until": "2026-12-26T15:21:08.762863+00:00"
+      "last_failure": "2026-12-26T15:30:27.182289+00:00",
+      "disabled_until": "2026-12-26T16:30:27.182289+00:00"
     },
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 29,
+      "consecutive_failures": 30,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2026-12-26T14:21:08.762863+00:00",
-      "disabled_until": "2026-12-26T15:21:08.762863+00:00"
+      "last_failure": "2026-12-26T15:30:27.182289+00:00",
+      "disabled_until": "2026-12-26T16:30:27.182289+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 29,
+      "consecutive_failures": 30,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2026-12-26T14:21:08.762863+00:00",
-      "disabled_until": "2026-12-26T15:21:08.762863+00:00"
+      "last_failure": "2026-12-26T15:30:27.182289+00:00",
+      "disabled_until": "2026-12-26T16:30:27.182289+00:00"
     },
     {
       "source": "wealth/CoinDesk",
@@ -240,10 +248,10 @@
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 29,
+      "consecutive_failures": 30,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-26T14:21:08.762863+00:00",
-      "disabled_until": "2026-12-26T15:21:08.762863+00:00"
+      "last_failure": "2026-12-26T15:30:27.182289+00:00",
+      "disabled_until": "2026-12-26T16:30:27.182289+00:00"
     },
     {
       "source": "rv/X @DinarWatchTeam",
@@ -262,6 +270,6 @@
       "disabled_until": "2026-12-26T15:30:30.765022+00:00"
     }
   ],
-  "duration_seconds": 0.57,
-  "commit": "b57143ef51776b99e2c27f5a42f666814860eac4"
+  "duration_seconds": 1.01,
+  "commit": "c36d4ca7d7f515f1e36cb4066493e93f2ff51924"
 }
