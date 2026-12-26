@@ -197,7 +197,7 @@ def build_item(topic, body, hay, when, source, link, image, media, tg):
     summary = lines(" ".join(sents[1:]) if len(sents) > 1 else body, 2, 240)
     # Never publish a bare URL, generic placeholder, or empty description as a headline.
     # Public social previews sometimes expose the post link but not its text.
-    if not title or re.fullmatch(r"https?://\\S+", title, re.I) or title.lower() in {"new post", "video or audio post"}:
+    if not title or re.fullmatch(r"https?://\S+", title, re.I) or title.lower() in {"new post", "video or audio post"}:
         title = f"{topic.get('title', topic.get('name', 'RV'))}: source update"
         summary = ("The public preview did not contain readable post text. Open the original source to review it; "
                    "no claim is inferred from the link alone.")
