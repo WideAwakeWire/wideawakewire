@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T17:32:17.975330-05:00",
-  "issue_count": 31,
+  "created_at_et": "2026-12-26T17:37:33.373984-05:00",
+  "issue_count": 30,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -140,14 +140,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-26T21:52:45.195269+00:00",
       "disabled_until": "2026-12-26T23:52:45.195269+00:00"
-    },
-    {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 2,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T20:30:47.159649+00:00",
-      "disabled_until": "2026-12-26T22:30:47.159649+00:00"
     },
     {
       "source": "usa/Newsmax",
