@@ -13,6 +13,7 @@ on:
       - tests/test_source_health.py
       - tests/test_feed_job_errors.py
       - tests/test_editorial_quality.py
+      - .github/workflows/update.yml
 
 concurrency:
   group: wideawakewire-news-update
