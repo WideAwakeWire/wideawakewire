@@ -16,7 +16,7 @@ on:
       - .github/workflows/update.yml
 
 concurrency:
-  group: wideawakewire-news-update
+  group: wideawakewire-news-update-v2
   cancel-in-progress: false
 
 permissions:
