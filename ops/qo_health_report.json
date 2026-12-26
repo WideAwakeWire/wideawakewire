@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T21:46:14.506799-05:00",
+  "timestamp_et": "2026-12-25T22:01:55.791925-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=945s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=988s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 1",
-    "Source circuit breaker: 28 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
+    "Source circuit breaker: 29 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T02:30:29.073327+00:00",
-    "age_seconds": 945,
+    "updated": "2026-12-26T02:45:27.635981+00:00",
+    "age_seconds": 988,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,14 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/GESARA_Show_Intel",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "The read operation timed out",
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -152,10 +160,10 @@
     {
       "source": "rv/X @stacyj722",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/Reuters",
@@ -176,42 +184,42 @@
     {
       "source": "usa/X @timcastIRL",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/X @mattwalsh",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/X @megynkelly",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/X @glennbeck",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/X @realDonaldTrump",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "world/Epoch Times World",
@@ -240,10 +248,10 @@
     {
       "source": "wealth/CoinDesk",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "wealth/Coinbase Blog",
@@ -254,6 +262,6 @@
       "disabled_until": "2026-12-26T03:15:26.529052+00:00"
     }
   ],
-  "duration_seconds": 0.86,
-  "commit": "37ff3b3f9e897348d84c6b6d283e09183e4dfc46"
+  "duration_seconds": 0.72,
+  "commit": "984be5eadb0c33d2afa9118f8f76655985361b4c"
 }

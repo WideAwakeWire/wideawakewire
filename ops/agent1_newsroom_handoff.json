@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-25T21:31:44.065034-05:00",
-  "issue_count": 28,
+  "created_at_et": "2026-12-25T22:01:55.791925-05:00",
+  "issue_count": 29,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,6 +13,14 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
+    {
+      "source": "rv/GESARA_Show_Intel",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "The read operation timed out",
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -136,10 +144,10 @@
     {
       "source": "rv/X @stacyj722",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/Reuters",
@@ -160,42 +168,42 @@
     {
       "source": "usa/X @timcastIRL",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/X @mattwalsh",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/X @megynkelly",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/X @glennbeck",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "usa/X @realDonaldTrump",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "world/Epoch Times World",
@@ -224,10 +232,10 @@
     {
       "source": "wealth/CoinDesk",
       "status": "QUARANTINED",
-      "consecutive_failures": 11,
+      "consecutive_failures": 12,
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T00:45:39.016773+00:00",
-      "disabled_until": "2026-12-26T02:45:39.016773+00:00"
+      "last_failure": "2026-12-26T03:00:35.507796+00:00",
+      "disabled_until": "2026-12-26T05:00:35.507796+00:00"
     },
     {
       "source": "wealth/Coinbase Blog",
