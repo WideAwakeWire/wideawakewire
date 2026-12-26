@@ -20,6 +20,7 @@ from pathlib import Path
 NEWS_FILE = Path("docs/news.json")
 STATE_FILE = Path("telegram_sent.json")
 UNCERTAIN_FILE = Path("telegram_uncertain.json")
+DISCARDED_FILE = Path("telegram_discarded.json")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 ICONS = {"usa":"🇺🇸","worldwide":"🌎","rv":"🚐","wealth":"🏦","disclosure":"🔎","investigations":"📂"}
@@ -158,11 +159,15 @@ def main():
         print("Initial baseline saved.")
         return 0
     uncertain = load_json(UNCERTAIN_FILE, {})
+    discarded = load_json(DISCARDED_FILE, {})
+    if not isinstance(discarded, dict):
+        raise ValueError("telegram_discarded.json must contain an object")
     if not isinstance(uncertain, dict):
         raise ValueError("telegram_uncertain.json must contain an object")
     sent_keys = set(sent)
     uncertain_keys = set(uncertain)
-    new_stories = [story for story in stories if story["key"] not in sent_keys and story["key"] not in uncertain_keys]
+    discarded_keys = set(discarded)
+    new_stories = [story for story in stories if story["key"] not in sent_keys and story["key"] not in uncertain_keys and story["key"] not in discarded_keys]
     if uncertain_keys:
         print(f"Telegram has {len(uncertain_keys)} unresolved delivery outcome(s); these stories are held to prevent duplicates.")
     failed = []
