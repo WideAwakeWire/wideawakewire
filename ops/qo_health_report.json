@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-25T18:51:30.167097-05:00",
+  "timestamp_et": "2026-12-25T19:03:45.061161-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=361s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=784s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-25T23:45:29.355137+00:00",
-    "age_seconds": 361,
+    "updated": "2026-12-25T23:50:41.202333+00:00",
+    "age_seconds": 784,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -32,42 +32,42 @@
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T22:00:34.172077+00:00",
-      "disabled_until": "2026-12-26T00:00:34.172077+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T02:00:37.008564+00:00"
     },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T22:00:34.172077+00:00",
-      "disabled_until": "2026-12-26T00:00:34.172077+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T02:00:37.008564+00:00"
     },
     {
       "source": "rv/X @ChristineEM2000",
       "status": "QUARANTINED",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T22:00:34.172077+00:00",
-      "disabled_until": "2026-12-26T00:00:34.172077+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T02:00:37.008564+00:00"
     },
     {
       "source": "rv/X @PaulGoldEagle",
       "status": "QUARANTINED",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T22:00:34.172077+00:00",
-      "disabled_until": "2026-12-26T00:00:34.172077+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T02:00:37.008564+00:00"
     },
     {
       "source": "rv/X @argosaki",
       "status": "QUARANTINED",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-25T22:00:34.172077+00:00",
-      "disabled_until": "2026-12-26T00:00:34.172077+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T02:00:37.008564+00:00"
     },
     {
       "source": "rv/X @EXIT_FIAT",
@@ -168,10 +168,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-25T23:00:34.354230+00:00",
-      "disabled_until": "2026-12-26T00:00:34.354230+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T01:00:37.008564+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -216,26 +216,26 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-25T23:00:34.354230+00:00",
-      "disabled_until": "2026-12-26T00:00:34.354230+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T01:00:37.008564+00:00"
     },
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2026-12-25T23:00:34.354230+00:00",
-      "disabled_until": "2026-12-26T00:00:34.354230+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T01:00:37.008564+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2026-12-25T23:00:34.354230+00:00",
-      "disabled_until": "2026-12-26T00:00:34.354230+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T01:00:37.008564+00:00"
     },
     {
       "source": "wealth/CoinDesk",
@@ -248,12 +248,12 @@
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-25T23:00:34.354230+00:00",
-      "disabled_until": "2026-12-26T00:00:34.354230+00:00"
+      "last_failure": "2026-12-26T00:00:37.008564+00:00",
+      "disabled_until": "2026-12-26T01:00:37.008564+00:00"
     }
   ],
-  "duration_seconds": 0.89,
-  "commit": "e192ffdcf9fae5ad6edfb1a4336db441fb167724"
+  "duration_seconds": 1.45,
+  "commit": "fc1112dcc6e25b5141a9e1b728e76c50212f131b"
 }
