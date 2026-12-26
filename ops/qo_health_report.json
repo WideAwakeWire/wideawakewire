@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T07:46:57.607147-05:00",
+  "timestamp_et": "2026-12-26T08:02:33.479433-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=90s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=111s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 0",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Source circuit breaker: 31 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T12:45:27.068341+00:00",
-    "age_seconds": 90,
+    "updated": "2026-12-26T13:00:41.682637+00:00",
+    "age_seconds": 111,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -222,6 +222,14 @@
       "disabled_until": "2026-12-26T13:15:27.711174+00:00"
     },
     {
+      "source": "world/France 24",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2026-12-26T13:00:41.682637+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
       "consecutive_failures": 27,
@@ -254,6 +262,14 @@
       "disabled_until": "2026-12-26T13:15:27.711174+00:00"
     },
     {
+      "source": "disclosure/U.S. Department of Justice — Press Releases (Official)",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.justice.gov/news/rss?type=press_release&m=1 failed (HTTPError: HTTP Error 401: Unauthorized); site fallback https://www.justice.gov/news/press-releases also failed (RuntimeError: no feed found for https://www.justice.gov/news/press-releases)",
+      "last_failure": "2026-12-26T13:00:41.682637+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "rv/X @DinarWatchTeam",
       "status": "QUARANTINED",
       "consecutive_failures": 2,
@@ -262,6 +278,6 @@
       "disabled_until": "2026-12-26T13:30:31.645650+00:00"
     }
   ],
-  "duration_seconds": 0.61,
-  "commit": "0620399637423246194f449e76061fcb2ebe71d4"
+  "duration_seconds": 0.52,
+  "commit": "7834b6a24aae5ffbe12f55340160f613ebdec574"
 }
