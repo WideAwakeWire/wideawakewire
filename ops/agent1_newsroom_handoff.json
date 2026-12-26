@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T07:24:41.949934-05:00",
-  "issue_count": 31,
+  "created_at_et": "2026-12-26T07:32:08.061909-05:00",
+  "issue_count": 29,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,14 +13,6 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-26T12:22:58.500520+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -204,14 +196,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-26T11:30:31.645650+00:00",
       "disabled_until": "2026-12-26T13:30:31.645650+00:00"
-    },
-    {
-      "source": "world/Global Research",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-26T12:22:58.500520+00:00",
-      "disabled_until": null
     },
     {
       "source": "world/Epoch Times World",
