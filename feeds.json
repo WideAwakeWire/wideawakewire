@@ -627,6 +627,21 @@
             "law enforcement",
             "public briefings"
           ]
+        },
+        {
+          "name": "FBI — All News, Press Releases, Speeches & Testimony (Official)",
+          "kind": "alt",
+          "url": "https://www.fbi.gov/news/rss.xml",
+          "site": "https://www.fbi.gov/news",
+          "source_type": "official_rss",
+          "provenance": "agent-discovered",
+          "topics": [
+            "government investigations",
+            "press releases",
+            "speeches",
+            "testimony",
+            "public records"
+          ]
         }
       ],
       "telegram": [
