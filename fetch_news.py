@@ -195,6 +195,7 @@ def build_item(topic, body, hay, when, source, link, image, media, tg):
     sents = [x for x in re.split(r"(?<=[.!?])\s+", body) if x]
     title = (sents[0] if sents else "")[:160].strip()
     summary = lines(" ".join(sents[1:]) if len(sents) > 1 else body, 2, 240)
+    # Regression guard: social previews may expose only a permalink, not post text.
     # Never publish a bare URL, generic placeholder, or empty description as a headline.
     # Public social previews sometimes expose the post link but not its text.
     if not title or re.fullmatch(r"https?://\S+", title, re.I) or title.lower() in {"new post", "video or audio post"}:
