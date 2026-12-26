@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T08:19:28.833198-05:00",
+  "timestamp_et": "2026-12-26T08:26:03.919675-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=240s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=91s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T13:15:28.544052+00:00",
-    "age_seconds": 240,
+    "updated": "2026-12-26T13:24:33.230543+00:00",
+    "age_seconds": 91,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -263,13 +263,13 @@
     },
     {
       "source": "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)",
-      "status": "FAILING",
-      "consecutive_failures": 2,
+      "status": "QUARANTINED",
+      "consecutive_failures": 3,
       "last_error": "configured feed https://www.fbi.gov/news/rss.xml failed (ParseError: XML or text declaration not at start of entity: line 2, column 0); site fallback https://www.fbi.gov/news also failed (ParseError: XML or text declaration not at start of entity: line 2, column 0)",
-      "last_failure": "2026-12-26T13:15:28.544052+00:00",
-      "disabled_until": null
+      "last_failure": "2026-12-26T13:24:33.230543+00:00",
+      "disabled_until": "2026-12-26T14:24:33.230543+00:00"
     }
   ],
-  "duration_seconds": 1.47,
-  "commit": "c43d2451722a1667cb2f884d65346068dcef6ab2"
+  "duration_seconds": 1.26,
+  "commit": "8c0f4f171ee88b019a006bfbcd94a3bfa2474475"
 }
