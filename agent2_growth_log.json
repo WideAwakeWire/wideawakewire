@@ -1,6 +1,6 @@
 {
   "project": "Wide Awake Wire",
-  "updated_at": "2026-12-25T08:47:30-05:00",
+  "updated_at": "2026-12-26T11:00:00-05:00",
   "budget_usd": 0,
   "operating_rules": {
     "publish_requires_explicit_approval": true,
@@ -123,6 +123,40 @@
       "agent1_handoff": "For CBI report https://cbi.iq/news/print_news/3435, ensure the WAW RV/Iraq coverage links directly to the original CBI statement and explains that pre-Oct 7 foreign remittances are to be cleared before year-end. Avoid implying any exchange-rate change. If no dedicated article exists, consider a concise article and internal link from the RV daily summary. Additional priority: monitor the scheduled Dec 26 Cabinet vote on Iraq's 2027 federal budget. If it occurs, distinguish Cabinet approval/referral from parliamentary passage and any rate change. Do not treat RV guru commentary in current feed as official confirmation.",
       "cost_usd_total": 0,
       "additional_opportunity": "Time-sensitive Iraq 2027 budget coverage: PMO-related reports say Cabinet plans to vote on the 2027 Federal General Budget Bill on Saturday 2026-12-26. Rudaw reports the Cabinet scheduled a special session; the Speaker of Parliament's official site confirms budget discussions and referral path but its Dec 20 wording says early next week. Sources: https://www.pukmedia.org/EN/Details/83853 and https://iq.parliament.iq/en/2026/12/20/speaker-of-the-council-of-representatives-meets-the-prime-minister/ . No final vote result exists yet as of this run; tomorrow's outcome must be freshly checked."
+    },
+    {
+      "date_et": "2026-12-26",
+      "time_et": "11:00",
+      "status": "completed",
+      "opportunity_and_evidence": "Fresh official XRP Ledger security roadmap published Dec 23: Ripple and XRPL Foundation target post-quantum signature code for validator review/vote by end Q1 2027, with fuller roadmap in Jan 2027. NIST's Oct 27, 2026 IR 8547 sets a broader federal/industry migration framework; NIST confirms quantum-resistant standards are now available. Sources: https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl ; https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+      "asset_or_post_url": "vidIQ draft 12362871-0863-45a3-991e-336920e56dbd; Gmail approval request thread 1a2b315625e779c9",
+      "platform": "Facebook Page — Wide Awake Wire (1529943756864995)",
+      "status_detail": "draft; approval email sent; NOT published and NOT scheduled",
+      "approval_reference_if_any": "Gmail approval request sent to ckris.mobile@gmail.com; awaiting exact-thread APPROVE/REJECT/REVISE reply",
+      "exact_content": "XRP LEDGER ADVANCES ITS POST-QUANTUM SECURITY ROADMAP\n\nThe XRP Ledger Foundation and Ripple say they are accelerating work on post-quantum security.\n\nIn a December 23 update, the teams said they aim to have post-quantum signature code ready for validator review and a vote by the end of Q1 2027. They also plan to publish more technical details in January.\n\nWhat this means: the project is preparing its account and validator signing systems for future cryptographic risks. This is a development roadmap—not a completed mainnet upgrade, a confirmed activation date, or a reason for XRP holders to take action today.\n\nThe official update says XRP holders do not need to take any action now.\n\nOriginal source: https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl\n\nMore updates: https://wideawakewire.github.io/wideawakewire/\n\nWide Awake Wire — facts separated from speculation.",
+      "proposed_timing_et": "2026-12-28 12:15 PM ET; proposal only, not scheduled",
+      "visibility": "Public Facebook Page post",
+      "media": "Text-only; no image/video; no media generation or export",
+      "measured_results": "No performance metrics collected; post is an unpublished draft. Social post history returned 2 completed Facebook posts, 1 scheduled Facebook post and this draft; no YouTube/X/TikTok post rows. Post-level metrics unavailable in history.",
+      "cost_usd": 0,
+      "vidiq_credits_used_for_draft": 0,
+      "next_action": "Wait for exact approval reply in Gmail thread; re-read current draft and compare revision/content before any publication. Next approval check is next scheduled Agent 2 run; no continuous monitoring."
+    },
+    {
+      "date_et": "2026-12-26",
+      "time_et": "10:59",
+      "status": "completed",
+      "opportunity_and_evidence": "Previously approved CBI banking post was found with an exact APPROVE reply from ckris.mobile@gmail.com in Gmail thread 1a2b117ca6db693f. Draft ID 1596abe6-ad99-4da2-be5e-31aa30e6ab33; revision 08f8d105 in the approval email; current vidIQ status confirms scheduled at 2026-12-27 11:30 AM ET (16:30 UTC).",
+      "asset_or_post_url": "vidIQ post 1596abe6-ad99-4da2-be5e-31aa30e6ab33; publicationId f1ca42cf-983f-4ce4-880a-5e67c3a04f67; no public URL yet",
+      "platform": "Facebook Page — Wide Awake Wire (1529943756864995)",
+      "status_detail": "scheduled; not yet published",
+      "approval_reference_if_any": "Gmail approval thread 1a2b117ca6db693f; reply from ckris.mobile@gmail.com at 2026-12-26T06:46:21Z; exact reply APPROVE",
+      "measured_results": "vidIQ social post history and status both report scheduled; no post URL or performance metrics yet.",
+      "proposed_timing_et": "2026-12-27 11:30 AM ET",
+      "visibility": "Public Facebook Page post",
+      "media": "Text-only",
+      "cost_usd": 0,
+      "next_action": "Do not duplicate or republish. Check status after scheduled time in a later run; record platform URL only after completed status returns it."
     }
   ],
   "required_run_record_fields": [
