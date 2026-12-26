@@ -565,11 +565,11 @@
   "world/Global Research": {
     "last_success": "2026-12-26T17:30:32.429787+00:00",
     "last_item_count": 8,
-    "consecutive_failures": 4,
+    "consecutive_failures": 5,
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T20:00:40.782748+00:00",
+    "disabled_until": "2026-12-26T21:03:43.981624+00:00",
     "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently",
-    "last_failure": "2026-12-26T19:00:40.782748+00:00",
+    "last_failure": "2026-12-26T20:03:43.981624+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "world/Antiwar.com": {
