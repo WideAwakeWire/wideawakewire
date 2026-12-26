@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T04:03:50.786933-05:00",
-  "issue_count": 27,
+  "created_at_et": "2026-12-26T04:25:30.278001-05:00",
+  "issue_count": 28,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -228,6 +228,14 @@
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
       "last_failure": "2026-12-26T09:00:35.252687+00:00",
       "disabled_until": "2026-12-26T10:00:35.252687+00:00"
+    },
+    {
+      "source": "rv/X @DinarWatchTeam",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-26T09:24:43.351078+00:00",
+      "disabled_until": "2026-12-26T11:24:43.351078+00:00"
     }
   ]
 }
