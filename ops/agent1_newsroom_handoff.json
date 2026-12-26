@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T01:31:23.646530-05:00",
-  "issue_count": 27,
+  "created_at_et": "2026-12-26T01:48:49.020190-05:00",
+  "issue_count": 28,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -142,12 +142,20 @@
       "disabled_until": "2026-12-26T07:15:37.705736+00:00"
     },
     {
+      "source": "usa/Reuters",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-26T06:45:26.680033+00:00",
+      "disabled_until": "2026-12-26T08:45:26.680033+00:00"
+    },
+    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 21,
+      "consecutive_failures": 22,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-26T05:30:30.299253+00:00",
-      "disabled_until": "2026-12-26T06:30:30.299253+00:00"
+      "last_failure": "2026-12-26T06:45:26.680033+00:00",
+      "disabled_until": "2026-12-26T07:45:26.680033+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -192,26 +200,26 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 21,
+      "consecutive_failures": 22,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-26T05:30:30.299253+00:00",
-      "disabled_until": "2026-12-26T06:30:30.299253+00:00"
+      "last_failure": "2026-12-26T06:45:26.680033+00:00",
+      "disabled_until": "2026-12-26T07:45:26.680033+00:00"
     },
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 21,
+      "consecutive_failures": 22,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2026-12-26T05:30:30.299253+00:00",
-      "disabled_until": "2026-12-26T06:30:30.299253+00:00"
+      "last_failure": "2026-12-26T06:45:26.680033+00:00",
+      "disabled_until": "2026-12-26T07:45:26.680033+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 21,
+      "consecutive_failures": 22,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2026-12-26T05:30:30.299253+00:00",
-      "disabled_until": "2026-12-26T06:30:30.299253+00:00"
+      "last_failure": "2026-12-26T06:45:26.680033+00:00",
+      "disabled_until": "2026-12-26T07:45:26.680033+00:00"
     },
     {
       "source": "wealth/CoinDesk",
@@ -224,10 +232,10 @@
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 21,
+      "consecutive_failures": 22,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-26T05:30:30.299253+00:00",
-      "disabled_until": "2026-12-26T06:30:30.299253+00:00"
+      "last_failure": "2026-12-26T06:45:26.680033+00:00",
+      "disabled_until": "2026-12-26T07:45:26.680033+00:00"
     }
   ]
 }
