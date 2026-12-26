@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T15:05:24.201740-05:00",
+  "created_at_et": "2026-12-26T15:32:34.583786-05:00",
   "issue_count": 31,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -144,10 +144,10 @@
     {
       "source": "usa/Reuters",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T18:30:33.547257+00:00",
-      "disabled_until": "2026-12-26T20:30:33.547257+00:00"
+      "last_failure": "2026-12-26T20:30:47.159649+00:00",
+      "disabled_until": "2026-12-26T22:30:47.159649+00:00"
     },
     {
       "source": "usa/Newsmax",
