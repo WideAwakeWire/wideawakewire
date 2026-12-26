@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T08:47:38.480078-05:00",
-  "issue_count": 32,
+  "created_at_et": "2026-12-26T09:02:40.462607-05:00",
+  "issue_count": 31,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -16,9 +16,9 @@
     {
       "source": "rv/Dinar Opinions",
       "status": "FAILING",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-26T13:45:40.903046+00:00",
+      "last_failure": "2026-12-26T14:00:49.791839+00:00",
       "disabled_until": null
     },
     {
@@ -150,14 +150,6 @@
       "disabled_until": "2026-12-26T15:30:33.934738+00:00"
     },
     {
-      "source": "usa/Reuters",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
-      "last_failure": "2026-12-26T13:45:40.903046+00:00",
-      "disabled_until": null
-    },
-    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 28,
@@ -208,9 +200,9 @@
     {
       "source": "world/Global Research",
       "status": "FAILING",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-26T13:45:40.903046+00:00",
+      "last_failure": "2026-12-26T14:00:49.791839+00:00",
       "disabled_until": null
     },
     {
