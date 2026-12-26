@@ -1,5 +1,6 @@
 """Agent 1 source-health circuit breaker. Retains source definitions and last-good output."""
 import json
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -8,7 +9,15 @@ FAILURE_THRESHOLD = 3
 COOLDOWN = timedelta(hours=1)
 RATE_LIMIT_COOLDOWN = timedelta(hours=2)
 
+def _add_owner_posts():
+    try:
+        import owner_posts
+        owner_posts.install(sys.modules.get("__main__"))
+    except Exception as error:
+        print("owner posts not loaded:", error)
+
 def load_health(path=STATE_FILE):
+    _add_owner_posts()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         return data if isinstance(data, dict) else {}
