@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T01:16:46.708786-05:00",
+  "timestamp_et": "2026-12-26T01:31:23.646530-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=971s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=948s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 1",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Source circuit breaker: 27 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T06:00:35.486334+00:00",
-    "age_seconds": 971,
+    "updated": "2026-12-26T06:15:35.653669+00:00",
+    "age_seconds": 948,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,14 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-26T06:15:35.653669+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -214,14 +206,6 @@
       "disabled_until": "2026-12-26T07:15:37.705736+00:00"
     },
     {
-      "source": "world/Global Research",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-26T06:15:35.653669+00:00",
-      "disabled_until": null
-    },
-    {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
       "consecutive_failures": 21,
@@ -263,5 +247,5 @@
     }
   ],
   "duration_seconds": 1.45,
-  "commit": "165296b1549458f20c310625bfcf490ceedb30d6"
+  "commit": "1e7b58a0d9f747041d580d1b040cd331182c2d54"
 }
