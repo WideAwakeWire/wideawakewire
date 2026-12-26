@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T00:46:51.876274-05:00",
-  "issue_count": 29,
+  "created_at_et": "2026-12-26T00:58:58.016603-05:00",
+  "issue_count": 27,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,14 +13,6 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-26T05:45:36.417797+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -148,14 +140,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-26T05:15:37.705736+00:00",
       "disabled_until": "2026-12-26T07:15:37.705736+00:00"
-    },
-    {
-      "source": "usa/Reuters",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
-      "last_failure": "2026-12-26T05:45:36.417797+00:00",
-      "disabled_until": null
     },
     {
       "source": "usa/Newsmax",

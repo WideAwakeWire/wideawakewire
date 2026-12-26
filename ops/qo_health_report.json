@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T00:46:51.876274-05:00",
+  "timestamp_et": "2026-12-26T00:58:58.016603-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=982s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=802s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 1",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Source circuit breaker: 27 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-26T05:30:30.299253+00:00",
-    "age_seconds": 982,
+    "updated": "2026-12-26T05:45:36.417797+00:00",
+    "age_seconds": 802,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,14 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-26T05:45:36.417797+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -166,14 +158,6 @@
       "disabled_until": "2026-12-26T07:15:37.705736+00:00"
     },
     {
-      "source": "usa/Reuters",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
-      "last_failure": "2026-12-26T05:45:36.417797+00:00",
-      "disabled_until": null
-    },
-    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 21,
@@ -262,6 +246,6 @@
       "disabled_until": "2026-12-26T06:30:30.299253+00:00"
     }
   ],
-  "duration_seconds": 1.52,
-  "commit": "7ebc6c4e72b1bfcdbbe5872be966d6f2d15751e8"
+  "duration_seconds": 1.63,
+  "commit": "05eac76ad0a6cbbcef390acbcb3da8253451075e"
 }
