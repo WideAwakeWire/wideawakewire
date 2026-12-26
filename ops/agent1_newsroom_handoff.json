@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T13:32:23.551215-05:00",
-  "issue_count": 31,
+  "created_at_et": "2026-12-26T13:47:02.856372-05:00",
+  "issue_count": 32,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,6 +13,14 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
+    {
+      "source": "rv/Dinar Opinions",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "last_failure": "2026-12-26T18:42:43.647473+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
@@ -152,10 +160,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-26T17:33:29.078674+00:00",
-      "disabled_until": "2026-12-26T18:33:29.078674+00:00"
+      "last_failure": "2026-12-26T18:42:43.647473+00:00",
+      "disabled_until": "2026-12-26T19:42:43.647473+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -208,26 +216,26 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-26T17:33:29.078674+00:00",
-      "disabled_until": "2026-12-26T18:33:29.078674+00:00"
+      "last_failure": "2026-12-26T18:42:43.647473+00:00",
+      "disabled_until": "2026-12-26T19:42:43.647473+00:00"
     },
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2026-12-26T17:33:29.078674+00:00",
-      "disabled_until": "2026-12-26T18:33:29.078674+00:00"
+      "last_failure": "2026-12-26T18:42:43.647473+00:00",
+      "disabled_until": "2026-12-26T19:42:43.647473+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2026-12-26T17:33:29.078674+00:00",
-      "disabled_until": "2026-12-26T18:33:29.078674+00:00"
+      "last_failure": "2026-12-26T18:42:43.647473+00:00",
+      "disabled_until": "2026-12-26T19:42:43.647473+00:00"
     },
     {
       "source": "wealth/CoinDesk",
@@ -240,10 +248,10 @@
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 32,
+      "consecutive_failures": 33,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-26T17:33:29.078674+00:00",
-      "disabled_until": "2026-12-26T18:33:29.078674+00:00"
+      "last_failure": "2026-12-26T18:42:43.647473+00:00",
+      "disabled_until": "2026-12-26T19:42:43.647473+00:00"
     },
     {
       "source": "rv/X @DinarWatchTeam",
