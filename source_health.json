@@ -460,11 +460,11 @@
     "last_error": null
   },
   "usa/Newsmax": {
-    "consecutive_failures": 34,
-    "last_failure": "2026-12-26T19:45:41.418705+00:00",
+    "consecutive_failures": 35,
+    "last_failure": "2026-12-26T21:00:32.350904+00:00",
     "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T20:45:41.418705+00:00",
+    "disabled_until": "2026-12-26T22:00:32.350904+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "usa/OANN": {
@@ -597,11 +597,11 @@
     "last_error": null
   },
   "world/Epoch Times World": {
-    "consecutive_failures": 34,
-    "last_failure": "2026-12-26T19:45:41.418705+00:00",
+    "consecutive_failures": 35,
+    "last_failure": "2026-12-26T21:00:32.350904+00:00",
     "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T20:45:41.418705+00:00",
+    "disabled_until": "2026-12-26T22:00:32.350904+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "world/BBC World": {
@@ -654,11 +654,11 @@
     "last_error": null
   },
   "investigations/National Security Archive": {
-    "consecutive_failures": 34,
-    "last_failure": "2026-12-26T19:45:41.418705+00:00",
+    "consecutive_failures": 35,
+    "last_failure": "2026-12-26T21:00:32.350904+00:00",
     "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T20:45:41.418705+00:00",
+    "disabled_until": "2026-12-26T22:00:32.350904+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "investigations/ProPublica Investigations": {
@@ -678,11 +678,11 @@
     "last_error": null
   },
   "investigations/MuckRock": {
-    "consecutive_failures": 34,
-    "last_failure": "2026-12-26T19:45:41.418705+00:00",
+    "consecutive_failures": 35,
+    "last_failure": "2026-12-26T21:00:32.350904+00:00",
     "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T20:45:41.418705+00:00",
+    "disabled_until": "2026-12-26T22:00:32.350904+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "wealth/Bitcoin Magazine": {
@@ -726,11 +726,11 @@
     "last_error": null
   },
   "wealth/Coinbase Blog": {
-    "consecutive_failures": 34,
-    "last_failure": "2026-12-26T19:45:41.418705+00:00",
+    "consecutive_failures": 35,
+    "last_failure": "2026-12-26T21:00:32.350904+00:00",
     "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-26T20:45:41.418705+00:00",
+    "disabled_until": "2026-12-26T22:00:32.350904+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "wealth/Ethereum Foundation": {
