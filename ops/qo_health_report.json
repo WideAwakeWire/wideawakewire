@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T20:31:59.811199-05:00",
+  "timestamp_et": "2026-12-26T20:47:16.881601-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=90s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=112s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T01:30:29.554057+00:00",
-    "age_seconds": 90,
+    "updated": "2026-12-27T01:45:25.288750+00:00",
+    "age_seconds": 112,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -32,42 +32,42 @@
     {
       "source": "rv/X @PatriotRodSteel",
       "status": "QUARANTINED",
-      "consecutive_failures": 20,
+      "consecutive_failures": 21,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T23:30:30.133928+00:00",
-      "disabled_until": "2026-12-27T01:30:30.133928+00:00"
+      "last_failure": "2026-12-27T01:45:25.288750+00:00",
+      "disabled_until": "2026-12-27T03:45:25.288750+00:00"
     },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
-      "consecutive_failures": 20,
+      "consecutive_failures": 21,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T23:30:30.133928+00:00",
-      "disabled_until": "2026-12-27T01:30:30.133928+00:00"
+      "last_failure": "2026-12-27T01:45:25.288750+00:00",
+      "disabled_until": "2026-12-27T03:45:25.288750+00:00"
     },
     {
       "source": "rv/X @ChristineEM2000",
       "status": "QUARANTINED",
-      "consecutive_failures": 20,
+      "consecutive_failures": 21,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T23:30:30.133928+00:00",
-      "disabled_until": "2026-12-27T01:30:30.133928+00:00"
+      "last_failure": "2026-12-27T01:45:25.288750+00:00",
+      "disabled_until": "2026-12-27T03:45:25.288750+00:00"
     },
     {
       "source": "rv/X @PaulGoldEagle",
       "status": "QUARANTINED",
-      "consecutive_failures": 20,
+      "consecutive_failures": 21,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T23:30:30.133928+00:00",
-      "disabled_until": "2026-12-27T01:30:30.133928+00:00"
+      "last_failure": "2026-12-27T01:45:25.288750+00:00",
+      "disabled_until": "2026-12-27T03:45:25.288750+00:00"
     },
     {
       "source": "rv/X @argosaki",
       "status": "QUARANTINED",
-      "consecutive_failures": 20,
+      "consecutive_failures": 21,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-26T23:30:30.133928+00:00",
-      "disabled_until": "2026-12-27T01:30:30.133928+00:00"
+      "last_failure": "2026-12-27T01:45:25.288750+00:00",
+      "disabled_until": "2026-12-27T03:45:25.288750+00:00"
     },
     {
       "source": "rv/X @EXIT_FIAT",
@@ -278,6 +278,6 @@
       "disabled_until": "2026-12-27T01:45:28.161419+00:00"
     }
   ],
-  "duration_seconds": 1.22,
-  "commit": "de817fad18370e97cb27dab34e914e043a78160b"
+  "duration_seconds": 1.42,
+  "commit": "29989f3385b493f8b115ba7fb3a8f9413690027c"
 }
