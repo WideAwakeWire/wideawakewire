@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T22:38:59.864966-05:00",
+  "timestamp_et": "2026-12-26T22:40:40.641403-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=431s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=96s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 8 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (8 source issue(s))"
+    "Source circuit breaker: 20 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (20 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T03:31:48.549619+00:00",
-    "age_seconds": 431,
+    "updated": "2026-12-27T03:39:04.921071+00:00",
+    "age_seconds": 96,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,78 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/RVhighlights",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/DailyRvXrpMain",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/mikebara33",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/MelaniastasiaRomanov",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/bigdad1976",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/GESARA_Show_Intel",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/GESARAShow",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/ResetIntelligenceOfficial",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/breaking911_911",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @originalmarkz",
       "status": "QUARANTINED",
@@ -46,6 +118,14 @@
       "disabled_until": "2026-12-27T08:19:50.131Z"
     },
     {
+      "source": "usa/RealDonaldoTrumpo",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "world/Global Research",
       "status": "QUARANTINED",
       "consecutive_failures": 11,
@@ -60,6 +140,14 @@
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
       "last_failure": "2026-12-27T02:19:50.131392+00:00",
       "disabled_until": "2026-12-27T08:19:50.131Z"
+    },
+    {
+      "source": "disclosure/breaking911_911",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
     },
     {
       "source": "investigations/National Security Archive",
@@ -92,8 +180,16 @@
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
       "last_failure": "2026-12-27T02:19:50.131392+00:00",
       "disabled_until": "2026-12-28T02:19:50.131Z"
+    },
+    {
+      "source": "usa/breaking911_911",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
+      "last_failure": "2026-12-27T03:39:04.921071+00:00",
+      "disabled_until": null
     }
   ],
-  "duration_seconds": 0.65,
-  "commit": "69a49a06c32b94c2bf99885aff0eb66f150dc76e"
+  "duration_seconds": 1.44,
+  "commit": "d666aa4487457a7e10ea7007f85cb64e11e88829"
 }
