@@ -7,7 +7,9 @@ from pathlib import Path
 STATE_FILE = Path("source_health.json")
 FAILURE_THRESHOLD = 3
 COOLDOWN = timedelta(hours=1)
-RATE_LIMIT_COOLDOWN = timedelta(hours=2)
+RATE_LIMIT_COOLDOWN = timedelta(hours=6)
+MAX_RATE_LIMIT_COOLDOWN = timedelta(hours=24)
+ACCESS_DENIED_COOLDOWN = timedelta(hours=24)
 
 def _add_owner_posts():
     try:
@@ -36,6 +38,25 @@ def should_skip(state, key, now=None):
     until = _parse(entry.get("disabled_until"))
     return bool(until and until > now)
 
+def _retry_after_deadline(error, now):
+    """Honor an upstream Retry-After header when one is supplied."""
+    headers = getattr(error, "headers", None)
+    value = headers.get("Retry-After") if headers is not None else None
+    if not value:
+        return None
+    try:
+        return now + timedelta(seconds=max(0, int(value)))
+    except (TypeError, ValueError):
+        try:
+            from email.utils import parsedate_to_datetime
+            deadline = parsedate_to_datetime(value)
+            if deadline.tzinfo is None:
+                deadline = deadline.replace(tzinfo=timezone.utc)
+            return max(now, deadline.astimezone(timezone.utc))
+        except Exception:
+            return None
+
+
 def record_failure(state, key, error, now=None):
     now = now or datetime.now(timezone.utc)
     entry = state.setdefault(key, {})
@@ -49,14 +70,27 @@ def record_failure(state, key, error, now=None):
     entry.pop("manual_retry_pending", None)
     entry.pop("manual_retry_note", None)
     message = str(error).lower()
-    # Respect upstream rate limits immediately. Repeating a 429 every 15 minutes
-    # worsens the problem and creates no useful new evidence.
-    if "429" in message or "too many requests" in message or "rate limit" in message:
-        entry["disabled_until"] = (now + RATE_LIMIT_COOLDOWN).isoformat()
+    code = getattr(error, "code", None)
+
+    # Rate-limited sources get progressively longer rests: 6h, 12h, then
+    # 24h maximum. Never hammer an upstream service after a 429.
+    if code == 429 or "429" in message or "too many requests" in message or "rate limit" in message:
+        cooldown = min(RATE_LIMIT_COOLDOWN * (2 ** min(max(failures - 1, 0), 2)),
+                       MAX_RATE_LIMIT_COOLDOWN)
+        retry_after = _retry_after_deadline(error, now)
+        deadline = max(now + cooldown, retry_after) if retry_after else now + cooldown
+        entry["disabled_until"] = deadline.isoformat()
         entry["status"] = "QUARANTINED"
         entry["quarantine_reason"] = "RATE_LIMIT"
+    elif code in (403, 404) or "http error 403" in message or "http error 404" in message:
+        # Access denial and missing endpoints are not transient; probe at most daily.
+        entry["disabled_until"] = (now + ACCESS_DENIED_COOLDOWN).isoformat()
+        entry["status"] = "QUARANTINED"
+        entry["quarantine_reason"] = "ACCESS_OR_ENDPOINT"
     elif failures >= FAILURE_THRESHOLD:
-        entry["disabled_until"] = (now + COOLDOWN).isoformat()
+        # Other repeated failures back off 1h, 2h, 4h, then 6h maximum.
+        hours = min(2 ** max(failures - FAILURE_THRESHOLD, 0), 6)
+        entry["disabled_until"] = (now + timedelta(hours=hours)).isoformat()
         entry["status"] = "QUARANTINED"
         entry["quarantine_reason"] = "REPEATED_FAILURE"
     return entry
