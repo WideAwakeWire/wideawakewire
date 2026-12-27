@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T22:13:08.275972-05:00",
+  "timestamp_et": "2026-12-26T22:13:24.257156-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=292s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=308s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Source circuit breaker: 30 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
     "updated": "2026-12-27T03:08:15.563170+00:00",
-    "age_seconds": 292,
+    "age_seconds": 308,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -260,8 +260,16 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-27T02:15:28.786995+00:00",
       "disabled_until": "2026-12-28T02:15:28.786Z"
+    },
+    {
+      "source": "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.fbi.gov/news/rss.xml failed (ParseError: XML or text declaration not at start of entity: line 2, column 0); site fallback https://www.fbi.gov/news also failed (ParseError: XML or text declaration not at start of entity: line 2, column 0)",
+      "last_failure": "2026-12-27T03:12:41.982629+00:00",
+      "disabled_until": null
     }
   ],
-  "duration_seconds": 1.09,
-  "commit": "cc8a71bf6ad8c1647f7f8005d682402ca7be06bc"
+  "duration_seconds": 0.71,
+  "commit": "1f49b05326faf746006471d878f7b880e09aea07"
 }
