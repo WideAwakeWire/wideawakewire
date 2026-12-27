@@ -1,6 +1,6 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T01:46:36.005771-05:00",
+  "timestamp_et": "2026-12-27T01:54:42.786196-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
@@ -20,7 +20,7 @@
     "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T06:45:26.689638+00:00",
+    "updated": "2026-12-27T06:53:33.742836+00:00",
     "age_seconds": 69,
     "max_age_seconds": 2700,
     "stale": false
@@ -32,74 +32,74 @@
     {
       "source": "rv/RVhighlights",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/DailyRvXrpMain",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/mikebara33",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/MelaniastasiaRomanov",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/bigdad1976",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/GESARA_Show_Intel",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/GESARAShow",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/ResetIntelligenceOfficial",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/breaking911_911",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/X @wolviechosenone",
@@ -152,10 +152,10 @@
     {
       "source": "usa/RealDonaldoTrumpo",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "usa/X @realDonaldTrump",
@@ -184,10 +184,10 @@
     {
       "source": "disclosure/breaking911_911",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "investigations/National Security Archive",
@@ -232,10 +232,10 @@
     {
       "source": "usa/breaking911_911",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
-      "last_failure": "2026-12-27T04:45:27.432943+00:00",
-      "disabled_until": "2026-12-27T06:45:27.432943+00:00"
+      "last_failure": "2026-12-27T06:53:33.742836+00:00",
+      "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
       "source": "rv/Dinar Revaluation — Bruce's Big Call highlights",
@@ -262,6 +262,6 @@
       "disabled_until": "2026-12-27T10:21:37.324214+00:00"
     }
   ],
-  "duration_seconds": 1.43,
-  "commit": "2c505a3ad42b6bb96e850291cdc307c7f388af10"
+  "duration_seconds": 0.81,
+  "commit": "5e8bc1970649b0a644a33588aedc836e2bb3b086"
 }
