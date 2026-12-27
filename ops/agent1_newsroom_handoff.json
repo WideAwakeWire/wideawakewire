@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T23:02:10.717288-05:00",
-  "issue_count": 21,
+  "created_at_et": "2026-12-26T23:18:23.555335-05:00",
+  "issue_count": 22,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -180,6 +180,14 @@
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
       "last_failure": "2026-12-27T03:45:24.347891+00:00",
       "disabled_until": "2026-12-27T04:45:24.347891+00:00"
+    },
+    {
+      "source": "rv/Dinar Revaluation — Bruce's Big Call highlights",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinarevaluation.blogspot.com/feeds/posts/default?alt=rss failed: HTTPError: HTTP Error 404: Not Found",
+      "last_failure": "2026-12-27T04:17:10.836370+00:00",
+      "disabled_until": "2026-12-28T04:17:10.836370+00:00"
     }
   ]
 }

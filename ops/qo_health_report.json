@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T23:16:32.768804-05:00",
+  "timestamp_et": "2026-12-26T23:18:23.555335-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=68s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=73s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 21 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (21 source issue(s))"
+    "Source circuit breaker: 22 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (22 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T04:15:24.284704+00:00",
-    "age_seconds": 68,
+    "updated": "2026-12-27T04:17:10.836370+00:00",
+    "age_seconds": 73,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -196,8 +196,16 @@
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
       "last_failure": "2026-12-27T03:45:24.347891+00:00",
       "disabled_until": "2026-12-27T04:45:24.347891+00:00"
+    },
+    {
+      "source": "rv/Dinar Revaluation — Bruce's Big Call highlights",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinarevaluation.blogspot.com/feeds/posts/default?alt=rss failed: HTTPError: HTTP Error 404: Not Found",
+      "last_failure": "2026-12-27T04:17:10.836370+00:00",
+      "disabled_until": "2026-12-28T04:17:10.836370+00:00"
     }
   ],
-  "duration_seconds": 0.91,
-  "commit": "600240ba1ea589682ba5506397a1fa357e900d73"
+  "duration_seconds": 0.62,
+  "commit": "cbdf76c5617f3e7398915db02a2140e7692d3c3c"
 }
