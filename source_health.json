@@ -893,5 +893,21 @@
     "status": "QUARANTINED",
     "disabled_until": "2026-12-28T04:17:10.836370+00:00",
     "quarantine_reason": "ACCESS_OR_ENDPOINT"
+  },
+  "rv/X @Enoch_GS": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-27T04:21:37.324214+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "QUARANTINED",
+    "disabled_until": "2026-12-27T10:21:37.324214+00:00",
+    "quarantine_reason": "RATE_LIMIT"
+  },
+  "world/X @gatewaypundit": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-27T04:21:37.324214+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "QUARANTINED",
+    "disabled_until": "2026-12-27T10:21:37.324214+00:00",
+    "quarantine_reason": "RATE_LIMIT"
   }
 }
