@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-26T22:29:42.886581-05:00",
-  "issue_count": 7,
+  "created_at_et": "2026-12-26T22:30:32.403920-05:00",
+  "issue_count": 8,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,6 +13,14 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
+    {
+      "source": "rv/X @originalmarkz",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-27T03:29:46.701409+00:00",
+      "disabled_until": "2026-12-27T09:29:46.701409+00:00"
+    },
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
