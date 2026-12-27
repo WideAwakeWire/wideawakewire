@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T22:02:14.107566-05:00",
+  "timestamp_et": "2026-12-26T22:09:45.264550-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=100s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=89s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T03:00:33.790475+00:00",
-    "age_seconds": 100,
+    "updated": "2026-12-27T03:08:15.563170+00:00",
+    "age_seconds": 89,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -208,10 +208,10 @@
     {
       "source": "world/Global Research",
       "status": "QUARANTINED",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently",
-      "last_failure": "2026-12-27T02:00:35.645792+00:00",
-      "disabled_until": "2026-12-27T03:00:35.645792+00:00"
+      "last_failure": "2026-12-27T03:08:15.563170+00:00",
+      "disabled_until": "2026-12-27T04:08:15.563170+00:00"
     },
     {
       "source": "world/Epoch Times World",
@@ -264,12 +264,12 @@
     {
       "source": "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)",
       "status": "QUARANTINED",
-      "consecutive_failures": 14,
+      "consecutive_failures": 15,
       "last_error": "configured feed https://www.fbi.gov/news/rss.xml failed (ParseError: XML or text declaration not at start of entity: line 2, column 0); site fallback https://www.fbi.gov/news also failed (ParseError: XML or text declaration not at start of entity: line 2, column 0)",
-      "last_failure": "2026-12-27T02:00:35.645792+00:00",
-      "disabled_until": "2026-12-27T03:00:35.645792+00:00"
+      "last_failure": "2026-12-27T03:08:15.563170+00:00",
+      "disabled_until": "2026-12-27T04:08:15.563170+00:00"
     }
   ],
-  "duration_seconds": 1.19,
-  "commit": "576d7d6854538187ba3a44169b58b8adc2f48beb"
+  "duration_seconds": 1.13,
+  "commit": "796c6dc48aa967413874e8ae1a8103ede5a2b19d"
 }
