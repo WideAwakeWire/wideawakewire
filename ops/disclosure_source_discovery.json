@@ -1,5 +1,5 @@
 {
-  "generated_at_et": "2026-12-26T08:06:25-05:00",
+  "generated_at_et": "2026-12-27T08:51:41-05:00",
   "role": "Agent D — Disclosure Source Discovery & Intake",
   "provenance_legend": {
     "user_provided": "Supplied by user or prior project instruction",
@@ -78,6 +78,24 @@
       "owner": "National Archives and Records Administration",
       "validation": "Collector fetch succeeded but zero items qualified within the 168-hour retention window; historical official documentation confirms its RSS role. This is not proof of parser failure or dead endpoint.",
       "status": "needs current endpoint test"
+    },
+    {
+      "name": "FBI Congressional Testimony",
+      "url": "https://www.fbi.gov/feeds/congressional-testimony/rss.xml",
+      "platform": "official FBI RSS 2.0",
+      "provenance": "agent_discovered",
+      "owner": "Federal Bureau of Investigation",
+      "validation": "Official FBI Congressional Testimony syndication page lists RSS 1.0, RSS 2.0 and Atom. The RSS 2.0 link resolves to this exact endpoint; public browser fetch was inaccessible in this check, so collector ingestion remains pending.",
+      "status": "registered; ingestion pending; endpoint fetch not yet confirmed"
+    },
+    {
+      "name": "FBI All News feed correction",
+      "url": "https://www.fbi.gov/news/rss.xml",
+      "platform": "official FBI RSS",
+      "provenance": "agent_discovered",
+      "owner": "Federal Bureau of Investigation",
+      "validation": "Public FBI news RSS endpoint opened and exposes the FBI news feed, including news blog entries and linked press releases. Replaces a duplicate national-press-release URL previously mislabeled as All News.",
+      "status": "registered; public endpoint verified; collector ingestion pending"
     }
   ],
   "ingested": [
@@ -96,9 +114,11 @@
     "NARA configured RSS endpoint fetches but has zero qualifying items in the 168-hour window; no replacement endpoint verified, so none guessed into feeds.json.",
     "House Oversight and CIA FOIA are verified HTML indexes, not validated RSS/API endpoints; automated parsing remains outstanding.",
     "FOIA.gov API documentation requires an API key; no key or account was created.",
-    "Disclosure includes noisy forwarded Telegram material; non-forwarded WAW posts are excluded by existing code, but forwarded items remain distinct from official records."
+    "Disclosure includes noisy forwarded Telegram material; non-forwarded WAW posts are excluded by existing code, but forwarded items remain distinct from official records.",
+    "2026-12-27: FBI Congressional Testimony feed is registered from the official FBI syndication link, but the feed URL could not be fetched by the web inspection environment; verify collector fetch and items on next workflow run."
   ],
   "next_actions": [
+    "Verify ingestion of FBI Congressional Testimony RSS and corrected FBI All News RSS on the next Update news run.",
     "Verify FBI Top Stories ingestion on next Update news run.",
     "Test FBI RSS 1.0 and RSS 2.0 in GitHub Actions.",
     "Find a current NARA primary feed or retain explicit zero-item status.",
