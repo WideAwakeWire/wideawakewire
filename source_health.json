@@ -510,11 +510,11 @@
     "last_error": null
   },
   "usa/Newsmax": {
-    "consecutive_failures": 42,
-    "last_failure": "2026-12-27T14:30:49.422269+00:00",
+    "consecutive_failures": 43,
+    "last_failure": "2026-12-27T20:39:23.444138+00:00",
     "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-27T20:30:49.422269+00:00",
+    "disabled_until": "2026-12-28T02:39:23.444138+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "usa/OANN": {
@@ -667,11 +667,11 @@
     "last_error": null
   },
   "world/Epoch Times World": {
-    "consecutive_failures": 42,
-    "last_failure": "2026-12-27T14:30:49.422269+00:00",
+    "consecutive_failures": 43,
+    "last_failure": "2026-12-27T20:39:23.444138+00:00",
     "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-27T20:30:49.422269+00:00",
+    "disabled_until": "2026-12-28T02:39:23.444138+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "world/BBC World": {
