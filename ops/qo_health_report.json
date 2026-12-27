@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T10:17:40.949096-05:00",
+  "timestamp_et": "2026-12-27T10:32:09.454152-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=136s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=102s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 4",
-    "Source circuit breaker: 23 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
+    "Source circuit breaker: 22 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (22 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T15:15:24.361687+00:00",
-    "age_seconds": 136,
+    "updated": "2026-12-27T15:30:27.280059+00:00",
+    "age_seconds": 102,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,14 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-27T15:15:24.361687+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -214,6 +206,6 @@
       "disabled_until": "2026-12-27T22:30:30.116932+00:00"
     }
   ],
-  "duration_seconds": 1.0,
-  "commit": "7c6df6f8e75cf1033761bf86a7b701726b594e56"
+  "duration_seconds": 1.11,
+  "commit": "e434dbdd65520a094cdc4ee4ec12a56f5b92d332"
 }
