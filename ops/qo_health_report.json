@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T04:01:54.513823-05:00",
+  "timestamp_et": "2026-12-27T04:16:37.635307-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=80s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=74s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 32 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (32 source issue(s))"
+    "Source circuit breaker: 31 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T09:00:34.860120+00:00",
-    "age_seconds": 80,
+    "updated": "2026-12-27T09:15:23.765198+00:00",
+    "age_seconds": 74,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -190,14 +190,6 @@
       "disabled_until": "2026-12-27T12:30:31.582970+00:00"
     },
     {
-      "source": "world/Global Research",
-      "status": "QUARANTINED",
-      "consecutive_failures": 11,
-      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently",
-      "last_failure": "2026-12-27T03:08:15.563170+00:00",
-      "disabled_until": "2026-12-27T09:08:15.563Z"
-    },
-    {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
       "consecutive_failures": 41,
@@ -286,6 +278,6 @@
       "disabled_until": "2026-12-27T10:21:37.324214+00:00"
     }
   ],
-  "duration_seconds": 1.63,
-  "commit": "b5c6f9a30956572186c6be3f12ee01faf8170d56"
+  "duration_seconds": 1.43,
+  "commit": "a9fa3e507cec296c169336f02c027a8159c58289"
 }

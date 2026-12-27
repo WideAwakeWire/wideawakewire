@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-27T04:01:54.513823-05:00",
-  "issue_count": 32,
+  "created_at_et": "2026-12-27T04:16:37.635307-05:00",
+  "issue_count": 31,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -172,14 +172,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-27T06:30:31.582970+00:00",
       "disabled_until": "2026-12-27T12:30:31.582970+00:00"
-    },
-    {
-      "source": "world/Global Research",
-      "status": "QUARANTINED",
-      "consecutive_failures": 11,
-      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently",
-      "last_failure": "2026-12-27T03:08:15.563170+00:00",
-      "disabled_until": "2026-12-27T09:08:15.563Z"
     },
     {
       "source": "world/Epoch Times World",
