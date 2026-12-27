@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T11:48:27.358341-05:00",
+  "timestamp_et": "2026-12-27T11:57:29.964200-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=166s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=134s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 4",
-    "Source circuit breaker: 24 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
+    "Source circuit breaker: 22 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (22 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T16:45:41.068487+00:00",
-    "age_seconds": 166,
+    "updated": "2026-12-27T16:55:15.909300+00:00",
+    "age_seconds": 134,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,14 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-27T16:45:41.068487+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -182,14 +174,6 @@
       "disabled_until": "2026-12-28T02:19:50.131Z"
     },
     {
-      "source": "disclosure/U.S. Department of Justice — Press Releases (Official)",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.justice.gov/news/rss?type=press_release&m=1 failed (HTTPError: HTTP Error 401: Unauthorized); site fallback https://www.justice.gov/news/press-releases also failed (RuntimeError: no feed found for https://www.justice.gov/news/press-releases)",
-      "last_failure": "2026-12-27T16:45:41.068487+00:00",
-      "disabled_until": null
-    },
-    {
       "source": "rv/X @DinarWatchTeam",
       "status": "QUARANTINED",
       "consecutive_failures": 2,
@@ -222,6 +206,6 @@
       "disabled_until": "2026-12-27T22:30:30.116932+00:00"
     }
   ],
-  "duration_seconds": 0.99,
-  "commit": "7e393cbc52bb83510636962fece439c650bd0f74"
+  "duration_seconds": 1.02,
+  "commit": "0c4a3b173c34af0e0574bc9513ebc56280c21a1d"
 }

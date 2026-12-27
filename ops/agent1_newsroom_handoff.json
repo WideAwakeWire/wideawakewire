@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-27T11:48:27.358341-05:00",
-  "issue_count": 24,
+  "created_at_et": "2026-12-27T11:57:29.964200-05:00",
+  "issue_count": 22,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,14 +13,6 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-27T16:45:41.068487+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -164,14 +156,6 @@
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
       "last_failure": "2026-12-27T02:19:50.131392+00:00",
       "disabled_until": "2026-12-28T02:19:50.131Z"
-    },
-    {
-      "source": "disclosure/U.S. Department of Justice — Press Releases (Official)",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.justice.gov/news/rss?type=press_release&m=1 failed (HTTPError: HTTP Error 401: Unauthorized); site fallback https://www.justice.gov/news/press-releases also failed (RuntimeError: no feed found for https://www.justice.gov/news/press-releases)",
-      "last_failure": "2026-12-27T16:45:41.068487+00:00",
-      "disabled_until": null
     },
     {
       "source": "rv/X @DinarWatchTeam",
