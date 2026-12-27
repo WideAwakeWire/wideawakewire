@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-27T05:03:18.667547-05:00",
+  "created_at_et": "2026-12-27T05:31:37.858367-05:00",
   "issue_count": 31,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -88,10 +88,10 @@
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T04:30:28.119794+00:00",
-      "disabled_until": "2026-12-27T10:30:28.119794+00:00"
+      "last_failure": "2026-12-27T10:30:30.116932+00:00",
+      "disabled_until": "2026-12-27T22:30:30.116932+00:00"
     },
     {
       "source": "rv/X @ChristineEM2000",
@@ -248,18 +248,18 @@
     {
       "source": "rv/X @Enoch_GS",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T04:21:37.324214+00:00",
-      "disabled_until": "2026-12-27T10:21:37.324214+00:00"
+      "last_failure": "2026-12-27T10:30:30.116932+00:00",
+      "disabled_until": "2026-12-27T22:30:30.116932+00:00"
     },
     {
       "source": "world/X @gatewaypundit",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T04:21:37.324214+00:00",
-      "disabled_until": "2026-12-27T10:21:37.324214+00:00"
+      "last_failure": "2026-12-27T10:30:30.116932+00:00",
+      "disabled_until": "2026-12-27T22:30:30.116932+00:00"
     }
   ]
 }
