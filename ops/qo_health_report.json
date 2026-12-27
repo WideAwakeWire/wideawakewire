@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T07:02:16.573407-05:00",
+  "timestamp_et": "2026-12-27T07:17:06.408885-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=104s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=101s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (20 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T12:00:32.482913+00:00",
-    "age_seconds": 104,
+    "updated": "2026-12-27T12:15:25.607829+00:00",
+    "age_seconds": 101,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -160,10 +160,10 @@
     {
       "source": "rv/X @DinarWatchTeam",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T06:00:34.071451+00:00",
-      "disabled_until": "2026-12-27T12:00:34.071451+00:00"
+      "last_failure": "2026-12-27T12:15:25.607829+00:00",
+      "disabled_until": "2026-12-28T00:15:25.607829+00:00"
     },
     {
       "source": "rv/Dinar Revaluation — Bruce's Big Call highlights",
@@ -190,6 +190,6 @@
       "disabled_until": "2026-12-27T22:30:30.116932+00:00"
     }
   ],
-  "duration_seconds": 0.69,
-  "commit": "f96c3dcaf639bc77bdb2c594e7364691a814860f"
+  "duration_seconds": 1.17,
+  "commit": "e47b8c1871e40f841c6d807c2fcd63d12ee77d1a"
 }
