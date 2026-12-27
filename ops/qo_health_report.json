@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T01:54:42.786196-05:00",
+  "timestamp_et": "2026-12-27T02:02:13.669568-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=69s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=100s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Source circuit breaker: 30 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T06:53:33.742836+00:00",
-    "age_seconds": 69,
+    "updated": "2026-12-27T07:00:33.632606+00:00",
+    "age_seconds": 100,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -158,6 +158,14 @@
       "disabled_until": "2026-12-27T10:53:33.742836+00:00"
     },
     {
+      "source": "usa/X @timcastIRL",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-27T07:00:33.632606+00:00",
+      "disabled_until": "2026-12-27T13:00:33.632606+00:00"
+    },
+    {
       "source": "usa/X @realDonaldTrump",
       "status": "QUARANTINED",
       "consecutive_failures": 1,
@@ -262,6 +270,6 @@
       "disabled_until": "2026-12-27T10:21:37.324214+00:00"
     }
   ],
-  "duration_seconds": 0.81,
-  "commit": "5e8bc1970649b0a644a33588aedc836e2bb3b086"
+  "duration_seconds": 0.99,
+  "commit": "306993e18328328ade0c07f25c6d5855e7d0898b"
 }

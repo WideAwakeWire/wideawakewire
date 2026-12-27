@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-27T01:54:42.786196-05:00",
-  "issue_count": 29,
+  "created_at_et": "2026-12-27T02:02:13.669568-05:00",
+  "issue_count": 30,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -140,6 +140,14 @@
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'include_authored'",
       "last_failure": "2026-12-27T06:53:33.742836+00:00",
       "disabled_until": "2026-12-27T10:53:33.742836+00:00"
+    },
+    {
+      "source": "usa/X @timcastIRL",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-27T07:00:33.632606+00:00",
+      "disabled_until": "2026-12-27T13:00:33.632606+00:00"
     },
     {
       "source": "usa/X @realDonaldTrump",
