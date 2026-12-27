@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T12:57:24.380724-05:00",
+  "timestamp_et": "2026-12-27T13:02:27.660202-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=719s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=104s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (22 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T17:45:25.381281+00:00",
-    "age_seconds": 719,
+    "updated": "2026-12-27T18:00:43.434883+00:00",
+    "age_seconds": 104,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -72,10 +72,10 @@
     {
       "source": "usa/Reuters",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T12:00:32.482913+00:00",
-      "disabled_until": "2026-12-27T18:00:32.482913+00:00"
+      "last_failure": "2026-12-27T18:00:43.434883+00:00",
+      "disabled_until": "2026-12-28T06:00:43.434883+00:00"
     },
     {
       "source": "usa/Newsmax",
@@ -206,6 +206,6 @@
       "disabled_until": "2026-12-27T22:30:30.116932+00:00"
     }
   ],
-  "duration_seconds": 1.15,
-  "commit": "be9397d44e57af3961384bb4e73ba7580e1eddbf"
+  "duration_seconds": 1.11,
+  "commit": "cf912ac1b234afe7274589c394ccf184ac09629c"
 }
