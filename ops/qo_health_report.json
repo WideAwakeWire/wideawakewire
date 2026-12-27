@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T03:48:20.481363-05:00",
+  "timestamp_et": "2026-12-27T04:01:54.513823-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=121s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=80s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 33 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (33 source issue(s))"
+    "Source circuit breaker: 32 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (32 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T08:46:19.124792+00:00",
-    "age_seconds": 121,
+    "updated": "2026-12-27T09:00:34.860120+00:00",
+    "age_seconds": 80,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -190,14 +190,6 @@
       "disabled_until": "2026-12-27T12:30:31.582970+00:00"
     },
     {
-      "source": "world/RT",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.rt.com/rss/news/ failed: TimeoutError: The read operation timed out",
-      "last_failure": "2026-12-27T08:46:19.124792+00:00",
-      "disabled_until": null
-    },
-    {
       "source": "world/Global Research",
       "status": "QUARANTINED",
       "consecutive_failures": 11,
@@ -294,6 +286,6 @@
       "disabled_until": "2026-12-27T10:21:37.324214+00:00"
     }
   ],
-  "duration_seconds": 1.46,
-  "commit": "a9e794baa3b108b6e051011101f46f91aeb5a7d2"
+  "duration_seconds": 1.63,
+  "commit": "b5c6f9a30956572186c6be3f12ee01faf8170d56"
 }
