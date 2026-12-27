@@ -51,3 +51,13 @@ House Oversight and Science Committees publish staff report on National Academie
 - Baseline: DOJ RSS currently has HTTP 401 in source-health at 2026-12-26 13:00:41Z; keep configured, no verified alternate feed. FBI National Press Releases official page confirms feed formats, direct Atom endpoint not fetched by this browser. NARA RSS direct open unavailable; official News page last visible item Apr 27 2026 and historic official documentation confirms RSS function, so retain and monitor rather than replace.
 - Disclosure output currently contains three WAW Telegram intake items in addition to the House Oversight release. These are not official records; source routing needs review. No media access claims made.
 - Deployment and collector ingestion are pending; no claim of live visibility. $0 spent.
+
+
+## 2026-12-27 08:51 ET — Agent D run
+
+- Disclosure feed audit: Disclosure is enabled. Existing DOJ press-release and NARA feeds remain configured; their direct endpoints were not fetchable through this run's web inspection. The official DOJ press-release index is live and lists December 22–23 releases. NARA's historic RSS URL is documented by NARA but its current endpoint could not be opened; retained without guessing a replacement.
+- FBI National Press Releases: official syndication index confirms RSS 1.0, RSS 2.0 and Atom options. The exact RSS 2.0 endpoint is `https://www.fbi.gov/feeds/national-press-releases/rss.xml`; direct fetch was blocked in the web inspection environment. Existing collector health must determine actual ingestion.
+- New FBI candidate 1: `https://www.fbi.gov/feeds/congressional-testimony/rss.xml` — official RSS 2.0 link from FBI's Congressional Testimony syndication page. Registered in `feeds.json`; collector fetch/ingestion pending.
+- New FBI candidate 2: `https://www.fbi.gov/news/rss.xml` — public FBI all-news RSS endpoint opened and inspected. Corrected the existing Disclosure entry that had duplicated the national press releases URL. Collector fetch/ingestion pending.
+- FBI feed evidence: `https://www.fbi.gov/feeds/congressional-testimony` lists RSS 1.0, RSS 2.0 and Atom; `https://www.fbi.gov/news/rss.xml` exposes FBI news/blog material. DOJ primary press-release index: `https://www.justice.gov/news/press-releases`. FOIA.gov's request API requires an API key, so no API integration was attempted.
+- Actual new Disclosure records from this run: not confirmed. No claim of successful ingestion or live deployment. Commit IDs: feeds registry `4b889fda1d6c093fc63d8bc977a835935723e143`; source-discovery ledger commit follows. $0 spent.
