@@ -132,6 +132,15 @@
           "name": "RealDonaldoTrumpo",
           "label": "il Donaldo Trumpo",
           "pages": 8
+        },
+        {
+          "name": "breaking911_911",
+          "label": "Wide Awake Wire Telegram — USA BREAKING intake",
+          "pages": 30,
+          "required_labels": [
+            "USA BREAKING"
+          ],
+          "include_authored": true
         }
       ],
       "topics": [
