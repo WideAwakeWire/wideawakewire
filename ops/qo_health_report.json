@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T17:35:51.422460-05:00",
+  "timestamp_et": "2026-12-27T17:39:39.500948-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=324s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=90s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (22 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T22:30:27.748163+00:00",
-    "age_seconds": 324,
+    "updated": "2026-12-27T22:38:09.440805+00:00",
+    "age_seconds": 90,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -32,10 +32,10 @@
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T10:30:30.116932+00:00",
-      "disabled_until": "2026-12-27T22:30:30.116932+00:00"
+      "last_failure": "2026-12-27T22:38:09.440805+00:00",
+      "disabled_until": "2026-12-28T22:38:09.440805+00:00"
     },
     {
       "source": "rv/X @ChristineEM2000",
@@ -192,20 +192,20 @@
     {
       "source": "rv/X @Enoch_GS",
       "status": "QUARANTINED",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T10:30:30.116932+00:00",
-      "disabled_until": "2026-12-27T22:30:30.116932+00:00"
+      "last_failure": "2026-12-27T22:38:09.440805+00:00",
+      "disabled_until": "2026-12-28T22:38:09.440805+00:00"
     },
     {
       "source": "world/X @gatewaypundit",
       "status": "QUARANTINED",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T10:30:30.116932+00:00",
-      "disabled_until": "2026-12-27T22:30:30.116932+00:00"
+      "last_failure": "2026-12-27T22:38:09.440805+00:00",
+      "disabled_until": "2026-12-28T22:38:09.440805+00:00"
     }
   ],
-  "duration_seconds": 1.43,
-  "commit": "9679ed75764bd125c17498425669c6c1e048386a"
+  "duration_seconds": 1.11,
+  "commit": "79c0929a46e3b8ed1f1683c17ae0329749cb3147"
 }
