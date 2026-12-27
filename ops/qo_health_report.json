@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T00:16:54.039505-05:00",
+  "timestamp_et": "2026-12-27T00:32:01.460605-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=85s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=93s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 26 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
+    "Source circuit breaker: 27 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T05:15:29.204157+00:00",
-    "age_seconds": 85,
+    "updated": "2026-12-27T05:30:28.833149+00:00",
+    "age_seconds": 93,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -116,6 +116,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-27T05:00:49.847018+00:00",
       "disabled_until": "2026-12-27T11:00:49.847018+00:00"
+    },
+    {
+      "source": "rv/X @PaulGoldEagle",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-27T05:30:28.833149+00:00",
+      "disabled_until": "2026-12-27T11:30:28.833149+00:00"
     },
     {
       "source": "rv/X @originalmarkz",
@@ -238,6 +246,6 @@
       "disabled_until": "2026-12-27T10:21:37.324214+00:00"
     }
   ],
-  "duration_seconds": 1.29,
-  "commit": "73caddaf15d55b05fc98774dae551d53a9582af2"
+  "duration_seconds": 1.61,
+  "commit": "dd2ccf10f338575e79f3d532512cd8189889fba9"
 }
