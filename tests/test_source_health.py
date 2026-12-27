@@ -19,9 +19,21 @@ class SourceHealthTests(unittest.TestCase):
         entry = record_failure(self.state, "rv/X @example", "HTTP Error 429: Too Many Requests", self.now)
         self.assertEqual(entry["status"], "QUARANTINED")
         self.assertEqual(entry["quarantine_reason"], "RATE_LIMIT")
-        self.assertEqual(entry["disabled_until"], (self.now + timedelta(hours=2)).isoformat())
+        self.assertEqual(entry["disabled_until"], (self.now + timedelta(hours=6)).isoformat())
         self.assertTrue(should_skip(self.state, "rv/X @example", self.now))
-        self.assertFalse(should_skip(self.state, "rv/X @example", self.now + timedelta(hours=2, seconds=1)))
+        self.assertFalse(should_skip(self.state, "rv/X @example", self.now + timedelta(hours=6, seconds=1)))
+
+    def test_repeated_429_uses_exponential_backoff_capped_at_24_hours(self):
+        for expected_hours in (6, 12, 24, 24):
+            entry = record_failure(self.state, "rv/X @example", "HTTP Error 429: Too Many Requests", self.now)
+            self.assertEqual(entry["disabled_until"], (self.now + timedelta(hours=expected_hours)).isoformat())
+
+    def test_http_403_and_404_are_probed_only_daily(self):
+        for code in (403, 404):
+            state = {}
+            entry = record_failure(state, f"feed/{code}", f"HTTP Error {code}: Forbidden/Not Found", self.now)
+            self.assertEqual(entry["quarantine_reason"], "ACCESS_OR_ENDPOINT")
+            self.assertEqual(entry["disabled_until"], (self.now + timedelta(hours=24)).isoformat())
 
     def test_success_resets_failure_count_and_cooldown(self):
         for _ in range(3):
