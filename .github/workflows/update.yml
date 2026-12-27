@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - feeds.json
+      - rv_daily_summary.json
       - fetch_news.py
       - source_health.py
       - tests/test_source_health.py
