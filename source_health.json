@@ -856,13 +856,13 @@
     "last_error": null
   },
   "rv/X @DinarWatchTeam": {
-    "consecutive_failures": 1,
-    "last_failure": "2026-12-27T06:00:34.071451+00:00",
+    "consecutive_failures": 2,
+    "last_failure": "2026-12-27T12:15:25.607829+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-27T12:00:34.071451+00:00",
+    "disabled_until": "2026-12-28T00:15:25.607829+00:00",
     "poll_interval_hours": 6,
-    "next_check_at": "2026-12-27T12:00:34.071451+00:00",
+    "next_check_at": "2026-12-28T00:15:25.607829+00:00",
     "polling_priority": 6,
     "polling_note": "User-approved priority X source; staggered 6-hour polling. Respect 429 Retry-After and exponential backoff.",
     "quarantine_reason": "RATE_LIMIT"
