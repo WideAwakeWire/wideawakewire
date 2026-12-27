@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T23:46:39.448516-05:00",
+  "timestamp_et": "2026-12-27T00:02:46.196507-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=72s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=116s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 25 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
+    "Source circuit breaker: 27 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T04:45:27.432943+00:00",
-    "age_seconds": 72,
+    "updated": "2026-12-27T05:00:49.847018+00:00",
+    "age_seconds": 116,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,14 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/Dinar Opinions",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "last_failure": "2026-12-27T05:00:49.847018+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/RVhighlights",
       "status": "QUARANTINED",
@@ -108,6 +116,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-27T04:30:28.119794+00:00",
       "disabled_until": "2026-12-27T10:30:28.119794+00:00"
+    },
+    {
+      "source": "rv/X @ChristineEM2000",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-27T05:00:49.847018+00:00",
+      "disabled_until": "2026-12-27T11:00:49.847018+00:00"
     },
     {
       "source": "rv/X @originalmarkz",
@@ -230,6 +246,6 @@
       "disabled_until": "2026-12-27T10:21:37.324214+00:00"
     }
   ],
-  "duration_seconds": 0.82,
-  "commit": "325bd83f147a6f53e1b08d09070c3a3bbdd5b9c3"
+  "duration_seconds": 0.83,
+  "commit": "cbca145f51cdb3fa2740b9dda760a7a8e9a24533"
 }
