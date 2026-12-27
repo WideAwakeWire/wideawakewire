@@ -50,6 +50,28 @@ class SourceHealthTests(unittest.TestCase):
         self.assertNotIn("quarantine_reason", self.state["rv/X @example"])
         self.assertIsNone(self.state["rv/X @example"]["disabled_until"])
 
+    def test_paused_source_is_always_skipped(self):
+        state = {"rv/X @paused": {"status": "PAUSED"}}
+        self.assertTrue(should_skip(state, "rv/X @paused", self.now + timedelta(days=30)))
+
+    def test_scheduled_poll_skips_until_next_check(self):
+        state = {"rv/X @active": {"status": "HEALTHY", "poll_interval_hours": 6,
+                                  "next_check_at": (self.now + timedelta(hours=6)).isoformat()}}
+        self.assertTrue(should_skip(state, "rv/X @active", self.now + timedelta(hours=5)))
+        self.assertFalse(should_skip(state, "rv/X @active", self.now + timedelta(hours=6, seconds=1)))
+
+    def test_success_reschedules_interval_managed_source(self):
+        state = {"rv/X @active": {"poll_interval_hours": 6}}
+        record_success(state, "rv/X @active", 2, self.now)
+        self.assertEqual(state["rv/X @active"]["next_check_at"], (self.now + timedelta(hours=6)).isoformat())
+
+    def test_429_preserves_longer_backoff_for_interval_managed_source(self):
+        state = {"rv/X @active": {"poll_interval_hours": 6}}
+        entry = record_failure(state, "rv/X @active", "HTTP Error 429: Too Many Requests", self.now)
+        self.assertEqual(entry["next_check_at"], (self.now + timedelta(hours=6)).isoformat())
+        entry = record_failure(state, "rv/X @active", "HTTP Error 429: Too Many Requests", self.now + timedelta(hours=6))
+        self.assertEqual(entry["next_check_at"], (self.now + timedelta(hours=18)).isoformat())
+
     def test_one_or_two_failures_do_not_quarantine(self):
         record_failure(self.state, "world/Feed C", "timeout", self.now)
         record_failure(self.state, "world/Feed C", "timeout", self.now)
