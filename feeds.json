@@ -434,6 +434,16 @@
             "bruce",
             "big call"
           ]
+        },
+        {
+          "name": "Dinar Revaluation — Bruce's Big Call highlights",
+          "kind": "alt",
+          "url": "https://dinarevaluation.blogspot.com/feeds/posts/default?alt=rss",
+          "details": true,
+          "title_match": [
+            "bruce's big call",
+            "bruces big call"
+          ]
         }
       ],
       "telegram": [
@@ -515,7 +525,7 @@
           "name": "Bruce's Big Call MP3 — private Telegram channel copy",
           "url": "https://t.me/c/1933871342/1125357",
           "platform": "Telegram private-channel message",
-          "purpose": "Possible duplicate of DailyRvXrpMain/58096; compare only if authorized access exists",
+          "purpose": "User-supplied Bruce's Big Call audio reference; filename BRUCE'S BIG CALL (1).mp3. Compare against other copies before summary/publication; retrieve only with authorized channel access.",
           "access_status": "private-channel access required",
           "collector_status": "reference-only; no access claim"
         },
