@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T21:02:25.274905-05:00",
+  "timestamp_et": "2026-12-26T21:17:14.918867-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=110s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=106s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 31 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
+    "Source circuit breaker: 30 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T02:00:35.645792+00:00",
-    "age_seconds": 110,
+    "updated": "2026-12-27T02:15:28.786995+00:00",
+    "age_seconds": 106,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -72,98 +72,90 @@
     {
       "source": "rv/X @EXIT_FIAT",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @majeed66224499",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @DavidXRPLion",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @AlexWestQNEWS",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @Melaniefarleyh",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @swisher1776",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @kalehalen",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @debbiedubois222",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @originalmarkz",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @BatDudeUpdates",
       "status": "QUARANTINED",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "rv/X @stacyj722",
       "status": "QUARANTINED",
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
-    },
-    {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "usa/Newsmax",
@@ -176,42 +168,42 @@
     {
       "source": "usa/X @timcastIRL",
       "status": "QUARANTINED",
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "usa/X @mattwalsh",
       "status": "QUARANTINED",
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "usa/X @megynkelly",
       "status": "QUARANTINED",
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "usa/X @glennbeck",
       "status": "QUARANTINED",
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "usa/X @realDonaldTrump",
       "status": "QUARANTINED",
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "world/Global Research",
@@ -248,10 +240,10 @@
     {
       "source": "wealth/CoinDesk",
       "status": "QUARANTINED",
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "wealth/Coinbase Blog",
@@ -264,10 +256,10 @@
     {
       "source": "rv/X @DinarWatchTeam",
       "status": "QUARANTINED",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T00:00:49.932471+00:00",
-      "disabled_until": "2026-12-27T02:00:49.932471+00:00"
+      "last_failure": "2026-12-27T02:15:28.786995+00:00",
+      "disabled_until": "2026-12-27T04:15:28.786995+00:00"
     },
     {
       "source": "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)",
@@ -278,6 +270,6 @@
       "disabled_until": "2026-12-27T03:00:35.645792+00:00"
     }
   ],
-  "duration_seconds": 0.85,
-  "commit": "93a59ba6f06826d09e75dd87221dad847083f3b6"
+  "duration_seconds": 1.29,
+  "commit": "aa5b05ccd94cc9ec48d0f8b247fe1afee2aa8e9a"
 }
