@@ -224,7 +224,10 @@
           "url": "https://www.theguardian.com/world/rss"
         }
       ],
-      "telegram": []
+      "telegram": [],
+      "x_accounts": [
+        "gatewaypundit"
+      ]
     },
     {
       "id": "rv",
@@ -348,7 +351,8 @@
         "swisher1776",
         "kalehalen",
         "debbiedubois222",
-        "stacyj722"
+        "stacyj722",
+        "Enoch_GS"
       ],
       "feeds": [
         {
