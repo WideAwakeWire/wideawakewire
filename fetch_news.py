@@ -251,7 +251,7 @@ def read_bruce_archive(url, cutoff):
                     "media": embed_for(link), "image": "", "tg": ""})
     return out
 
-def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None):
+def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None, include_authored=False):
     """Telegram public channel preview. With topics: keep only posts about them (one item per post)."""
     out, url = [], f"https://t.me/s/{chan}"
     for _ in range(max(1, pages)):
@@ -266,9 +266,9 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             tg = "https://t.me/" + post.group(1)
             # WAW Telegram is a destination, not an incoming-news source. Keep only
             # genuinely forwarded third-party tips; never ingest WAW-authored posts.
-            if chan.lower() in {"breaking911_911", "breaking911911"} and not re.search(r"tgme_widget_message_forwarded_from", block):
+            if chan.lower() in {"breaking911_911", "breaking911911"} and not include_authored and not re.search(r"tgme_widget_message_forwarded_from", block):
                 continue
-            if not topics:                              # plain channel: include text, video and audio posts
+            if not topics or required_labels:            # plain channel or explicitly labeled intake: include text, video and audio posts
                 body = clean(msg.group(1)) if msg else ""
                 pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
                 purl = html.unescape(pv.group(1)) if pv else ""
@@ -585,7 +585,7 @@ def main():
                          c["name"], c.get("label", c["name"]), c.get("pages", 1),
                          (topics + c.get("extra_topics", [])) if topics or c.get("extra_topics") else [],
                          now - keep, route_unmatched=mixed,
-                         required_labels=c.get("required_labels"))))
+                         required_labels=c.get("required_labels"), include_authored=c.get("include_authored", False))))
         for h in s.get("x_accounts", []):
             jobs.append(("X @" + h, lambda h=h: read_x(h, topics)))
         active_jobs = []
