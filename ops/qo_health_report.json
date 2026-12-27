@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T01:00:19.436142-05:00",
+  "timestamp_et": "2026-12-27T01:01:51.988939-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=72s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=78s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 27 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
+    "Source circuit breaker: 28 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T05:59:06.604703+00:00",
-    "age_seconds": 72,
+    "updated": "2026-12-27T06:00:34.071451+00:00",
+    "age_seconds": 78,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -214,6 +214,14 @@
       "disabled_until": "2026-12-28T02:19:50.131Z"
     },
     {
+      "source": "rv/X @DinarWatchTeam",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-27T06:00:34.071451+00:00",
+      "disabled_until": "2026-12-27T12:00:34.071451+00:00"
+    },
+    {
       "source": "usa/breaking911_911",
       "status": "QUARANTINED",
       "consecutive_failures": 4,
@@ -246,6 +254,6 @@
       "disabled_until": "2026-12-27T10:21:37.324214+00:00"
     }
   ],
-  "duration_seconds": 0.81,
-  "commit": "439b380384f19dfdc2a51efd1f7d979b9f37cf98"
+  "duration_seconds": 1.4,
+  "commit": "f8379d0f1053f309eee8a2b250236610a00a15c4"
 }
