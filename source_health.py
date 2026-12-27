@@ -35,8 +35,11 @@ def _parse(value):
 def should_skip(state, key, now=None):
     now = now or datetime.now(timezone.utc)
     entry = state.get(key, {})
+    if entry.get("status") == "PAUSED" or entry.get("paused") is True:
+        return True
     until = _parse(entry.get("disabled_until"))
-    return bool(until and until > now)
+    next_check = _parse(entry.get("next_check_at"))
+    return bool((until and until > now) or (next_check and next_check > now))
 
 def _retry_after_deadline(error, now):
     """Honor an upstream Retry-After header when one is supplied."""
@@ -93,6 +96,14 @@ def record_failure(state, key, error, now=None):
         entry["disabled_until"] = (now + timedelta(hours=hours)).isoformat()
         entry["status"] = "QUARANTINED"
         entry["quarantine_reason"] = "REPEATED_FAILURE"
+    # Sources with a configured polling interval are never checked more often
+    # than their interval, even after a successful response. On failure, preserve
+    # the longer upstream cooldown / Retry-After deadline.
+    interval = entry.get("poll_interval_hours")
+    if interval:
+        interval_deadline = now + timedelta(hours=float(interval))
+        disabled = _parse(entry.get("disabled_until"))
+        entry["next_check_at"] = max(interval_deadline, disabled).isoformat() if disabled else interval_deadline.isoformat()
     return entry
 
 def record_success(state, key, item_count, now=None):
@@ -111,6 +122,9 @@ def record_success(state, key, item_count, now=None):
         "last_error": None
     })
     entry.pop("quarantine_reason", None)
+    interval = entry.get("poll_interval_hours")
+    if interval:
+        entry["next_check_at"] = (now + timedelta(hours=float(interval))).isoformat()
     entry.pop("manual_retry_pending", None)
     entry.pop("manual_retry_note", None)
     return entry
