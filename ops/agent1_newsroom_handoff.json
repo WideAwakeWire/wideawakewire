@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-27T07:17:06.408885-05:00",
+  "created_at_et": "2026-12-27T07:47:10.521361-05:00",
   "issue_count": 20,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -96,10 +96,10 @@
     {
       "source": "usa/X @realDonaldTrump",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T06:30:31.582970+00:00",
-      "disabled_until": "2026-12-27T12:30:31.582970+00:00"
+      "last_failure": "2026-12-27T12:45:27.968848+00:00",
+      "disabled_until": "2026-12-28T00:45:27.968848+00:00"
     },
     {
       "source": "world/Epoch Times World",
