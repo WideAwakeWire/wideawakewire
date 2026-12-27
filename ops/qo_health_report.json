@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T05:01:49.971697-05:00",
+  "timestamp_et": "2026-12-27T05:03:18.667547-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=79s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=81s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T10:00:31.535200+00:00",
-    "age_seconds": 79,
+    "updated": "2026-12-27T10:01:57.303055+00:00",
+    "age_seconds": 81,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -136,10 +136,10 @@
     {
       "source": "rv/X @BatDudeUpdates",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T04:00:33.760219+00:00",
-      "disabled_until": "2026-12-27T10:00:33.760219+00:00"
+      "last_failure": "2026-12-27T10:01:57.303055+00:00",
+      "disabled_until": "2026-12-27T22:01:57.303055+00:00"
     },
     {
       "source": "usa/Newsmax",
@@ -278,6 +278,6 @@
       "disabled_until": "2026-12-27T10:21:37.324214+00:00"
     }
   ],
-  "duration_seconds": 1.51,
-  "commit": "4031ecc087c40009a447592301bcdc6b5f1c35b3"
+  "duration_seconds": 0.54,
+  "commit": "8a7c20e74109f62820c75932f8f2a9823331b358"
 }
