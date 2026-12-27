@@ -909,5 +909,13 @@
     "status": "QUARANTINED",
     "disabled_until": "2026-12-27T22:30:30.116932+00:00",
     "quarantine_reason": "RATE_LIMIT"
+  },
+  "disclosure/FBI — Congressional Testimony (Official)": {
+    "last_success": "2026-12-27T13:54:21.578130+00:00",
+    "last_item_count": 0,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null
   }
 }
