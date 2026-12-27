@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-26T22:46:34.428688-05:00",
+  "timestamp_et": "2026-12-26T23:02:10.717288-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=70s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=97s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 20 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (20 source issue(s))"
+    "Source circuit breaker: 21 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (21 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T03:45:24.347891+00:00",
-    "age_seconds": 70,
+    "updated": "2026-12-27T04:00:33.760219+00:00",
+    "age_seconds": 97,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -110,6 +110,14 @@
       "disabled_until": "2026-12-27T09:29:46.701409+00:00"
     },
     {
+      "source": "rv/X @BatDudeUpdates",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-27T04:00:33.760219+00:00",
+      "disabled_until": "2026-12-27T10:00:33.760219+00:00"
+    },
+    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 40,
@@ -190,6 +198,6 @@
       "disabled_until": "2026-12-27T04:45:24.347891+00:00"
     }
   ],
-  "duration_seconds": 0.96,
-  "commit": "82a8b542cb572aa08eb924e445f29eca08e2e329"
+  "duration_seconds": 1.18,
+  "commit": "db4a4babeef67bdcf8c15c7d5a27fa97271e6d10"
 }
