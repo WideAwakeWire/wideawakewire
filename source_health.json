@@ -795,6 +795,6 @@
     "last_error": null,
     "status": "RETRY_PENDING",
     "disabled_until": null,
-    "quarantine_reason": "REPEATED_FAILURE"
+    "quarantine_reason": null
   }
 }
