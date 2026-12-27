@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T02:17:30.879621-05:00",
+  "timestamp_et": "2026-12-27T02:32:09.172031-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=112s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=98s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 2",
-    "Source circuit breaker: 32 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (32 source issue(s))"
+    "Source circuit breaker: 31 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (31 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-27T07:15:38.925395+00:00",
-    "age_seconds": 112,
+    "updated": "2026-12-27T07:30:30.645396+00:00",
+    "age_seconds": 98,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,14 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-27T07:15:38.925395+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/RVhighlights",
       "status": "QUARANTINED",
@@ -150,14 +142,6 @@
       "disabled_until": "2026-12-27T10:00:33.760219+00:00"
     },
     {
-      "source": "usa/Reuters",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
-      "last_failure": "2026-12-27T07:15:38.925395+00:00",
-      "disabled_until": null
-    },
-    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 40,
@@ -180,6 +164,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-27T07:00:33.632606+00:00",
       "disabled_until": "2026-12-27T13:00:33.632606+00:00"
+    },
+    {
+      "source": "usa/X @mattwalsh",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-27T07:30:30.645396+00:00",
+      "disabled_until": "2026-12-27T13:30:30.645396+00:00"
     },
     {
       "source": "usa/X @realDonaldTrump",
@@ -286,6 +278,6 @@
       "disabled_until": "2026-12-27T10:21:37.324214+00:00"
     }
   ],
-  "duration_seconds": 0.86,
-  "commit": "6c2a1a4fed1308a5abb159b4d47b23ad97e76cfb"
+  "duration_seconds": 0.97,
+  "commit": "bfcb097e5d40633c62e67a9fbbac4eaa3c58a0fc"
 }
