@@ -61,9 +61,9 @@ def install(fn):
         return
     original = fn.read_telegram
 
-    def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None):
-        items = original(chan, label, pages, topics, cutoff, route_unmatched, required_labels)
-        if chan.lower() != CHANNEL:
+    def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None, include_authored=False):
+        items = original(chan, label, pages, topics, cutoff, route_unmatched, required_labels, include_authored)
+        if chan.lower() != CHANNEL or include_authored:
             return items
         try:
             mine = parse_page(fn, fn.get(f"https://t.me/s/{chan}"))
