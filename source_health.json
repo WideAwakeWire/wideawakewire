@@ -34,11 +34,11 @@
   "rv/Dinar Opinions": {
     "last_success": "2026-12-27T05:07:48.350784+00:00",
     "last_item_count": 10,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-27T05:00:49.847018+00:00"
+    "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+    "last_failure": "2026-12-27T07:15:38.925395+00:00"
   },
   "rv/Frank26 / KTFA": {
     "last_success": "2026-12-26T08:44:14.954970+00:00",
@@ -487,11 +487,11 @@
   "usa/Reuters": {
     "last_success": "2026-12-27T02:15:28.786995+00:00",
     "last_item_count": 19,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-27T00:00:49.932471+00:00"
+    "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
+    "last_failure": "2026-12-27T07:15:38.925395+00:00"
   },
   "usa/CBS News": {
     "last_success": "2026-12-26T08:44:14.954970+00:00",
