@@ -260,7 +260,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
     """
     out, url = [], f"https://t.me/s/{chan}"
     mine = chan.lower() in {"breaking911_911", "breaking911911"}
-    mark = (r"^[\W_]*(?:" + "|".join(re.escape(x) for x in required_labels) + r")\b[\s:：.,\-–—]*") if required_labels else ""
+    mark = (r"^[\W_]*(?:" + "|".join(re.escape(x) for x in required_labels) + r")\b[\s:：.,!！\-–—]*") if required_labels else ""
     notes = {}   # post number -> time of a note that holds only the sorting word
     if mine and required_labels and include_authored:
         for b in get(url).split("tgme_widget_message_wrap")[1:]:
