@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-28T10:17:33.456801-05:00",
-  "issue_count": 25,
+  "created_at_et": "2026-12-28T10:32:51.744565-05:00",
+  "issue_count": 23,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -54,14 +54,6 @@
       "disabled_until": "2026-12-28T22:15:27.333104+00:00"
     },
     {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T09:30:28.311730+00:00",
-      "disabled_until": "2026-12-28T15:30:28.311730+00:00"
-    },
-    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 46,
@@ -100,14 +92,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-28T01:00:35.666821+00:00",
       "disabled_until": "2026-12-29T01:00:35.666821+00:00"
-    },
-    {
-      "source": "world/RT",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.rt.com/rss/news/ failed: URLError: <urlopen error [Errno -5] No address associated with hostname>",
-      "last_failure": "2026-12-28T15:15:30.318208+00:00",
-      "disabled_until": null
     },
     {
       "source": "world/Epoch Times World",

@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T10:17:33.456801-05:00",
+  "timestamp_et": "2026-12-28T10:32:51.744565-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=123s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=137s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 7",
-    "Source circuit breaker: 25 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
+    "Source circuit breaker: 23 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-28T15:15:30.318208+00:00",
-    "age_seconds": 123,
+    "updated": "2026-12-28T15:30:34.566524+00:00",
+    "age_seconds": 137,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -70,14 +70,6 @@
       "disabled_until": "2026-12-28T22:15:27.333104+00:00"
     },
     {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T09:30:28.311730+00:00",
-      "disabled_until": "2026-12-28T15:30:28.311730+00:00"
-    },
-    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 46,
@@ -116,14 +108,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-28T01:00:35.666821+00:00",
       "disabled_until": "2026-12-29T01:00:35.666821+00:00"
-    },
-    {
-      "source": "world/RT",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.rt.com/rss/news/ failed: URLError: <urlopen error [Errno -5] No address associated with hostname>",
-      "last_failure": "2026-12-28T15:15:30.318208+00:00",
-      "disabled_until": null
     },
     {
       "source": "world/Epoch Times World",
@@ -230,6 +214,6 @@
       "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 0.99,
-  "commit": "95d247b8ed9cb6238182688aee4914e4da5fa068"
+  "duration_seconds": 1.08,
+  "commit": "2c9322e88541c884adae603fde8a4cf6bc65b7ba"
 }
