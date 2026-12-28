@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-28T02:47:30.188762-05:00",
-  "issue_count": 21,
+  "created_at_et": "2026-12-28T03:32:07.520407-05:00",
+  "issue_count": 24,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -180,6 +180,30 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-27T22:38:09.440805+00:00",
       "disabled_until": "2026-12-28T22:38:09.440805+00:00"
+    },
+    {
+      "source": "rv/X @THE_TNT_TEAM",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-28T08:30:29.224896+00:00",
+      "disabled_until": "2026-12-28T14:30:29.224896+00:00"
+    },
+    {
+      "source": "rv/X @DinarUpdates",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-28T08:30:29.224896+00:00",
+      "disabled_until": "2026-12-28T14:30:29.224896+00:00"
+    },
+    {
+      "source": "disclosure/X @EBSAlertNetwork",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-28T08:30:29.224896+00:00",
+      "disabled_until": "2026-12-28T14:30:29.224896+00:00"
     }
   ]
 }
