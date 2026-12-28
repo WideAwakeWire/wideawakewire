@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-28T13:32:51.498664-05:00",
-  "issue_count": 25,
+  "created_at_et": "2026-12-28T13:47:26.081965-05:00",
+  "issue_count": 24,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -100,14 +100,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-28T01:00:35.666821+00:00",
       "disabled_until": "2026-12-29T01:00:35.666821+00:00"
-    },
-    {
-      "source": "world/RT",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.rt.com/rss/news/ failed: URLError: <urlopen error [Errno 104] Connection reset by peer>",
-      "last_failure": "2026-12-28T18:30:32.991418+00:00",
-      "disabled_until": null
     },
     {
       "source": "world/Epoch Times World",
