@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-28T08:47:43.454532-05:00",
-  "issue_count": 25,
+  "created_at_et": "2026-12-28T09:32:16.275098-05:00",
+  "issue_count": 24,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -102,14 +102,6 @@
       "disabled_until": "2026-12-29T01:00:35.666821+00:00"
     },
     {
-      "source": "world/Global Research",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-27T14:16:25.377426+00:00",
-      "disabled_until": "2026-12-28T14:16:25.377426+00:00"
-    },
-    {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
       "consecutive_failures": 45,
@@ -192,26 +184,26 @@
     {
       "source": "rv/X @THE_TNT_TEAM",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T08:30:29.224896+00:00",
-      "disabled_until": "2026-12-28T14:30:29.224896+00:00"
+      "last_failure": "2026-12-28T14:30:33.394983+00:00",
+      "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     },
     {
       "source": "rv/X @DinarUpdates",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T08:30:29.224896+00:00",
-      "disabled_until": "2026-12-28T14:30:29.224896+00:00"
+      "last_failure": "2026-12-28T14:30:33.394983+00:00",
+      "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     },
     {
       "source": "disclosure/X @EBSAlertNetwork",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T08:30:29.224896+00:00",
-      "disabled_until": "2026-12-28T14:30:29.224896+00:00"
+      "last_failure": "2026-12-28T14:30:33.394983+00:00",
+      "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ]
 }

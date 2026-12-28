@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T09:17:30.578796-05:00",
+  "timestamp_et": "2026-12-28T09:32:16.275098-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=120s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=103s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 5",
-    "Source circuit breaker: 25 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
+    "Source circuit breaker: 24 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-28T14:15:30.477836+00:00",
-    "age_seconds": 120,
+    "updated": "2026-12-28T14:30:33.394983+00:00",
+    "age_seconds": 103,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -118,14 +118,6 @@
       "disabled_until": "2026-12-29T01:00:35.666821+00:00"
     },
     {
-      "source": "world/Global Research",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-27T14:16:25.377426+00:00",
-      "disabled_until": "2026-12-28T14:16:25.377426+00:00"
-    },
-    {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
       "consecutive_failures": 45,
@@ -208,28 +200,28 @@
     {
       "source": "rv/X @THE_TNT_TEAM",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T08:30:29.224896+00:00",
-      "disabled_until": "2026-12-28T14:30:29.224896+00:00"
+      "last_failure": "2026-12-28T14:30:33.394983+00:00",
+      "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     },
     {
       "source": "rv/X @DinarUpdates",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T08:30:29.224896+00:00",
-      "disabled_until": "2026-12-28T14:30:29.224896+00:00"
+      "last_failure": "2026-12-28T14:30:33.394983+00:00",
+      "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     },
     {
       "source": "disclosure/X @EBSAlertNetwork",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T08:30:29.224896+00:00",
-      "disabled_until": "2026-12-28T14:30:29.224896+00:00"
+      "last_failure": "2026-12-28T14:30:33.394983+00:00",
+      "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 1.11,
-  "commit": "b3cddb5f41284dd06996071fdfa983fbd9f5e131"
+  "duration_seconds": 0.85,
+  "commit": "e9662a2bd2e815a8d30a895e9a86bd18a1602770"
 }
