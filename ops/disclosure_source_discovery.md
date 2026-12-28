@@ -61,3 +61,16 @@ House Oversight and Science Committees publish staff report on National Academie
 - New FBI candidate 2: `https://www.fbi.gov/news/rss.xml` — public FBI all-news RSS endpoint opened and inspected. Corrected the existing Disclosure entry that had duplicated the national press releases URL. Collector fetch/ingestion pending.
 - FBI feed evidence: `https://www.fbi.gov/feeds/congressional-testimony` lists RSS 1.0, RSS 2.0 and Atom; `https://www.fbi.gov/news/rss.xml` exposes FBI news/blog material. DOJ primary press-release index: `https://www.justice.gov/news/press-releases`. FOIA.gov's request API requires an API key, so no API integration was attempted.
 - Actual new Disclosure records from this run: not confirmed. No claim of successful ingestion or live deployment. Commit IDs: feeds registry `4b889fda1d6c093fc63d8bc977a835935723e143`; source-discovery ledger commit follows. $0 spent.
+
+
+## 2026-12-28 08:54 ET — Agent D run
+
+- Candidates reviewed: 4. Three validated as useful public discovery targets; none newly registered because the official HTML/repository candidates are not feeds and the FBI Congressional Testimony feed is already in the registry.
+- House Oversight official press-release archive: https://oversight.house.gov/release/ — opened and current entries inspected, including Dec 22, 2026 joint staff report; Dec 16 historical-record hearing wrap-up; Dec 15 SBA fraud hearing and GOOD Act release. Qualified for HTML-index monitoring; no RSS/API endpoint verified.
+- CIA FOIA Electronic Reading Room: https://www.cia.gov/readingroom/ — official public declassified-record repository confirmed; qualified for repository monitoring, no feed/API validated.
+- GovInfo RSS catalogue: https://www.govinfo.gov/feeds — official GPO catalogue confirms collection feeds for Federal Register, congressional hearings/reports/documents, bills/statutes, presidential materials and court publications. Exact collection/search feed must be selected/generated; no guessed URL registered.
+- FBI Congressional Testimony: https://www.fbi.gov/feeds/congressional-testimony/rss.xml — FBI feed directory confirms the Congressional Testimony feed and syndication formats, but direct endpoint was inaccessible through this web inspection. Already configured; no duplicate registration.
+- Baseline DOJ/FBI/NARA endpoints: no direct successful fetch evidence from web inspection in this run; keep existing configuration. Collector-side verification remains necessary.
+- Routing: Disclosure is enabled and has DOJ, FBI National Press Releases, NARA, FBI Top Stories, FBI All News and FBI Congressional Testimony feeds. Investigations feeds remain separate. WAW Telegram intake code explicitly excludes WAW-authored non-forwarded outbound posts; no intake change made.
+- New Disclosure records ingested by this run: 0 confirmed. Latest live generated Disclosure output and collector counts still require verification.
+- $0 spent. No source newly added, so no source-discovery email sent.
