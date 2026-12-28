@@ -725,12 +725,12 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "investigations/National Security Archive": {
-    "consecutive_failures": 40,
-    "last_failure": "2026-12-27T02:19:50.131392+00:00",
+    "consecutive_failures": 41,
+    "last_failure": "2026-12-28T02:30:48.197334+00:00",
     "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-28T02:19:50.131Z",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "disabled_until": "2026-12-29T02:30:48.197334+00:00",
+    "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "investigations/ProPublica Investigations": {
     "last_success": "2026-12-27T08:45:10.157742+00:00",
@@ -749,12 +749,12 @@
     "last_error": null
   },
   "investigations/MuckRock": {
-    "consecutive_failures": 40,
-    "last_failure": "2026-12-27T02:19:50.131392+00:00",
+    "consecutive_failures": 41,
+    "last_failure": "2026-12-28T02:30:48.197334+00:00",
     "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-28T02:19:50.131Z",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "disabled_until": "2026-12-29T02:30:48.197334+00:00",
+    "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "wealth/Bitcoin Magazine": {
     "last_success": "2026-12-27T08:45:10.157742+00:00",
@@ -800,12 +800,12 @@
     "last_error": null
   },
   "wealth/Coinbase Blog": {
-    "consecutive_failures": 40,
-    "last_failure": "2026-12-27T02:19:50.131392+00:00",
+    "consecutive_failures": 41,
+    "last_failure": "2026-12-28T02:30:48.197334+00:00",
     "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-28T02:19:50.131Z",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "disabled_until": "2026-12-29T02:30:48.197334+00:00",
+    "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "wealth/Ethereum Foundation": {
     "last_success": "2026-12-27T08:45:10.157742+00:00",
