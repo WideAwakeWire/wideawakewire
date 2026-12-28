@@ -42,13 +42,21 @@ def parse_page(fn, page):
         link = link or "https://t.me/" + post.group(1)
         desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
         body = re.sub(r"https?://\S+", " ", body).strip()
-        body = body or (fn.clean(desc.group(1)) if desc else "")
-        name = "RV" if section == "rv" else "Disclosure"
+        head = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
+        body = body or (fn.clean(head.group(1)) if head else "") or (fn.clean(desc.group(1)) if desc else "")
+        # Never show the sorting word: describe the post instead.
+        origin = re.search(r'tgme_widget_message_forwarded_from_name[^>]*>(.*?)</(?:a|span)>', block, re.S)
+        if not body:
+            site = re.match(r"https?://(?:www\.)?([^/]+)", link)
+            body = ("Post from " + fn.clean(origin.group(1)) if origin
+                    else "Video post" if "video" in block and "tgme_widget_message_video" in block
+                    else "Link from " + site.group(1) if site and site.group(1) != "t.me"
+                    else "Shared post")
         media = fn.embed_for(link)
         if not media and any(k in block for k in fn.TG_MEDIA):
             media = {"type": "tg", "post": post.group(1)}
         found.append((section, {
-            "title": body[:160] or name + ": shared post", "source": "Telegram: " + CHANNEL,
+            "title": body[:160], "source": "Telegram: " + CHANNEL,
             "link": link, "time": dt, "kind": "alt", "summary": fn.lines(body, 2, 240),
             "image": fn.find_image(block), "media": media, "tg": "https://t.me/" + post.group(1),
             "key": "link:" + link}))
