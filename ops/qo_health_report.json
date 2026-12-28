@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T22:17:15.462638-05:00",
+  "timestamp_et": "2026-12-27T22:31:37.264474-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=106s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=104s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (21 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-28T03:15:29.569084+00:00",
-    "age_seconds": 106,
+    "updated": "2026-12-28T03:29:52.512164+00:00",
+    "age_seconds": 104,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -152,10 +152,10 @@
     {
       "source": "wealth/CoinDesk",
       "status": "QUARANTINED",
-      "consecutive_failures": 23,
+      "consecutive_failures": 24,
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T02:15:28.786995+00:00",
-      "disabled_until": "2026-12-28T02:15:28.786Z"
+      "last_failure": "2026-12-28T03:29:52.512164+00:00",
+      "disabled_until": "2026-12-29T03:29:52.512164+00:00"
     },
     {
       "source": "wealth/Coinbase Blog",
@@ -198,6 +198,6 @@
       "disabled_until": "2026-12-28T22:38:09.440805+00:00"
     }
   ],
-  "duration_seconds": 1.29,
-  "commit": "b1ee320b226d00d00802a843b55ae49e6ff269bb"
+  "duration_seconds": 0.34,
+  "commit": "2d3863954f2ee2cc68ba4a0420fe396a88a9c8cc"
 }

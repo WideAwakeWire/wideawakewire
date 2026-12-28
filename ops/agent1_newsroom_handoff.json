@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-27T22:02:53.687240-05:00",
+  "created_at_et": "2026-12-27T22:31:37.264474-05:00",
   "issue_count": 21,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -136,10 +136,10 @@
     {
       "source": "wealth/CoinDesk",
       "status": "QUARANTINED",
-      "consecutive_failures": 23,
+      "consecutive_failures": 24,
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T02:15:28.786995+00:00",
-      "disabled_until": "2026-12-28T02:15:28.786Z"
+      "last_failure": "2026-12-28T03:29:52.512164+00:00",
+      "disabled_until": "2026-12-29T03:29:52.512164+00:00"
     },
     {
       "source": "wealth/Coinbase Blog",
