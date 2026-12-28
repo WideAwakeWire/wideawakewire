@@ -408,24 +408,24 @@ X_TIMES = [(8, 0), (20, 0)]
 X_CACHE = os.path.join("docs", "x_cache.json")
 
 DISCLOSURE_SIGNAL = re.compile(
-    r"\\b(?:declassified|previously classified|newly unsealed|unsealed records|"
+    r"\b(?:declassified|previously classified|newly unsealed|unsealed records|"
     r"newly released (?:records|documents|files)|previously undisclosed|"
     r"hidden (?:files|records|documents|information)|concealed (?:records|information|evidence)|"
     r"suppressed (?:records|documents|evidence)|secret (?:files|records|documents)|"
     r"foia (?:release|records|documents)|records reveal|documents reveal|files reveal|"
-    r"archive (?:release|releases|released)|classified (?:records|documents|files))\\b",
+    r"archive (?:release|releases|released)|classified (?:records|documents|files))\b",
     re.I
 )
 DISCLOSURE_ROUTINE_LEGAL = re.compile(
-    r"\\b(?:lawsuit|sued|indict(?:ed|ment)|settlement|court filing|charges|charged|"
-    r"arrested|press release|routine investigation|hearing|testimony)\\b", re.I
+    r"\b(?:lawsuit|sued|indict(?:ed|ment)|settlement|court filing|charges|charged|"
+    r"arrested|press release|routine investigation|hearing|testimony)\b", re.I
 )
 DISCLOSURE_EXPLICIT_REVEAL = re.compile(
-    r"\\b(?:declassified|previously classified|newly unsealed|unsealed records|"
+    r"\b(?:declassified|previously classified|newly unsealed|unsealed records|"
     r"newly released (?:records|documents|files)|previously undisclosed|"
     r"hidden (?:files|records|documents|information)|concealed (?:records|information|evidence)|"
     r"suppressed (?:records|documents|evidence)|secret (?:files|records|documents)|"
-    r"foia (?:release|records|documents)|classified (?:records|documents|files))\\b", re.I
+    r"foia (?:release|records|documents)|classified (?:records|documents|files))\b", re.I
 )
 
 def is_disclosure_story(item):
