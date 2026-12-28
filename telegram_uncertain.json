@@ -33,5 +33,12 @@
     "recorded_at": "2026-12-27T23:47:03.263273+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN; do not auto-retry this story"
+  },
+  "0c0211541bfe2e18d0a8c187886eb7ff2f51f75236edf936b7262864fef130d5": {
+    "headline": "Trump strikes Cuba, destroying drone facilities",
+    "link": "https://www.theblaze.com/news/trump-strikes-cuba-destroying-drone-facilities",
+    "recorded_at": "2026-12-28T14:39:08.518873+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN; do not auto-retry this story"
   }
 }
