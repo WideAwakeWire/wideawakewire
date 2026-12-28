@@ -54,5 +54,12 @@
     "recorded_at": "2026-12-28T16:02:00.666933+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN; do not auto-retry this story"
+  },
+  "f7a8822d556a0b2f5ba3035124bbe102e6ce2fb92dd7285d8ae016a7034842c7": {
+    "headline": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
+    "link": "https://decrypt.co/385679/mt-gox-wallets-move-billion-bitcoin-nearly-emptying-stash",
+    "recorded_at": "2026-12-28T17:02:20.467318+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN; do not auto-retry this story"
   }
 }
