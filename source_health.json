@@ -626,11 +626,11 @@
   "world/RT": {
     "last_success": "2026-12-28T15:30:34.566524+00:00",
     "last_item_count": 26,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-28T15:15:30.318208+00:00"
+    "last_error": "configured feed https://www.rt.com/rss/news/ failed: URLError: <urlopen error [Errno 104] Connection reset by peer>",
+    "last_failure": "2026-12-28T18:30:32.991418+00:00"
   },
   "world/Global Research": {
     "last_success": "2026-12-28T14:30:33.394983+00:00",
