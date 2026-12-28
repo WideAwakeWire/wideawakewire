@@ -252,7 +252,12 @@ def read_bruce_archive(url, cutoff):
     return out
 
 def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None, include_authored=False):
-    """Telegram public channel preview. With topics: keep only posts about them (one item per post)."""
+    """Read third-party Telegram sources and explicitly labelled manual WAW forwards.
+
+    Posts authored by WAW itself are outbound distribution copies, never inbound
+    news. A manual forward into the WAW channel must carry its desk label either
+    at the start of the same post or in the immediately preceding label-only post.
+    """
     out, url = [], f"https://t.me/s/{chan}"
     mine = chan.lower() in {"breaking911_911", "breaking911911"}
     mark = (r"^[\W_]*(?:" + "|".join(re.escape(x) for x in required_labels) + r")\b[\s:：.,\-–—]*") if required_labels else ""
@@ -277,9 +282,12 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             # Never re-read the site's own automatic posts (they would loop).
             if mine and "━━━" in block and "Wide Awake Wire</i>" in block:
                 continue
-            # WAW Telegram is a destination, not an incoming-news source. Keep only
-            # genuinely forwarded third-party tips; never ingest WAW-authored posts.
-            if chan.lower() in {"breaking911_911", "breaking911911"} and not include_authored and not re.search(r"tgme_widget_message_forwarded_from", block):
+            # The WAW channel is both a destination and a manual intake point.
+            # Only genuine third-party forwards are eligible for intake. This
+            # excludes agent-authored distribution posts even when they carry a
+            # section heading; those stories already exist in their website desk.
+            forwarded = bool(re.search(r"tgme_widget_message_forwarded_from", block))
+            if mine and not forwarded:
                 continue
             if not topics or required_labels:            # plain channel or explicitly labeled intake: include text, video and audio posts
                 body = clean(msg.group(1)) if msg else ""
@@ -312,7 +320,8 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                     first = body[:160] if body else "Video or audio post"
                     out.append({"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt, "kind": "alt",
                                 "summary": lines(body[len(first):]), "image": find_image(block),
-                                "media": media, "tg": tg})
+                                "media": media, "tg": tg,
+                                "explicit_section_label": bool(mine and required_labels)})
                 continue
             hay = norm(block)
             post_text = norm(re.sub(r"<[^>]+>", " ", block))
@@ -392,10 +401,47 @@ def read_x(handle, topics):
         out.append(build_item(topic or {}, text, hay, when, f"X @{user}", link, image, media, ""))
     return out
 
-# X refuses frequent requests, so X is only checked at these US Eastern times.
+# X has rate-limited multiple WAW sources. Each account is checked only twice
+# daily, in Eastern Time, and X requests are executed one account at a time.
 # Posts are kept in docs/x_cache.json so they stay on the site between checks.
-X_TIMES = [(0, 0), (11, 30), (13, 0), (21, 30), (23, 0)]
+X_TIMES = [(8, 0), (20, 0)]
 X_CACHE = os.path.join("docs", "x_cache.json")
+
+DISCLOSURE_SIGNAL = re.compile(
+    r"\\b(?:declassified|previously classified|newly unsealed|unsealed records|"
+    r"newly released (?:records|documents|files)|previously undisclosed|"
+    r"hidden (?:files|records|documents|information)|concealed (?:records|information|evidence)|"
+    r"suppressed (?:records|documents|evidence)|secret (?:files|records|documents)|"
+    r"foia (?:release|records|documents)|records reveal|documents reveal|files reveal|"
+    r"archive (?:release|releases|released)|classified (?:records|documents|files))\\b",
+    re.I
+)
+DISCLOSURE_ROUTINE_LEGAL = re.compile(
+    r"\\b(?:lawsuit|sued|indict(?:ed|ment)|settlement|court filing|charges|charged|"
+    r"arrested|press release|routine investigation|hearing|testimony)\\b", re.I
+)
+DISCLOSURE_EXPLICIT_REVEAL = re.compile(
+    r"\\b(?:declassified|previously classified|newly unsealed|unsealed records|"
+    r"newly released (?:records|documents|files)|previously undisclosed|"
+    r"hidden (?:files|records|documents|information)|concealed (?:records|information|evidence)|"
+    r"suppressed (?:records|documents|evidence)|secret (?:files|records|documents)|"
+    r"foia (?:release|records|documents)|classified (?:records|documents|files))\\b", re.I
+)
+
+def is_disclosure_story(item):
+    """Disclosure is concealed/previously unavailable information later revealed,
+    not ordinary litigation, enforcement, or government announcements.
+    Explicit manual DISCLOSURE labels always take precedence.
+    """
+    if item.get("explicit_section_label"):
+        return True
+    text = " ".join(str(item.get(k, "")) for k in ("title", "summary"))
+    if not DISCLOSURE_SIGNAL.search(text):
+        return False
+    if DISCLOSURE_ROUTINE_LEGAL.search(text) and not DISCLOSURE_EXPLICIT_REVEAL.search(text):
+        return False
+    return True
+
 
 def x_due(checked, now):
     from zoneinfo import ZoneInfo
@@ -658,10 +704,15 @@ def main():
             except Exception as error:
                 return label, health_key, [], error
 
-        # Independent feeds and public channels are fetched concurrently; the
-        # source circuit breaker isolates only the failing source, never its desk.
+        # Ordinary feeds may run concurrently. X is deliberately serialized:
+        # only one account request is ever in flight, reducing burst pressure.
+        non_x_jobs = [pair for pair in active_jobs if not pair[0].startswith("X @")]
+        x_jobs = [pair for pair in active_jobs if pair[0].startswith("X @")]
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
-            for label, health_key, raw_items, error in executor.map(run_source_job, active_jobs):
+            job_results = list(executor.map(run_source_job, non_x_jobs))
+        for pair in x_jobs:
+            job_results.append(run_source_job(pair))
+        for label, health_key, raw_items, error in job_results:
                 if error:
                     entry = record_failure(source_health, health_key, error, now)
                     save_health(source_health)
@@ -676,6 +727,12 @@ def main():
                 if s["id"] == "rv":
                     routed_to_usa.extend(i for i in got if i.get("route_section") == "usa")
                     got = [i for i in got if i.get("route_section") != "usa"]
+                if s["id"] == "disclosure":
+                    # Keep only genuine hidden-information revelations in Disclosure.
+                    # Routine DOJ/FBI/legal/government updates are sent to USA Breaking.
+                    disclosure_items = [i for i in got if is_disclosure_story(i)]
+                    routed_to_usa.extend(i for i in got if not is_disclosure_story(i))
+                    got = disclosure_items
                 items += got
                 print(f"ok   {health_key}: {len(got)}")
         if s["id"] == "rv":
