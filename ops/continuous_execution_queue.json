@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_et": "2026-12-27",
+  "updated_at_et": "2026-12-28T08:24:06-05:00",
   "purpose": "Persistent WAW execution queue. Finish the defined upgrade before expanding scope; keep ongoing source discovery, reliability maintenance, growth and monetization as separate continuing workstreams.",
   "rules": [
     "Every Agent 1 and Agent 2 run reads this queue and advances only work within its ownership.",
@@ -44,9 +44,9 @@
       "priority": 3,
       "title": "Verify end-to-end 15-minute publishing reliability",
       "owner": "Agent 2",
-      "status": "open_verification",
-      "last_known_evidence": "Existing Update news workflow runs every 15 minutes; freshness watchdog every 15 minutes; QO Repairman every 30 minutes.",
-      "next_action": "Measure scheduled runs, fetch/commit, Pages deployment, live news timestamp and Telegram delivery state across actual recent runs; repair only demonstrated defects.",
+      "status": "in_progress",
+      "last_known_evidence": "2026-12-28 08:17 ET: Update news run 52302690404 succeeded; its fetch, website publish, live-revision check, Telegram publish and delivery-state persistence steps all completed. QO run 52303004070 succeeded; post-repair live_health_verification remains DEGRADED due 25 Agent 1 source faults and 5 unresolved Telegram delivery holds. QO freshness was 104 seconds (limit 45 minutes). Pages deployment 52303049675 succeeded. Seven new Telegram stories were published with message IDs 7474–7480; five prior uncertain outcomes remain held to prevent duplicates.",
+      "next_action": "Continue measuring consecutive scheduled Update news runs, Pages deployments and QO live checks; verify the live updated timestamp and Telegram delivery ledger after each cycle. Keep UPG-03 open until freshness, deployment and delivery state remain verified across the monitoring window; route source faults to Agent 1 and do not retry uncertain Telegram sends.",
       "completion_evidence": [
         "Run-history measurements",
         "Verified live freshness",
