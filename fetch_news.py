@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads feeds.json, collects headlines, groups matching stories, writes docs/news.json.
 Needs nothing installed. Stores only headline + source + time + link (no copied articles)."""
-import json, re, html, os, shutil, subprocess, urllib.request, urllib.parse, concurrent.futures
+import json, re, html, os, shutil, subprocess, urllib.request, urllib.parse, concurrent.futures, hashlib
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
@@ -404,7 +404,6 @@ def read_x(handle, topics):
 # X has rate-limited multiple WAW sources. Each account is checked only twice
 # daily, in Eastern Time, and X requests are executed one account at a time.
 # Posts are kept in docs/x_cache.json so they stay on the site between checks.
-X_TIMES = [(8, 0), (20, 0)]
 X_CACHE = os.path.join("docs", "x_cache.json")
 
 DISCLOSURE_SIGNAL = re.compile(
@@ -443,12 +442,19 @@ def is_disclosure_story(item):
     return True
 
 
-def x_due(checked, now):
+def x_due(checked, now, account_key):
     from zoneinfo import ZoneInfo
     local = now.astimezone(ZoneInfo("America/New_York"))
-    slots = [local.replace(hour=h, minute=m, second=0, microsecond=0) - timedelta(days=d)
-             for d in (0, 1) for h, m in X_TIMES]
-    return not checked or to_dt(checked) < max(t for t in slots if t <= local)
+    # Assign each account one 15-minute slot in the first 12 hours and repeat
+    # exactly 12 hours later. A stable hash spreads accounts across the day.
+    slot_index = int(hashlib.sha256(account_key.encode("utf-8")).hexdigest()[:8], 16) % 48
+    first_slot = local.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(minutes=slot_index * 15)
+    slots = [first_slot - timedelta(days=1), first_slot,
+             first_slot + timedelta(hours=12) - timedelta(days=1),
+             first_slot + timedelta(hours=12)]
+    due_slot = max((slot for slot in slots if slot <= local), default=None)
+    last_checked = to_dt(checked) if checked else None
+    return due_slot is not None and (last_checked is None or last_checked < due_slot)
 
 def load_x_cache():
     try:
@@ -689,7 +695,7 @@ def main():
         for label, job in jobs:
             health_key = f"{s['id']}/{label}"
             if label.startswith("X @"):
-                if should_skip(source_health, health_key, now) or not x_due(x_cache.get(health_key, {}).get("checked"), now):
+                if should_skip(source_health, health_key, now) or not x_due(x_cache.get(health_key, {}).get("checked"), now, health_key):
                     x_saved += [i for i in x_cached(x_cache, health_key) if now - keep < i["time"]]
                     continue
             if should_skip(source_health, health_key, now):
