@@ -334,7 +334,7 @@
           ]
         }
       ],
-      "x_accounts": [
+      "x_accounts": ["THE_TNT_TEAM", "DinarUpdates", 
         "originalmarkz",
         "BatDudeUpdates",
         "wolviechosenone",
@@ -685,7 +685,7 @@
         }
       ],
       "topics": [],
-      "x_accounts": []
+      "x_accounts": ["EBSAlertNetwork"]
     },
     {
       "id": "investigations",

@@ -386,11 +386,39 @@ def read_x(handle, topics):
         hay = norm(text + " " + link)
         if re.search(r"texas\s*snake|texassnake", hay):
             continue
-        topic = pick_topic(hay, topics)
-        if not topic: continue
+        topic = pick_topic(hay, topics) if topics else None
+        if topics and not topic: continue
         media, image = embed_for(link), ""
-        out.append(build_item(topic, text, hay, when, f"X @{user}", link, image, media, ""))
+        out.append(build_item(topic or {}, text, hay, when, f"X @{user}", link, image, media, ""))
     return out
+
+# X refuses frequent requests, so X is only checked at these US Eastern times.
+# Posts are kept in docs/x_cache.json so they stay on the site between checks.
+X_TIMES = [(0, 0), (11, 30), (13, 0), (21, 30), (23, 0)]
+X_CACHE = os.path.join("docs", "x_cache.json")
+
+def x_due(checked, now):
+    from zoneinfo import ZoneInfo
+    local = now.astimezone(ZoneInfo("America/New_York"))
+    slots = [local.replace(hour=h, minute=m, second=0, microsecond=0) - timedelta(days=d)
+             for d in (0, 1) for h, m in X_TIMES]
+    return not checked or to_dt(checked) < max(t for t in slots if t <= local)
+
+def load_x_cache():
+    try:
+        with open(X_CACHE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+def x_cached(cache, key):
+    return [dict(i, time=to_dt(i["time"])) for i in cache.get(key, {}).get("items", [])]
+
+def x_store(cache, key, items, now):
+    cache[key] = {"checked": now.isoformat(), "items": [dict(i, time=i["time"].isoformat()) for i in items]}
+    os.makedirs("docs", exist_ok=True)
+    with open(X_CACHE, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False)
 
 def note_points(url):
     """The short written summary of a call = the 1-2 sentence description in the notes page header."""
@@ -611,8 +639,13 @@ def main():
         for h in s.get("x_accounts", []):
             jobs.append(("X @" + h, lambda h=h: read_x(h, topics)))
         active_jobs = []
+        x_cache, x_saved = load_x_cache(), []
         for label, job in jobs:
             health_key = f"{s['id']}/{label}"
+            if label.startswith("X @"):
+                if should_skip(source_health, health_key, now) or not x_due(x_cache.get(health_key, {}).get("checked"), now):
+                    x_saved += [i for i in x_cached(x_cache, health_key) if now - keep < i["time"]]
+                    continue
             if should_skip(source_health, health_key, now):
                 print(f"QUARANTINED {health_key}: cooldown active; source remains configured")
                 continue
@@ -632,16 +665,23 @@ def main():
                 if error:
                     entry = record_failure(source_health, health_key, error, now)
                     save_health(source_health)
+                    x_saved += [i for i in x_cached(x_cache, health_key) if now - keep < i["time"]]
                     print(f"FAIL {health_key}: {error} (consecutive={entry['consecutive_failures']}, state={entry['status']})")
                     continue
                 got = [i for i in raw_items if now - keep < i["time"] <= now + timedelta(minutes=5)]
                 record_success(source_health, health_key, len(got), now)
+                if label.startswith("X @"):
+                    x_store(x_cache, health_key, got, now)
                 save_health(source_health)
                 if s["id"] == "rv":
                     routed_to_usa.extend(i for i in got if i.get("route_section") == "usa")
                     got = [i for i in got if i.get("route_section") != "usa"]
                 items += got
                 print(f"ok   {health_key}: {len(got)}")
+        if s["id"] == "rv":
+            routed_to_usa.extend(i for i in x_saved if i.get("route_section") == "usa")
+            x_saved = [i for i in x_saved if i.get("route_section") != "usa"]
+        items += x_saved
         # Keep publisher-authored long-form notes linked, not copied into WAW.
         mine = []   # hand-written summary cards (my_summaries.json) sit beside the automatic ones
         for m in manual:
