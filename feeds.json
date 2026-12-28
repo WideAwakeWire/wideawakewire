@@ -224,7 +224,7 @@
           "url": "https://www.theguardian.com/world/rss"
         }
       ],
-      "telegram": [],
+      "telegram": [{"name": "breaking911_911", "label": "Wide Awake Wire", "pages": 8, "required_labels": ["WORLDWIDE", "WORLD WIDE"], "include_authored": true}],
       "x_accounts": [
         "gatewaypundit"
       ]

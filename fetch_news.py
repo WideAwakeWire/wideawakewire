@@ -254,6 +254,16 @@ def read_bruce_archive(url, cutoff):
 def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None, include_authored=False):
     """Telegram public channel preview. With topics: keep only posts about them (one item per post)."""
     out, url = [], f"https://t.me/s/{chan}"
+    mine = chan.lower() in {"breaking911_911", "breaking911911"}
+    mark = (r"^[\W_]*(?:" + "|".join(re.escape(x) for x in required_labels) + r")\b[\s:：.,\-–—]*") if required_labels else ""
+    notes = {}   # post number -> time of a note that holds only the sorting word
+    if mine and required_labels and include_authored:
+        for b in get(url).split("tgme_widget_message_wrap")[1:]:
+            n, w = re.search(r'data-post="[^"]+/(\d+)"', b), re.search(r'<time[^>]*datetime="([^"]+)"', b)
+            m = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', b, re.S)
+            t = clean(m.group(1)) if m else ""
+            if n and w and re.match(mark, t, re.I) and not re.sub(mark, "", t, flags=re.I).strip():
+                notes[int(n.group(1))] = to_dt(w.group(1))
     for _ in range(max(1, pages)):
         ids, oldest = [], None
         for block in get(url).split("tgme_widget_message_wrap")[1:]:
@@ -264,6 +274,9 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             oldest = dt if oldest is None or (dt and dt < oldest) else oldest
             msg = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, re.S)
             tg = "https://t.me/" + post.group(1)
+            # Never re-read the site's own automatic posts (they would loop).
+            if mine and "━━━" in block and "Wide Awake Wire</i>" in block:
+                continue
             # WAW Telegram is a destination, not an incoming-news source. Keep only
             # genuinely forwarded third-party tips; never ingest WAW-authored posts.
             if chan.lower() in {"breaking911_911", "breaking911911"} and not include_authored and not re.search(r"tgme_widget_message_forwarded_from", block):
@@ -279,13 +292,22 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                     media = {"type": "tg", "post": post.group(1)}
                 if not media and (playable or purl):
                     media = embed_for(playable or purl)
-                if not body and media:
-                    body = "Video or audio post from " + label
                 if required_labels:
-                    marker = r"(?:^|\s)#?(" + "|".join(re.escape(x) for x in required_labels) + r")\b"
-                    if not re.search(marker, body, re.I):
+                    # Sort only by the word typed at the start, never by a title we invent.
+                    number = int(post.group(1).split("/")[-1])
+                    noted = (number - 1 in notes and "tgme_widget_message_forwarded_from" in block and dt
+                             and notes[number - 1] and abs((dt - notes[number - 1]).total_seconds()) <= 120)
+                    if re.match(mark, body, re.I):
+                        body = re.sub(mark, "", body, flags=re.I).strip()
+                    elif not noted:
                         continue
-                    body = re.sub(marker + r"[:：-]?", " ", body, flags=re.I).strip()
+                    if mine:
+                        body = re.sub(r"https?://\S+", " ", body).strip()
+                        desc = re.search(r'link_preview_(?:title|description)[^>]*>(.*?)</div>', block, re.S)
+                        if not body and desc:
+                            body = clean(desc.group(1))
+                if not body and media:
+                    body = "Video or audio post" if mine else "Video or audio post from " + label
                 if body or media:
                     first = body[:160] if body else "Video or audio post"
                     out.append({"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt, "kind": "alt",
