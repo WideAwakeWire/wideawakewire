@@ -138,7 +138,8 @@
           "label": "Wide Awake Wire Telegram — USA BREAKING intake",
           "pages": 30,
           "required_labels": [
-            "USA BREAKING"
+            "USA BREAKING",
+            "US BREAKING"
           ],
           "include_authored": true
         }
@@ -224,7 +225,18 @@
           "url": "https://www.theguardian.com/world/rss"
         }
       ],
-      "telegram": [{"name": "breaking911_911", "label": "Wide Awake Wire", "pages": 8, "required_labels": ["WORLDWIDE", "WORLD WIDE"], "include_authored": true}],
+      "telegram": [
+        {
+          "name": "breaking911_911",
+          "label": "Wide Awake Wire",
+          "pages": 8,
+          "required_labels": [
+            "WORLDWIDE",
+            "WORLD WIDE"
+          ],
+          "include_authored": true
+        }
+      ],
       "x_accounts": [
         "gatewaypundit"
       ]
@@ -334,7 +346,9 @@
           ]
         }
       ],
-      "x_accounts": ["THE_TNT_TEAM", "DinarUpdates", 
+      "x_accounts": [
+        "THE_TNT_TEAM",
+        "DinarUpdates",
         "originalmarkz",
         "BatDudeUpdates",
         "wolviechosenone",
@@ -504,7 +518,11 @@
         {
           "name": "breaking911_911",
           "label": "Wide Awake Wire Telegram (forwarded RV calls)",
-          "pages": 30
+          "pages": 30,
+          "required_labels": [
+            "RV"
+          ],
+          "include_authored": true
         }
       ],
       "bruce_archive": "https://bigcalluniverse.com/callarchive/",
@@ -681,11 +699,14 @@
           "required_labels": [
             "disclosures",
             "disclosure"
-          ]
+          ],
+          "include_authored": true
         }
       ],
       "topics": [],
-      "x_accounts": ["EBSAlertNetwork"]
+      "x_accounts": [
+        "EBSAlertNetwork"
+      ]
     },
     {
       "id": "investigations",
