@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "updated_at_et": "2026-12-27",
+  "purpose": "Persistent WAW execution queue. Finish the defined upgrade before expanding scope; keep ongoing source discovery, reliability maintenance, growth and monetization as separate continuing workstreams.",
+  "rules": [
+    "Every Agent 1 and Agent 2 run reads this queue and advances only work within its ownership.",
+    "Do not mark an item complete without a test and observable verification.",
+    "Keep the original focused upgrade scope separate from ongoing maintenance and future enhancements.",
+    "No spending, credential or permission changes, access-control bypasses, or social publishing without exact user approval.",
+    "Preserve user-provided sources and all existing approval boundaries."
+  ],
+  "items": [
+    {
+      "id": "UPG-01",
+      "priority": 1,
+      "title": "Reconcile upgrade acceptance criteria against live repository and site",
+      "owner": "Agent 1",
+      "status": "in_progress",
+      "next_action": "Compare the agreed upgrade scope with current main branch, live site, active department routes, PWA and publishing behavior; record only outstanding upgrade defects.",
+      "completion_evidence": [
+        "Acceptance checklist",
+        "Relevant tests",
+        "Live endpoint/page verification"
+      ],
+      "scope": "defined_upgrade"
+    },
+    {
+      "id": "UPG-02",
+      "priority": 2,
+      "title": "Close current newsroom source-repair handoff",
+      "owner": "Agent 1",
+      "status": "open_recheck_required",
+      "last_known_evidence": "ops/agent1_newsroom_handoff.json reported OPEN with 22 issues on 2026-12-27; counts and statuses must be refreshed before action.",
+      "next_action": "Re-read current handoff and source-health evidence, then repair eligible sources one by one with cooldowns, tests and verified successful fetches.",
+      "completion_evidence": [
+        "Updated handoff",
+        "Source-health success or documented exhausted public alternatives",
+        "Regression tests"
+      ],
+      "scope": "defined_upgrade"
+    },
+    {
+      "id": "UPG-03",
+      "priority": 3,
+      "title": "Verify end-to-end 15-minute publishing reliability",
+      "owner": "Agent 2",
+      "status": "open_verification",
+      "last_known_evidence": "Existing Update news workflow runs every 15 minutes; freshness watchdog every 15 minutes; QO Repairman every 30 minutes.",
+      "next_action": "Measure scheduled runs, fetch/commit, Pages deployment, live news timestamp and Telegram delivery state across actual recent runs; repair only demonstrated defects.",
+      "completion_evidence": [
+        "Run-history measurements",
+        "Verified live freshness",
+        "Telegram deduplication/delivery evidence",
+        "No hidden failed workflow steps"
+      ],
+      "scope": "defined_upgrade"
+    },
+    {
+      "id": "OPS-01",
+      "priority": 4,
+      "title": "Maintain persistent incident and recovery evidence",
+      "owner": "Agent 2",
+      "status": "ongoing",
+      "next_action": "Keep incident/repair history current, ensure each repair has a verified outcome, and alert only on blocked recovery or required user action.",
+      "completion_evidence": [
+        "Durable incident record",
+        "Verified repair or precise unresolved blocker"
+      ],
+      "scope": "ongoing_operations"
+    },
+    {
+      "id": "RV-01",
+      "priority": 5,
+      "title": "Restore complete RV media coverage",
+      "owner": "Agent 1",
+      "status": "ongoing",
+      "next_action": "Monitor MarkZ sources daily and Bruce's Big Call sources Tuesdays and Thursdays; inspect actual public media/transcripts, deduplicate clips, and label access limitations.",
+      "completion_evidence": [
+        "Per-source checkpoints",
+        "Actual media inspection level",
+        "Deduplication evidence"
+      ],
+      "scope": "ongoing_editorial"
+    },
+    {
+      "id": "DISC-01",
+      "priority": 6,
+      "title": "Verify Disclosure feed ingestion and routing",
+      "owner": "Agent 1",
+      "status": "open_verification",
+      "next_action": "Test official DOJ/FBI/NARA feeds in the collector, confirm new records enter the Disclosure data/page rather than only another section, and verify the live page.",
+      "completion_evidence": [
+        "Collector evidence",
+        "Disclosure records",
+        "Live-page verification"
+      ],
+      "scope": "ongoing_editorial"
+    },
+    {
+      "id": "SOC-01",
+      "priority": 7,
+      "title": "Prepare Agent 3 restoration without unauthorized publishing",
+      "owner": "Agent 3 / Agent 2 coordination",
+      "status": "paused",
+      "last_known_evidence": "WAW Social & Growth Agent automation is disabled.",
+      "next_action": "Prepare approval-safe workflow and verify the intended WAW Gmail approval route before activation; drafts/research only, no publishing or scheduling without exact user approval.",
+      "completion_evidence": [
+        "Verified connected account state",
+        "Verified approval-email route",
+        "User-approved activation if required"
+      ],
+      "scope": "deferred_growth"
+    },
+    {
+      "id": "GROW-01",
+      "priority": 8,
+      "title": "Continue $0 growth and monetization preparation",
+      "owner": "Agent 3",
+      "status": "paused",
+      "next_action": "Research free organic opportunities and prepare drafts/assets only; no outreach, applications, promotions, paid tools or publishing without approval.",
+      "completion_evidence": [
+        "Evidence-backed growth asset",
+        "Cost $0",
+        "Approval status recorded"
+      ],
+      "scope": "deferred_growth"
+    }
+  ]
+}
