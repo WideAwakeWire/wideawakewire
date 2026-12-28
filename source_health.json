@@ -97,7 +97,7 @@
     "last_error": null
   },
   "rv/RVhighlights": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
     "last_item_count": 5,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -106,8 +106,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/DailyRvXrpMain": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
-    "last_item_count": 276,
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
+    "last_item_count": 271,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -115,8 +115,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/mikebara33": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
-    "last_item_count": 3,
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
+    "last_item_count": 1,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -124,8 +124,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/MelaniastasiaRomanov": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
-    "last_item_count": 5,
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
+    "last_item_count": 4,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -133,7 +133,7 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/bigdad1976": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -142,8 +142,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/GESARA_Show_Intel": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
-    "last_item_count": 19,
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
+    "last_item_count": 17,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -151,7 +151,7 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/GESARAShow": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -160,8 +160,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/ResetIntelligenceOfficial": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
-    "last_item_count": 11,
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
+    "last_item_count": 10,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -169,8 +169,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/breaking911_911": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
-    "last_item_count": 0,
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
+    "last_item_count": 1,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -553,7 +553,7 @@
     "last_item_count": 4
   },
   "usa/RealDonaldoTrumpo": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -717,8 +717,8 @@
     "last_error": null
   },
   "disclosure/breaking911_911": {
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
-    "last_item_count": 5,
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
+    "last_item_count": 1,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -884,8 +884,8 @@
     "last_error": null,
     "status": "HEALTHY",
     "disabled_until": null,
-    "last_success": "2026-12-27T11:00:32.131194+00:00",
-    "last_item_count": 359
+    "last_success": "2026-12-28T11:00:35.665392+00:00",
+    "last_item_count": 2
   },
   "rv/Dinar Revaluation — Bruce's Big Call highlights": {
     "consecutive_failures": 2,
