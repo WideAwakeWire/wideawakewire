@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T11:47:15.579568-05:00",
+  "timestamp_et": "2026-12-28T12:02:40.422302-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=110s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=120s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -15,13 +15,13 @@
     "Live RV department: PASS",
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
-    "Telegram delivery uncertainty holds: 8",
-    "Source circuit breaker: 23 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
+    "Telegram delivery uncertainty holds: 9",
+    "Source circuit breaker: 24 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-28T16:45:25.033943+00:00",
-    "age_seconds": 110,
+    "updated": "2026-12-28T17:00:39.814040+00:00",
+    "age_seconds": 120,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -68,6 +68,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-27T22:15:27.333104+00:00",
       "disabled_until": "2026-12-28T22:15:27.333104+00:00"
+    },
+    {
+      "source": "usa/Reuters",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-28T17:00:39.814040+00:00",
+      "disabled_until": "2026-12-28T23:00:39.814040+00:00"
     },
     {
       "source": "usa/Newsmax",
@@ -214,6 +222,6 @@
       "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 0.84,
-  "commit": "a028d42a1226e5f94a9369a214f4031b854eb2f2"
+  "duration_seconds": 0.85,
+  "commit": "53f10e8110347945b5cd9d04d83692f03b5cb4db"
 }
