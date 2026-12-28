@@ -61,5 +61,12 @@
     "recorded_at": "2026-12-28T17:02:20.467318+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN; do not auto-retry this story"
+  },
+  "46cd423c3f8a1f9c673d4aea3fda25b549e25e96b0b93aa96267add7c1baea7a": {
+    "headline": "Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record",
+    "link": "https://bitcoinmagazine.com/news/bitcoin-mining-difficulty-falls-5-94-to",
+    "recorded_at": "2026-12-28T17:46:46.378255+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN; do not auto-retry this story"
   }
 }
