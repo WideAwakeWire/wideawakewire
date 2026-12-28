@@ -624,12 +624,12 @@
     "quarantine_reason": "RATE_LIMIT"
   },
   "world/RT": {
-    "last_success": "2026-12-28T15:30:34.566524+00:00",
-    "last_item_count": 26,
-    "consecutive_failures": 1,
-    "status": "FAILING",
+    "last_success": "2026-12-28T18:45:27.267599+00:00",
+    "last_item_count": 27,
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
     "disabled_until": null,
-    "last_error": "configured feed https://www.rt.com/rss/news/ failed: URLError: <urlopen error [Errno 104] Connection reset by peer>",
+    "last_error": null,
     "last_failure": "2026-12-28T18:30:32.991418+00:00"
   },
   "world/Global Research": {
