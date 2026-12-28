@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_et": "2026-12-28T08:24:06-05:00",
+  "updated_at_et": "2026-12-28T08:54:14-05:00",
   "purpose": "Persistent WAW execution queue. Finish the defined upgrade before expanding scope; keep ongoing source discovery, reliability maintenance, growth and monetization as separate continuing workstreams.",
   "rules": [
     "Every Agent 1 and Agent 2 run reads this queue and advances only work within its ownership.",
@@ -16,13 +16,14 @@
       "title": "Reconcile upgrade acceptance criteria against live repository and site",
       "owner": "Agent 1",
       "status": "in_progress",
-      "next_action": "Compare the agreed upgrade scope with current main branch, live site, active department routes, PWA and publishing behavior; record only outstanding upgrade defects.",
+      "next_action": "Inspect the current RV claim-label and story-rendering logic for the Mnt Goat 1:1 revaluation claim, then verify PWA manifest/service-worker behavior and active department routes; make a minimal reversible correction only if the display misrepresents an unverified claim.",
       "completion_evidence": [
         "Acceptance checklist",
         "Relevant tests",
         "Live endpoint/page verification"
       ],
-      "scope": "defined_upgrade"
+      "scope": "defined_upgrade",
+      "last_run_evidence": "2026-12-28 08:54 ET: audited current main branch and current generated site artifacts. docs/index.html exists (blob 58c3162); root index.html is absent, consistent with Pages /docs publishing layout. docs/news.json updated 2026-12-28T13:45:32Z and contains active USA/RV/Wealth data; RV RSS includes an unverified Dinar Opinions/Mnt Goat claim phrased as a 1:1 RV and requires editorial-label review. docs/sw.js uses waw-shell-v3 and network-first/no-store fetch for news.json and navigation; docs/manifest.webmanifest verified in repo. Update news #799 scheduled succeeded 13:42:13Z; #800 manual succeeded 13:45:12Z; Pages deployment #2356 succeeded 13:47:47Z; QO #664 succeeded 13:47:34Z but health remains DEGRADED with 25 source faults and 5 Telegram uncertainty holds. Live Pages fetch through web inspection was inaccessible this run, so no live-page verification claim. No application change made; next action: inspect the RV claim-label rendering path and compare mobile/PWA acceptance checks before minimal fix."
     },
     {
       "id": "UPG-02",
