@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T23:17:06.335500-05:00",
+  "timestamp_et": "2026-12-27T23:32:16.944367-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=102s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=103s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (21 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-28T04:15:23.708877+00:00",
-    "age_seconds": 102,
+    "updated": "2026-12-28T04:30:33.635456+00:00",
+    "age_seconds": 103,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -176,10 +176,10 @@
     {
       "source": "rv/Dinar Revaluation — Bruce's Big Call highlights",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "configured feed https://dinarevaluation.blogspot.com/feeds/posts/default?alt=rss failed: HTTPError: HTTP Error 404: Not Found",
-      "last_failure": "2026-12-27T04:17:10.836370+00:00",
-      "disabled_until": "2026-12-28T04:17:10.836370+00:00"
+      "last_failure": "2026-12-28T04:30:33.635456+00:00",
+      "disabled_until": "2026-12-29T04:30:33.635456+00:00"
     },
     {
       "source": "rv/X @Enoch_GS",
@@ -198,6 +198,6 @@
       "disabled_until": "2026-12-28T22:38:09.440805+00:00"
     }
   ],
-  "duration_seconds": 0.87,
-  "commit": "553f145bd41f414fbc555f0a5a7694d897b1d020"
+  "duration_seconds": 1.26,
+  "commit": "4dfb2124a98ed5bc452a5d612165169f01b5ed1b"
 }
