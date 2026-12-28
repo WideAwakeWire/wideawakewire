@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T02:32:35.380885-05:00",
+  "timestamp_et": "2026-12-28T02:47:30.188762-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=122s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=124s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 5",
-    "Source circuit breaker: 20 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (20 source issue(s))"
+    "Source circuit breaker: 21 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (21 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-28T07:30:33.449723+00:00",
-    "age_seconds": 122,
+    "updated": "2026-12-28T07:45:26.000796+00:00",
+    "age_seconds": 124,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -84,6 +84,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-28T01:00:35.666821+00:00",
       "disabled_until": "2026-12-29T01:00:35.666821+00:00"
+    },
+    {
+      "source": "usa/X @mattwalsh",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2026-12-28T07:45:26.000796+00:00",
+      "disabled_until": "2026-12-28T13:45:26.000796+00:00"
     },
     {
       "source": "usa/X @megynkelly",
@@ -190,6 +198,6 @@
       "disabled_until": "2026-12-28T22:38:09.440805+00:00"
     }
   ],
-  "duration_seconds": 1.28,
-  "commit": "245657596ad137d8a99cac2e7074d21fef7a03f3"
+  "duration_seconds": 1.35,
+  "commit": "a3734b2bb0be925c766b46e3645af2d9a2058a72"
 }
