@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-27T21:00:47.309107-05:00",
+  "timestamp_et": "2026-12-27T21:02:37.131389-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=922s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=117s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (21 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-28T01:45:25.605202+00:00",
-    "age_seconds": 922,
+    "updated": "2026-12-28T02:00:40.030649+00:00",
+    "age_seconds": 117,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -96,10 +96,10 @@
     {
       "source": "usa/X @megynkelly",
       "status": "QUARANTINED",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T14:00:34.290382+00:00",
-      "disabled_until": "2026-12-28T02:00:34.290382+00:00"
+      "last_failure": "2026-12-28T02:00:40.030649+00:00",
+      "disabled_until": "2026-12-29T02:00:40.030649+00:00"
     },
     {
       "source": "usa/X @realDonaldTrump",
@@ -198,6 +198,6 @@
       "disabled_until": "2026-12-28T22:38:09.440805+00:00"
     }
   ],
-  "duration_seconds": 1.08,
-  "commit": "11263da7ca6af980b124ea989859a17c27876ae8"
+  "duration_seconds": 1.52,
+  "commit": "df322e3afb658a53203c1573288fe204bb7b2dcb"
 }
