@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T15:47:30.350114-05:00",
+  "timestamp_et": "2026-12-28T16:05:15.050976-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=122s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=283s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-28T20:45:28.390446+00:00",
-    "age_seconds": 122,
+    "updated": "2026-12-28T21:00:32.196113+00:00",
+    "age_seconds": 283,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -80,10 +80,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 46,
+      "consecutive_failures": 47,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-28T14:57:28.886490+00:00",
-      "disabled_until": "2026-12-28T20:57:28.886490+00:00"
+      "last_failure": "2026-12-28T21:00:32.196113+00:00",
+      "disabled_until": "2026-12-29T03:00:32.196113+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -120,10 +120,10 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 46,
+      "consecutive_failures": 47,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-28T14:57:28.886490+00:00",
-      "disabled_until": "2026-12-28T20:57:28.886490+00:00"
+      "last_failure": "2026-12-28T21:00:32.196113+00:00",
+      "disabled_until": "2026-12-29T03:00:32.196113+00:00"
     },
     {
       "source": "world/France 24",
@@ -222,6 +222,6 @@
       "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 0.69,
-  "commit": "7f1330a6bf67c8a308c41157584331c6a9b2807c"
+  "duration_seconds": 0.52,
+  "commit": "4390248a9aad031420e59a3a9c17dd9ff0f17bae"
 }
