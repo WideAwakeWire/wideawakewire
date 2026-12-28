@@ -234,5 +234,73 @@
     "live_page_observation": "Repository Disclosure HTML and XML contain a House Oversight item dated Dec 22, 2026 plus two WAW Telegram-intake posts (Dec 24) and one generic audio intake (Dec 25). The Telegram entries are not official disclosure records; investigate intake classification/routing separately. Collector currently includes a WAW outbound channel in Disclosure config.",
     "latest_repo_commit": "f21b3ba68d249bbb4bcdf904a6c38954a5c892b7",
     "deployment_status": "Not yet verified; workflow run and live Pages revision check pending."
-  }
+  },
+  "runs": [
+    {
+      "run_at_et": "2026-12-28T08:54:14-05:00",
+      "candidates_reviewed": 4,
+      "candidates_validated": 3,
+      "candidates_registered": 0,
+      "candidates": [
+        {
+          "name": "House Oversight press release archive",
+          "url": "https://oversight.house.gov/release/",
+          "platform": "official HTML archive",
+          "owner": "U.S. House Committee on Oversight and Government Reform",
+          "provenance": "agent-discovered",
+          "status": "QUALIFIED — MONITOR",
+          "validation": "Official archive opened; latest visible items include Dec 22 2026 joint staff report, Dec 16 RFK historical-record hearing wrap-up, Dec 15 SBA fraud hearing and Dec 15 GOOD Act release. No RSS/API exact endpoint verified; monitor via HTML index."
+        },
+        {
+          "name": "CIA FOIA Electronic Reading Room",
+          "url": "https://www.cia.gov/readingroom/",
+          "platform": "official searchable document repository",
+          "owner": "Central Intelligence Agency",
+          "provenance": "agent-discovered",
+          "status": "QUALIFIED — MONITOR",
+          "validation": "Official CIA reading room surfaced with collections and declassified records. Repository is public; no RSS/API endpoint validated during this run."
+        },
+        {
+          "name": "GovInfo RSS feeds catalogue",
+          "url": "https://www.govinfo.gov/feeds",
+          "platform": "official RSS catalogue",
+          "owner": "U.S. Government Publishing Office",
+          "provenance": "agent-discovered",
+          "status": "QUALIFIED — MONITOR; exact collection feed to be selected",
+          "validation": "Official catalogue confirms RSS for Federal Register, Congressional hearings/reports/documents, bills/statutes, presidential materials and court publications. Exact query-specific RSS URL must be generated from a selected collection/search, not guessed."
+        },
+        {
+          "name": "FBI Congressional Testimony feed",
+          "url": "https://www.fbi.gov/feeds/congressional-testimony/rss.xml",
+          "platform": "official RSS endpoint",
+          "owner": "Federal Bureau of Investigation",
+          "provenance": "agent-discovered",
+          "status": "WATCHLIST — exact endpoint not fetched",
+          "validation": "Official FBI feed directory lists Congressional Testimony and its RSS syndication formats, but direct exact endpoint was inaccessible in this web run. Already registered in feeds.json; no duplicate registration."
+        }
+      ],
+      "baseline_retests": [
+        {
+          "name": "DOJ Press Releases RSS",
+          "url": "https://www.justice.gov/news/rss?type=press_release&m=1",
+          "result": "No direct successful fetch evidence in this run; retain configured; collector/source-health must verify."
+        },
+        {
+          "name": "FBI National Press Releases RSS",
+          "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml",
+          "result": "Official FBI syndication directory confirms RSS 1.0, RSS 2.0 and Atom formats; direct endpoint not fetched this run."
+        },
+        {
+          "name": "NARA News RSS",
+          "url": "https://www.archives.gov/news/rss.php",
+          "result": "Direct URL inaccessible through web inspection this run; retain without guessing a replacement."
+        }
+      ],
+      "routing_audit": "feeds.json Disclosure is enabled. DOJ, FBI National Press Releases, NARA, FBI Top Stories, FBI All News and FBI Congressional Testimony are listed under Disclosure. Investigations sources remain separate. Disclosure also has a WAW Telegram forwarded-tip intake entry; fetch_news.py read_telegram explicitly filters WAW-authored non-forwarded posts and skips WAW-formatted outbound posts, so this is not proven to be a self-ingestion defect. Current docs/disclosure/index.html and docs/disclosure.xml show DOJ records; current generated Disclosure page includes the department route. Live Pages verification remains unavailable from web inspection.",
+      "new_records_ingested": 0,
+      "commit": null,
+      "deployment": "Recent Pages build #2356 succeeded at 2026-12-28 13:47:47Z, SHA d807316fde4f011fb4016220ba9604594ccbd9ef; live page itself not fetched this run.",
+      "next_action": "Verify current collector ingestion counts and exact disclosure.xml generation against the latest successful Update news run; test direct feed endpoints from collector environment."
+    }
+  ]
 }
