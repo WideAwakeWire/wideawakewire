@@ -925,5 +925,29 @@
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
+  },
+  "rv/X @THE_TNT_TEAM": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-28T08:30:29.224896+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "QUARANTINED",
+    "disabled_until": "2026-12-28T14:30:29.224896+00:00",
+    "quarantine_reason": "RATE_LIMIT"
+  },
+  "rv/X @DinarUpdates": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-28T08:30:29.224896+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "QUARANTINED",
+    "disabled_until": "2026-12-28T14:30:29.224896+00:00",
+    "quarantine_reason": "RATE_LIMIT"
+  },
+  "disclosure/X @EBSAlertNetwork": {
+    "consecutive_failures": 1,
+    "last_failure": "2026-12-28T08:30:29.224896+00:00",
+    "last_error": "HTTP Error 429: Too Many Requests",
+    "status": "QUARANTINED",
+    "disabled_until": "2026-12-28T14:30:29.224896+00:00",
+    "quarantine_reason": "RATE_LIMIT"
   }
 }
