@@ -287,7 +287,16 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             # excludes agent-authored distribution posts even when they carry a
             # section heading; those stories already exist in their website desk.
             forwarded = bool(re.search(r"tgme_widget_message_forwarded_from", block))
-            if mine and not forwarded:
+            # A manual desk label is the authority for intake. Telegram's public
+            # preview does not consistently expose forwarded_from metadata for
+            # every forwarded/copied post, so do not require that HTML marker.
+            # Accept either a label at the start of this post or the immediately
+            # preceding label-only post (within 120 seconds).
+            manual_label = bool(required_labels and msg and re.match(mark, clean(msg.group(1)), re.I))
+            number = int(post.group(1).split("/")[-1])
+            adjacent_label = bool(required_labels and number - 1 in notes and dt and notes[number - 1]
+                                  and abs((dt - notes[number - 1]).total_seconds()) <= 120)
+            if mine and not (manual_label or adjacent_label):
                 continue
             if not topics or required_labels:            # plain channel or explicitly labeled intake: include text, video and audio posts
                 body = clean(msg.group(1)) if msg else ""
@@ -302,9 +311,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                     media = embed_for(playable or purl)
                 if required_labels:
                     # Sort only by the word typed at the start, never by a title we invent.
-                    number = int(post.group(1).split("/")[-1])
-                    noted = (number - 1 in notes and "tgme_widget_message_forwarded_from" in block and dt
-                             and notes[number - 1] and abs((dt - notes[number - 1]).total_seconds()) <= 120)
+                    noted = adjacent_label
                     if re.match(mark, body, re.I):
                         body = re.sub(mark, "", body, flags=re.I).strip()
                     elif not noted:
