@@ -449,11 +449,14 @@ def x_due(checked, now, account_key):
     # exactly 12 hours later. A stable hash spreads accounts across the day.
     slot_index = int(hashlib.sha256(account_key.encode("utf-8")).hexdigest()[:8], 16) % 48
     first_slot = local.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(minutes=slot_index * 15)
-    slots = [first_slot - timedelta(days=1), first_slot,
-             first_slot + timedelta(hours=12) - timedelta(days=1),
-             first_slot + timedelta(hours=12)]
+    today_slots = [first_slot, first_slot + timedelta(hours=12)]
+    if not checked:
+        # New accounts wait for their own assigned slot instead of all firing
+        # together on the first workflow run.
+        return any(slot <= local < slot + timedelta(minutes=15) for slot in today_slots)
+    slots = [slot - timedelta(days=1) for slot in today_slots] + today_slots
     due_slot = max((slot for slot in slots if slot <= local), default=None)
-    last_checked = to_dt(checked) if checked else None
+    last_checked = to_dt(checked)
     return due_slot is not None and (last_checked is None or last_checked < due_slot)
 
 def load_x_cache():
