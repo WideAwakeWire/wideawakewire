@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-28T07:32:12.433321-05:00",
+  "created_at_et": "2026-12-28T08:17:11.163955-05:00",
   "issue_count": 25,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -120,10 +120,10 @@
     {
       "source": "world/France 24",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-27T13:15:25.452929+00:00",
-      "disabled_until": "2026-12-28T13:15:25.452929+00:00"
+      "last_failure": "2026-12-28T13:15:26.585339+00:00",
+      "disabled_until": "2026-12-29T13:15:26.585339+00:00"
     },
     {
       "source": "investigations/National Security Archive",

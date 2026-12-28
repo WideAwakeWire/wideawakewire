@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T08:02:42.551041-05:00",
+  "timestamp_et": "2026-12-28T08:17:11.163955-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=128s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=104s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-28T13:00:34.229860+00:00",
-    "age_seconds": 128,
+    "updated": "2026-12-28T13:15:26.585339+00:00",
+    "age_seconds": 104,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -136,10 +136,10 @@
     {
       "source": "world/France 24",
       "status": "QUARANTINED",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-27T13:15:25.452929+00:00",
-      "disabled_until": "2026-12-28T13:15:25.452929+00:00"
+      "last_failure": "2026-12-28T13:15:26.585339+00:00",
+      "disabled_until": "2026-12-29T13:15:26.585339+00:00"
     },
     {
       "source": "investigations/National Security Archive",
@@ -230,6 +230,6 @@
       "disabled_until": "2026-12-28T14:30:29.224896+00:00"
     }
   ],
-  "duration_seconds": 1.53,
-  "commit": "f8256f5ec273d514e763a013b017a2c3bc7fd215"
+  "duration_seconds": 1.08,
+  "commit": "db7888bc773f5dca18a352e6268c645b6401c7a7"
 }
