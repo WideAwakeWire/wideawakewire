@@ -110,5 +110,12 @@
     "recorded_at": "2026-12-29T16:26:05.671411+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "b5e86d4be8e87cedd9a56c6d0321b074189493c6ca0cadafbbad505ea204f976": {
+    "headline": "Trump signs Kayleigh’s Law to protect crime victims from their abusers",
+    "link": "https://www.oann.com/newsroom/trump-signs-kayleighs-law-to-protect-crime-victims-from-their-abusers/",
+    "recorded_at": "2026-12-29T16:32:06.601920+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
