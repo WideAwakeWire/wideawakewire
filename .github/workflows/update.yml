@@ -14,6 +14,8 @@ on:
       - tests/test_source_health.py
       - tests/test_feed_job_errors.py
       - tests/test_editorial_quality.py
+      - tests/test_telegram_publish.py
+      - telegram_publish.py
       - .github/workflows/update.yml
 
 concurrency:
