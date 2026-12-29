@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_et": "2026-12-29T08:18:30-05:00",
+  "updated_at_et": "2026-12-29T08:22:30-05:00",
   "purpose": "Persistent WAW execution queue. Finish the defined upgrade before expanding scope; keep ongoing source discovery, reliability maintenance, growth and monetization as separate continuing workstreams.",
   "rules": [
     "Every Agent 1 and Agent 2 run reads this queue and advances only work within its ownership.",
@@ -16,14 +16,14 @@
       "title": "Reconcile upgrade acceptance criteria against live repository and site",
       "owner": "Agent 1",
       "status": "in_progress",
-      "next_action": "Inspect the two current Disclosure Telegram intake records and their exact originating messages; determine whether they meet the required-label intake rule and the Disclosure definition. If not, correct routing without deleting the source or losing it from appropriate section, add a regression test, run collector validation, and verify Disclosure XML/live page.",
+      "next_action": "Complete current desktop/mobile acceptance checks for active department routes, timestamp rendering, refresh behavior and PWA cache/update behavior; record actual test evidence and fix only verified defects.",
       "completion_evidence": [
         "Acceptance checklist",
         "Relevant tests",
         "Live endpoint/page verification"
       ],
       "scope": "defined_upgrade",
-      "last_run_evidence": "2026-12-29 08:18 ET: re-read current main branch queue, newsroom handoff (OPEN, 23 issues), QO report (DEGRADED; live news.json age 120s, homepage/RV/RSS/sitemap/manifest/icon checks PASS; 14 Telegram delivery uncertainty holds), current docs/news.json and docs/index.html. Current RV dataset no longer contains the previously flagged Mnt Goat 1:1 claim; the matching search found only two unrelated items (a Dinar Den commentary and a CBI banking-reform report explicitly labeled not a revaluation). Inspected Disclosure data: section contains two Telegram intake items titled “FAFO 💥 (@FAFO17th) on X” and generic “Video or audio post”, plus one House Oversight report; underlying intake records need classification audit. Current Update news #925 failed specifically at Telegram publish while website data publication and revision verification passed; delivery-state persistence succeeded. Latest QO #817 succeeded and Pages deployment #2743 succeeded. No source or website code change made because the prior RV claim is no longer present and a safe corrective edit to Disclosure intake needs further source-level inspection. Next concrete action: inspect disclosure intake source messages and routing classifier, then remove only confirmed misclassified non-disclosure intake from the Disclosure view while preserving original source records."
+      "last_run_evidence": "2026-12-29 08:22 ET: current main inspected. The previously flagged Mnt Goat 1:1 RV claim is absent from current RV dataset; no stale claim remains to correct. Current RV dataset includes a CBI banking-reform item explicitly stating it is not an IQD revaluation. UPG-01 remains open for remaining acceptance checks; next action is complete mobile/desktop route and timestamp verification, not invent a correction."
     },
     {
       "id": "UPG-02",
@@ -125,6 +125,21 @@
         "Approval status recorded"
       ],
       "scope": "deferred_growth"
+    },
+    {
+      "id": "OPS-TELEGRAM-DIAG-01",
+      "priority": 4.5,
+      "title": "Improve diagnostic evidence for uncertain Telegram deliveries",
+      "owner": "Agent 1",
+      "status": "in_progress",
+      "scope": "ongoing_operations",
+      "last_run_evidence": "2026-12-29 08:22 ET: Update news #925 run 52528501468 published three Telegram messages (IDs 8107–8109) then marked the Ares private-credit story UNCERTAIN; no automatic retry was attempted. Current telegram_uncertain.json contains 14 records, all with a generic reason. telegram_publish.py changed to persist the caught URLError/TimeoutError class and message; regression assertion updated. Commits: fa81cfbdd1e3502492f48d19dbe059cdc4f52dad and dd0311a3e434bb7186b740d321cbfb654b85d00f. QO #819 succeeded after the test commit, but it did not prove the new unit test ran; update.yml push.paths omits telegram_publish.py and tests/test_telegram_publish.py. Agent 2 handoff commit 00d8479621fa2ef07ce27b646186dae1ee1a15ed.",
+      "next_action": "Agent 2 to add publisher/test paths to the workflow validation trigger. Then run full unit tests and inspect a future uncertain Telegram record for its actual transport reason. Keep all existing uncertain records held; do not resend.",
+      "completion_evidence": [
+        "Regression test passes in Update news full test suite",
+        "New uncertain ledger entry includes transport exception detail",
+        "No duplicate resend"
+      ]
     }
   ]
 }
