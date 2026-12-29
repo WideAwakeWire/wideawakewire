@@ -46,11 +46,46 @@
         "state_at_handoff": "in progress"
       },
       "required_action": "Ensure queued workflow runs either refresh to latest main before collecting or safely avoid pushing generated stale docs over newer editorial files."
+    },
+    {
+      "id": "A2-20261229-TELEGRAM-DIAGNOSTIC-TRIGGER",
+      "priority": "MEDIUM",
+      "symptom": "Update news #925 completed collection, saved website data, and verified the live Pages revision, but the Telegram publish step failed after three confirmed sends because one story's delivery outcome was uncertain. The subsequent delivery-state persistence succeeded. The new Telegram publisher diagnostic change and its regression test are not included in the workflow's push.paths, so this code change will not automatically trigger the workflow validation on push.",
+      "evidence": {
+        "update_run": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/52528501468",
+        "job": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/52528501468/job/162515612069",
+        "job_id": 162515612069,
+        "telegram_sent_message_ids": [
+          8107,
+          8108,
+          8109
+        ],
+        "uncertain_story": "Gated For A Full Year: Ares Caps Private Credit Withdrawals Again As 11.9% Of Shares Head For The Exit",
+        "uncertain_ledger": "telegram_uncertain.json (recorded 2026-12-29T13:17:06Z); stored reason is generic and hides underlying URLError/TimeoutError",
+        "current_uncertain_count": 14,
+        "code_commit": "fa81cfbdd1e3502492f48d19dbe059cdc4f52dad",
+        "test_commit": "dd0311a3e434bb7186b740d321cbfb654b85d00f",
+        "workflow_file": ".github/workflows/update.yml",
+        "current_push_paths": [
+          "feeds.json",
+          "rv_daily_summary.json",
+          "fetch_news.py",
+          "source_health.py",
+          "tests/test_source_health.py",
+          "tests/test_feed_job_errors.py",
+          "tests/test_editorial_quality.py",
+          ".github/workflows/update.yml"
+        ]
+      },
+      "root_cause": "Telegram sender deliberately avoids retrying an ambiguous URLError/timeout to prevent duplicate posts, but it raises a generic DeliveryUncertain message and record_uncertain persists only that generic text. The workflow's push path filter also omits telegram_publish.py and tests/test_telegram_publish.py, so changes to this publisher and its regression test do not automatically run the validation workflow.",
+      "required_action": "Add telegram_publish.py and tests/test_telegram_publish.py to update.yml push.paths or provide an equivalent free validation trigger; run py_compile and full unittest suite after the Agent 1 commits; inspect the next delivery_uncertain record for the underlying transport exception. Do not retry or clear any existing uncertain story without checking Telegram destination history.",
+      "owner_action_boundary": "Agent 2 owns workflow orchestration and trigger coverage. Agent 1 owns publisher diagnostics and test changes. No credentials or permissions changes."
     }
   ],
   "operational_state": {
     "source_health": "62 HEALTHY, 28 QUARANTINED, 1 FAILING (Global Research HTTP 403); Agent 1 handoff remains OPEN with 29 source issues.",
     "latest_qo_report": "2026-12-25T08:48:55-05:00 — DEGRADED; live homepage/PWA/RSS checks passed, but live news data age was 1,145 seconds.",
     "budget": "$0 only"
-  }
+  },
+  "updated_at_et": "2026-12-29T08:22:00-05:00"
 }
