@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T21:32:26.911633-05:00",
+  "timestamp_et": "2026-12-28T21:46:56.642121-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=113s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=93s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T02:30:34.004494+00:00",
-    "age_seconds": 113,
+    "updated": "2026-12-29T02:45:23.228651+00:00",
+    "age_seconds": 93,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -136,18 +136,18 @@
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 41,
+      "consecutive_failures": 42,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2026-12-28T02:30:48.197334+00:00",
-      "disabled_until": "2026-12-29T02:30:48.197334+00:00"
+      "last_failure": "2026-12-29T02:45:23.228651+00:00",
+      "disabled_until": "2026-12-30T02:45:23.228651+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 41,
+      "consecutive_failures": 42,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2026-12-28T02:30:48.197334+00:00",
-      "disabled_until": "2026-12-29T02:30:48.197334+00:00"
+      "last_failure": "2026-12-29T02:45:23.228651+00:00",
+      "disabled_until": "2026-12-30T02:45:23.228651+00:00"
     },
     {
       "source": "wealth/CoinDesk",
@@ -160,10 +160,10 @@
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 41,
+      "consecutive_failures": 42,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-28T02:30:48.197334+00:00",
-      "disabled_until": "2026-12-29T02:30:48.197334+00:00"
+      "last_failure": "2026-12-29T02:45:23.228651+00:00",
+      "disabled_until": "2026-12-30T02:45:23.228651+00:00"
     },
     {
       "source": "rv/X @DinarWatchTeam",
@@ -222,6 +222,6 @@
       "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 1.6,
-  "commit": "1379552c4cfd205e329d47f437f22bb0c0fd3dac"
+  "duration_seconds": 0.45,
+  "commit": "80ea04c6985481168dc0ff975e6255210b289601"
 }
