@@ -28,7 +28,7 @@ class TelegramPublisherTests(unittest.TestCase):
             def opener(request, timeout):
                 calls.append(1)
                 raise urllib.error.URLError("timed out")
-            with self.assertRaisesRegex(publisher.DeliveryUncertain, "UNCERTAIN"):
+            with self.assertRaisesRegex(publisher.DeliveryUncertain, "UNCERTAIN.*timed out"):
                 publisher.send_message("test", opener=opener, sleeper=lambda _: None)
             self.assertEqual(len(calls), 1)
 
