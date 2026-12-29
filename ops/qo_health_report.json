@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-29T10:17:34.029743-05:00",
+  "timestamp_et": "2026-12-29T10:29:57.010759-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=126s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=266s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 15",
-    "Source circuit breaker: 25 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
+    "Source circuit breaker: 28 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T15:15:28.115323+00:00",
-    "age_seconds": 126,
+    "updated": "2026-12-29T15:25:31.021211+00:00",
+    "age_seconds": 266,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,14 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/breaking911_911",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 502: Bad Gateway",
+      "last_failure": "2026-12-29T15:25:31.021211+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -80,10 +88,18 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 49,
+      "consecutive_failures": 50,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-29T09:15:28.334849+00:00",
-      "disabled_until": "2026-12-29T15:15:28.334849+00:00"
+      "last_failure": "2026-12-29T15:25:31.021211+00:00",
+      "disabled_until": "2026-12-29T21:25:31.021211+00:00"
+    },
+    {
+      "source": "usa/RealDonaldoTrumpo",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 502: Bad Gateway",
+      "last_failure": "2026-12-29T15:25:31.021211+00:00",
+      "disabled_until": null
     },
     {
       "source": "usa/X @timcastIRL",
@@ -128,10 +144,10 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 49,
+      "consecutive_failures": 50,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-29T09:15:28.334849+00:00",
-      "disabled_until": "2026-12-29T15:15:28.334849+00:00"
+      "last_failure": "2026-12-29T15:25:31.021211+00:00",
+      "disabled_until": "2026-12-29T21:25:31.021211+00:00"
     },
     {
       "source": "world/France 24",
@@ -182,6 +198,14 @@
       "disabled_until": "2026-12-30T01:15:23.492341+00:00"
     },
     {
+      "source": "usa/breaking911_911",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 502: Bad Gateway",
+      "last_failure": "2026-12-29T15:25:31.021211+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "rv/Dinar Revaluation — Bruce's Big Call highlights",
       "status": "QUARANTINED",
       "consecutive_failures": 3,
@@ -230,6 +254,6 @@
       "disabled_until": "2026-12-30T06:45:23.227541+00:00"
     }
   ],
-  "duration_seconds": 1.04,
-  "commit": "162c9c525db6134ff606789489fa53ed755bc694"
+  "duration_seconds": 1.29,
+  "commit": "fc475fd271de6cf6208cbd8746fb43fc237ffa43"
 }
