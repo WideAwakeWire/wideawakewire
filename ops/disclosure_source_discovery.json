@@ -301,6 +301,74 @@
       "commit": null,
       "deployment": "Recent Pages build #2356 succeeded at 2026-12-28 13:47:47Z, SHA d807316fde4f011fb4016220ba9604594ccbd9ef; live page itself not fetched this run.",
       "next_action": "Verify current collector ingestion counts and exact disclosure.xml generation against the latest successful Update news run; test direct feed endpoints from collector environment."
+    },
+    {
+      "run_at_et": "2026-12-29T08:22:00-05:00",
+      "candidates_reviewed": 4,
+      "candidates_validated": 4,
+      "candidates_registered": 0,
+      "candidates": [
+        {
+          "name": "GovInfo RSS feeds catalogue",
+          "url": "https://www.govinfo.gov/feeds",
+          "platform": "official RSS catalogue",
+          "owner": "U.S. Government Publishing Office",
+          "provenance": "agent-discovered",
+          "status": "QUALIFIED — MONITOR; exact collection feeds need selection",
+          "validation": "Official catalogue opened on Dec 29; confirms RSS availability for congressional hearings/reports/documents, bills/statutes, Federal Register, presidential materials and additional collections. It is a catalogue, not one endpoint to register as a feed. Exact collection feed URLs must be generated from selected searches; no guessed endpoint added."
+        },
+        {
+          "name": "FOIA.gov government records search",
+          "url": "https://www.foia.gov/search.html",
+          "platform": "official federal records search portal",
+          "owner": "U.S. Department of Justice / federal FOIA portal",
+          "provenance": "agent-discovered",
+          "status": "QUALIFIED — MONITOR; search portal, not RSS",
+          "validation": "Official public search interface opened Dec 29; searches agency websites and FOIA libraries. No stable RSS/API endpoint confirmed in this inspection; monitor as a manual discovery route."
+        },
+        {
+          "name": "DOJ Press Releases index",
+          "url": "https://www.justice.gov/news/press-releases",
+          "platform": "official HTML records/news index",
+          "owner": "U.S. Department of Justice",
+          "provenance": "agent-discovered",
+          "status": "QUALIFIED — MONITOR; existing RSS fetch remains separate",
+          "validation": "Official index opened Dec 29 and showed new Dec 28 items including a federal money-laundering plea and a DOJ action concerning Colorado's repealed algorithmic-discrimination law. HTML index is usable for manual monitoring; no new feed endpoint registered."
+        },
+        {
+          "name": "FBI Press Releases index",
+          "url": "https://www.fbi.gov/news/press-releases/",
+          "platform": "official HTML records/news index",
+          "owner": "Federal Bureau of Investigation",
+          "provenance": "agent-discovered",
+          "status": "QUALIFIED — MONITOR; existing RSS feed remains separate",
+          "validation": "Official press-release index opened Dec 29 and displayed entries dated Dec 22. It provides an authoritative manual fallback for the existing RSS feeds; no new feed endpoint registered."
+        }
+      ],
+      "baseline_retests": [
+        {
+          "name": "DOJ Press Releases RSS",
+          "url": "https://www.justice.gov/news/rss?type=press_release&m=1",
+          "result": "No direct successful collector fetch was confirmed in this run. Official DOJ HTML index opened and showed Dec 28 items; keep the configured RSS and continue collector-level testing."
+        },
+        {
+          "name": "FBI National Press Releases RSS",
+          "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml",
+          "result": "The official FBI press-release index opened and showed Dec 22 records. Exact RSS endpoint collector success not independently confirmed in this run."
+        },
+        {
+          "name": "NARA News RSS",
+          "url": "https://www.archives.gov/news/rss.php",
+          "result": "No successful direct fetch evidence in this run; retain configured source and do not guess a replacement."
+        }
+      ],
+      "routing_audit": "Current docs/disclosure.xml has one House Oversight report plus two WAW Telegram intake items: 'FAFO 💥 (@FAFO17th) on X' (message 8089) and generic 'Video or audio post' (message 7610). The latter is a metadata-only placeholder and does not meet the required written-description standard for a disclosure item. Underlying Telegram messages were not directly inspected in this run, so do not remove or reroute them yet; next action is inspect exact message previews and the explicit DISCLOSURE label logic. Investigations XML remains separate and contains ProPublica items; it is not evidence of Disclosure ingestion.",
+      "new_records_ingested": 0,
+      "exact_new_feed_urls_registered": [],
+      "commit": null,
+      "deployment": "No Disclosure code/data changes in this run; no new deployment claim.",
+      "next_action": "Inspect the exact public Telegram source messages 8089 and 7610, validate whether each is a disclosure item and whether the generic audio placeholder should be excluded; test DOJ/FBI/NARA RSS from the collector run and verify new primary records route into Disclosure."
     }
-  ]
+  ],
+  "updated_at_et": "2026-12-29T08:22:00-05:00"
 }
