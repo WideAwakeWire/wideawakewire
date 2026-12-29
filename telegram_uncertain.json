@@ -82,5 +82,12 @@
     "recorded_at": "2026-12-28T20:17:26.648604+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN; do not auto-retry this story"
+  },
+  "11b14150723d8e21e7e2b1fa68423aecf85ad6b8613ae4af72d63b8b89b67770": {
+    "headline": "The Year in Crypto Policy 2026: Clarity Act Stalls as Washington Braces for Change",
+    "link": "https://decrypt.co/384816/the-year-in-crypto-policy-2026-clarity-act-stalls-as-washington-braces-for-change",
+    "recorded_at": "2026-12-29T12:17:05.437031+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN; do not auto-retry this story"
   }
 }
