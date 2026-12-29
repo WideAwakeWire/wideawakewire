@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T21:56:01.141021-05:00",
+  "timestamp_et": "2026-12-28T22:05:12.627827-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=102s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=264s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 12",
-    "Source circuit breaker: 24 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
+    "Source circuit breaker: 25 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T02:54:19.173504+00:00",
-    "age_seconds": 102,
+    "updated": "2026-12-29T03:00:48.854839+00:00",
+    "age_seconds": 264,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,14 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/Dinar Opinions",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "last_failure": "2026-12-29T03:00:48.854839+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -80,10 +88,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 47,
+      "consecutive_failures": 48,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-28T21:00:32.196113+00:00",
-      "disabled_until": "2026-12-29T03:00:32.196113+00:00"
+      "last_failure": "2026-12-29T03:00:48.854839+00:00",
+      "disabled_until": "2026-12-29T09:00:48.854839+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -120,10 +128,10 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 47,
+      "consecutive_failures": 48,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-28T21:00:32.196113+00:00",
-      "disabled_until": "2026-12-29T03:00:32.196113+00:00"
+      "last_failure": "2026-12-29T03:00:48.854839+00:00",
+      "disabled_until": "2026-12-29T09:00:48.854839+00:00"
     },
     {
       "source": "world/France 24",
@@ -200,10 +208,10 @@
     {
       "source": "rv/X @THE_TNT_TEAM",
       "status": "QUARANTINED",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T14:30:33.394983+00:00",
-      "disabled_until": "2026-12-29T02:30:33.394983+00:00"
+      "last_failure": "2026-12-29T03:00:48.854839+00:00",
+      "disabled_until": "2026-12-30T03:00:48.854839+00:00"
     },
     {
       "source": "rv/X @DinarUpdates",
@@ -222,6 +230,6 @@
       "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 0.63,
-  "commit": "cdffd2c332c60febebab74ea01f37155031bb517"
+  "duration_seconds": 1.29,
+  "commit": "c778d5fec6a6e6a765b35a30431a2dcc6f52bd39"
 }
