@@ -635,7 +635,7 @@
       "id": "disclosure",
       "name": "Disclosure",
       "enabled": true,
-      "keep_hours": 168,
+      "keep_hours": 720,
       "feeds": [
         {
           "name": "U.S. Department of Justice — Press Releases (Official)",
