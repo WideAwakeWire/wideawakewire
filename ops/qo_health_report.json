@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-29T14:20:50.870228-05:00",
+  "timestamp_et": "2026-12-29T14:32:46.582987-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=113s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=138s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 17",
-    "Source circuit breaker: 28 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
+    "Source circuit breaker: 25 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T19:18:58.108941+00:00",
-    "age_seconds": 113,
+    "updated": "2026-12-29T19:30:28.604349+00:00",
+    "age_seconds": 138,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,30 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Recaps — MilitiaMan",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=Militiaman&format=rss failed: HTTPError: HTTP Error 503: Service Unavailable",
-      "last_failure": "2026-12-29T19:18:58.108941+00:00",
-      "disabled_until": null
-    },
-    {
-      "source": "rv/Dinar Recaps — MarkZ highlights",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=MarkZ&format=rss failed: HTTPError: HTTP Error 503: Service Unavailable",
-      "last_failure": "2026-12-29T19:18:58.108941+00:00",
-      "disabled_until": null
-    },
-    {
-      "source": "rv/Dinar Recaps — Frank26 highlights",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=Frank26&format=rss failed: HTTPError: HTTP Error 503: Service Unavailable",
-      "last_failure": "2026-12-29T19:18:58.108941+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -254,6 +230,6 @@
       "disabled_until": "2026-12-30T06:45:23.227541+00:00"
     }
   ],
-  "duration_seconds": 0.99,
-  "commit": "746ef1ddd31b7dc3c33e565d5c8ade383e60f44d"
+  "duration_seconds": 1.35,
+  "commit": "fa6b9c83f5bd223f2e0d71282a68761f7241d228"
 }
