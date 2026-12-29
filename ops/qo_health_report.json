@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-29T01:02:10.808055-05:00",
+  "timestamp_et": "2026-12-29T01:17:12.248940-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=97s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=103s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 12",
-    "Source circuit breaker: 25 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
+    "Source circuit breaker: 24 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T06:00:33.941500+00:00",
-    "age_seconds": 97,
+    "updated": "2026-12-29T06:15:29.246232+00:00",
+    "age_seconds": 103,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -116,14 +116,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-28T01:00:35.666821+00:00",
       "disabled_until": "2026-12-29T01:00:35.666821+00:00"
-    },
-    {
-      "source": "world/RT",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.rt.com/rss/news/ failed: ParseError: not well-formed (invalid token): line 18, column 10",
-      "last_failure": "2026-12-29T06:00:33.941500+00:00",
-      "disabled_until": null
     },
     {
       "source": "world/Epoch Times World",
@@ -230,6 +222,6 @@
       "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 1.36,
-  "commit": "a451c5cc646d7edb3633530515ae1d76ebe5f7e4"
+  "duration_seconds": 0.73,
+  "commit": "37817f29597fa20c494bce88408aeff960253ea8"
 }
