@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-29T12:02:49.517071-05:00",
-  "issue_count": 25,
+  "created_at_et": "2026-12-29T12:17:34.837490-05:00",
+  "issue_count": 26,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -156,6 +156,14 @@
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
       "last_failure": "2026-12-29T02:45:23.228651+00:00",
       "disabled_until": "2026-12-30T02:45:23.228651+00:00"
+    },
+    {
+      "source": "disclosure/U.S. Department of Justice — Press Releases (Official)",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.justice.gov/news/rss?type=press_release&m=1 failed (HTTPError: HTTP Error 401: Unauthorized); site fallback https://www.justice.gov/news/press-releases also failed (RuntimeError: no feed found for https://www.justice.gov/news/press-releases)",
+      "last_failure": "2026-12-29T17:15:41.659618+00:00",
+      "disabled_until": null
     },
     {
       "source": "rv/X @DinarWatchTeam",

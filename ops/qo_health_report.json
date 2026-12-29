@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-29T12:02:49.517071-05:00",
+  "timestamp_et": "2026-12-29T12:17:34.837490-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=135s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=113s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 17",
-    "Source circuit breaker: 25 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
+    "Source circuit breaker: 26 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T17:00:34.262048+00:00",
-    "age_seconds": 135,
+    "updated": "2026-12-29T17:15:41.659618+00:00",
+    "age_seconds": 113,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -174,6 +174,14 @@
       "disabled_until": "2026-12-30T02:45:23.228651+00:00"
     },
     {
+      "source": "disclosure/U.S. Department of Justice — Press Releases (Official)",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.justice.gov/news/rss?type=press_release&m=1 failed (HTTPError: HTTP Error 401: Unauthorized); site fallback https://www.justice.gov/news/press-releases also failed (RuntimeError: no feed found for https://www.justice.gov/news/press-releases)",
+      "last_failure": "2026-12-29T17:15:41.659618+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "rv/X @DinarWatchTeam",
       "status": "QUARANTINED",
       "consecutive_failures": 4,
@@ -230,6 +238,6 @@
       "disabled_until": "2026-12-30T06:45:23.227541+00:00"
     }
   ],
-  "duration_seconds": 1.44,
-  "commit": "2772263a930eeb2fc0786154419a310c1c9b7c43"
+  "duration_seconds": 1.31,
+  "commit": "4681e6e3012738ac0cb29ad234721345727bbb8c"
 }
