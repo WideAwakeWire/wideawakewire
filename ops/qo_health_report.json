@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-29T08:19:41.360504-05:00",
+  "timestamp_et": "2026-12-29T08:29:38.797723-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=257s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=120s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T13:15:24.578383+00:00",
-    "age_seconds": 257,
+    "updated": "2026-12-29T13:27:38.482832+00:00",
+    "age_seconds": 120,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -70,6 +70,14 @@
       "disabled_until": "2026-12-30T09:45:25.388107+00:00"
     },
     {
+      "source": "usa/Reuters",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
+      "last_failure": "2026-12-29T13:27:38.482832+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 49,
@@ -116,14 +124,6 @@
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
       "last_failure": "2026-12-29T09:15:28.334849+00:00",
       "disabled_until": "2026-12-29T15:15:28.334849+00:00"
-    },
-    {
-      "source": "world/France 24",
-      "status": "QUARANTINED",
-      "consecutive_failures": 2,
-      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-28T13:15:26.585339+00:00",
-      "disabled_until": "2026-12-29T13:15:26.585339+00:00"
     },
     {
       "source": "investigations/National Security Archive",
@@ -214,6 +214,6 @@
       "disabled_until": "2026-12-30T06:45:23.227541+00:00"
     }
   ],
-  "duration_seconds": 1.28,
-  "commit": "dd0311a3e434bb7186b740d321cbfb654b85d00f"
+  "duration_seconds": 0.92,
+  "commit": "b2743cd3af6352f73795b2b5c08dd5e5277ff2f1"
 }

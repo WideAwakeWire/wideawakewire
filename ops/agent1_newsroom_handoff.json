@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-29T07:17:38.616699-05:00",
+  "created_at_et": "2026-12-29T08:29:38.797723-05:00",
   "issue_count": 23,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -54,6 +54,14 @@
       "disabled_until": "2026-12-30T09:45:25.388107+00:00"
     },
     {
+      "source": "usa/Reuters",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
+      "last_failure": "2026-12-29T13:27:38.482832+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
       "consecutive_failures": 49,
@@ -100,14 +108,6 @@
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
       "last_failure": "2026-12-29T09:15:28.334849+00:00",
       "disabled_until": "2026-12-29T15:15:28.334849+00:00"
-    },
-    {
-      "source": "world/France 24",
-      "status": "QUARANTINED",
-      "consecutive_failures": 2,
-      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-28T13:15:26.585339+00:00",
-      "disabled_until": "2026-12-29T13:15:26.585339+00:00"
     },
     {
       "source": "investigations/National Security Archive",
