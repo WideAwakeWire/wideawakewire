@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-29T15:02:32.348628-05:00",
+  "timestamp_et": "2026-12-29T15:09:00.001888-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=115s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=98s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T20:00:37.696332+00:00",
-    "age_seconds": 115,
+    "updated": "2026-12-29T20:07:21.808312+00:00",
+    "age_seconds": 98,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -230,6 +230,6 @@
       "disabled_until": "2026-12-30T06:45:23.227541+00:00"
     }
   ],
-  "duration_seconds": 1.33,
-  "commit": "bb75fe67b80a80eb2016a31341e02b7878b37cf5"
+  "duration_seconds": 1.31,
+  "commit": "8c34ac600b9e17e6d64c2dc55218ae4dc0919dfe"
 }
