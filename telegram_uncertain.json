@@ -96,5 +96,12 @@
     "recorded_at": "2026-12-29T13:17:06.611083+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN; do not auto-retry this story"
+  },
+  "7b340b21ed9ba1a251407f1542f64ece81641922aad4f44900cb58bb84a40518": {
+    "headline": "UK Among US Allies Leading Angry Backlash Over Trump's Cuba Gambit",
+    "link": "https://www.zerohedge.com/geopolitical/uk-among-us-allies-leading-angry-backlash-over-trumps-cuba-gambit",
+    "recorded_at": "2026-12-29T14:17:32.259077+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
