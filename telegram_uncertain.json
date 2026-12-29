@@ -117,5 +117,12 @@
     "recorded_at": "2026-12-29T16:32:06.601920+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "c910ba033a58c2c7ebd6a1ab46f1229f00aa6b9ea9449ca6d6d5da285249de7e": {
+    "headline": "Holy Chow! The Pope's New Roommate Is Breaking The Vatican's Rules",
+    "link": "https://www.zerohedge.com/geopolitical/holy-chow-popes-new-roommate-breaking-vaticans-rules",
+    "recorded_at": "2026-12-29T20:32:03.393317+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
