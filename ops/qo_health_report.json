@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T22:21:56.122202-05:00",
+  "timestamp_et": "2026-12-28T22:32:49.603921-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=387s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=127s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 12",
-    "Source circuit breaker: 24 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
+    "Source circuit breaker: 25 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T03:15:29.401869+00:00",
-    "age_seconds": 387,
+    "updated": "2026-12-29T03:30:42.668331+00:00",
+    "age_seconds": 127,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,14 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/Dinar Opinions",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "last_failure": "2026-12-29T03:30:42.668331+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -152,10 +160,10 @@
     {
       "source": "wealth/CoinDesk",
       "status": "QUARANTINED",
-      "consecutive_failures": 24,
+      "consecutive_failures": 25,
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T03:29:52.512164+00:00",
-      "disabled_until": "2026-12-29T03:29:52.512164+00:00"
+      "last_failure": "2026-12-29T03:30:42.668331+00:00",
+      "disabled_until": "2026-12-30T03:30:42.668331+00:00"
     },
     {
       "source": "wealth/Coinbase Blog",
@@ -222,6 +230,6 @@
       "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 1.39,
-  "commit": "4854de32894b7f377de0a1fcb00a0f2339008abc"
+  "duration_seconds": 0.63,
+  "commit": "c31f0b474644ccb170bc3d53ccc52f59b471aeed"
 }
