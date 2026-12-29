@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-29T00:58:11.236791-05:00",
+  "timestamp_et": "2026-12-29T01:02:10.808055-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=138s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=97s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 12",
-    "Source circuit breaker: 24 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
+    "Source circuit breaker: 25 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T05:55:52.969595+00:00",
-    "age_seconds": 138,
+    "updated": "2026-12-29T06:00:33.941500+00:00",
+    "age_seconds": 97,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -118,6 +118,14 @@
       "disabled_until": "2026-12-29T01:00:35.666821+00:00"
     },
     {
+      "source": "world/RT",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.rt.com/rss/news/ failed: ParseError: not well-formed (invalid token): line 18, column 10",
+      "last_failure": "2026-12-29T06:00:33.941500+00:00",
+      "disabled_until": null
+    },
+    {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
       "consecutive_failures": 48,
@@ -192,10 +200,10 @@
     {
       "source": "world/X @gatewaypundit",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-27T22:38:09.440805+00:00",
-      "disabled_until": "2026-12-28T22:38:09.440805+00:00"
+      "last_failure": "2026-12-29T06:00:33.941500+00:00",
+      "disabled_until": "2026-12-30T06:00:33.941500+00:00"
     },
     {
       "source": "rv/X @THE_TNT_TEAM",
@@ -222,6 +230,6 @@
       "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 0.41,
-  "commit": "ea4fc5ed487f581a5e6ac68337107c86bb297636"
+  "duration_seconds": 1.36,
+  "commit": "a451c5cc646d7edb3633530515ae1d76ebe5f7e4"
 }
