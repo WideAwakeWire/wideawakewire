@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-29T01:17:12.248940-05:00",
+  "created_at_et": "2026-12-29T01:47:04.638289-05:00",
   "issue_count": 24,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -200,10 +200,10 @@
     {
       "source": "disclosure/X @EBSAlertNetwork",
       "status": "QUARANTINED",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-28T14:30:33.394983+00:00",
-      "disabled_until": "2026-12-29T02:30:33.394983+00:00"
+      "last_failure": "2026-12-29T06:45:23.227541+00:00",
+      "disabled_until": "2026-12-30T06:45:23.227541+00:00"
     }
   ]
 }
