@@ -1,6 +1,6 @@
 {
   "rv/Dinar Detectives": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 20,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -8,7 +8,7 @@
     "last_error": null
   },
   "rv/Dinar Chronicles": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 10,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -16,7 +16,7 @@
     "last_error": null
   },
   "rv/Search 4 Dinar": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 2,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -24,8 +24,8 @@
     "last_error": null
   },
   "rv/Dinar Updates": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 0,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 6,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -34,14 +34,14 @@
   "rv/Dinar Opinions": {
     "last_success": "2026-12-29T04:34:26.068736+00:00",
     "last_item_count": 10,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-29T04:30:49.204608+00:00"
+    "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+    "last_failure": "2026-12-29T09:00:46.848562+00:00"
   },
   "rv/Frank26 / KTFA": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 5,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -49,15 +49,15 @@
     "last_error": null
   },
   "rv/Dinar Recaps — MilitiaMan": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 1,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 2,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "rv/TNT News / Dinar Chronicles": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 3,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -65,7 +65,7 @@
     "last_error": null
   },
   "rv/Dinar Recaps — MarkZ highlights": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -73,15 +73,15 @@
     "last_error": null
   },
   "rv/Dinar Recaps — Frank26 highlights": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 4,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 2,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "rv/Dinar Chronicles — Bruce's Big Call": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -89,7 +89,7 @@
     "last_error": null
   },
   "rv/Big Call Universe official archive": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -380,7 +380,7 @@
     "pause_reason": "User-requested pause of non-priority rate-limited X account; retained in feeds.json"
   },
   "usa/U.S. Space Force (Official)": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -388,15 +388,15 @@
     "last_error": null
   },
   "usa/The White House (Official)": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 0,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 6,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "usa/ZeroHedge": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 25,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -404,7 +404,7 @@
     "last_error": null
   },
   "usa/Gateway Pundit": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 16,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -412,47 +412,47 @@
     "last_error": null
   },
   "usa/Breitbart": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 28,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 44,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "usa/Daily Caller": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 8,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 22,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "usa/The Federalist": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 0,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 3,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "usa/Daily Wire": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 14,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 23,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "usa/The Blaze": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 8,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 16,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "usa/Racket News": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -460,7 +460,7 @@
     "last_error": null
   },
   "usa/Fox News": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 25,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -468,8 +468,8 @@
     "last_error": null
   },
   "usa/NBC News": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 18,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 20,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -478,14 +478,14 @@
   "usa/Reuters": {
     "last_success": "2026-12-29T08:15:27.229715+00:00",
     "last_item_count": 31,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-29T02:00:34.480217+00:00"
+    "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
+    "last_failure": "2026-12-29T09:00:46.848562+00:00"
   },
   "usa/CBS News": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 29,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -493,15 +493,15 @@
     "last_error": null
   },
   "usa/ABC News": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 5,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 17,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "usa/NPR": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 10,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -517,7 +517,7 @@
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "usa/OANN": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 6,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -641,15 +641,15 @@
     "last_failure": "2026-12-27T14:16:25.377426+00:00"
   },
   "world/Antiwar.com": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 7,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 10,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "world/The Grayzone": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -657,8 +657,8 @@
     "last_error": null
   },
   "world/Consortium News": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 0,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 3,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -673,15 +673,15 @@
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "world/BBC World": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 19,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 17,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "world/Al Jazeera": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 25,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -689,7 +689,7 @@
     "last_error": null
   },
   "world/DW": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 19,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -707,8 +707,8 @@
     "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "world/The Guardian": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 34,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 31,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -732,7 +732,7 @@
     "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "investigations/ProPublica Investigations": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 12,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -740,7 +740,7 @@
     "last_error": null
   },
   "investigations/American Oversight": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -756,8 +756,8 @@
     "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "wealth/Bitcoin Magazine": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 1,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 8,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -775,24 +775,24 @@
     "polling_note": "User requested reduced polling; at most one probe per 24 hours and 429 cooldown still applies."
   },
   "wealth/Cointelegraph": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 15,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 27,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "wealth/Decrypt": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 7,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 12,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null
   },
   "wealth/The Block": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
-    "last_item_count": 9,
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
+    "last_item_count": 13,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -807,7 +807,7 @@
     "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "wealth/Ethereum Foundation": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -815,7 +815,7 @@
     "last_error": null
   },
   "wealth/Bitcoin Core": {
-    "last_success": "2026-12-28T08:45:47.719162+00:00",
+    "last_success": "2026-12-29T09:00:46.848562+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
