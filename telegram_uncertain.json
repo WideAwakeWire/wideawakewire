@@ -103,5 +103,12 @@
     "recorded_at": "2026-12-29T14:17:32.259077+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "26a4b0f7eba1fae062e20802d92894cdb87b2edc00cde13110d917e5c148cd1a": {
+    "headline": "Venezuela Economic Update Monday Evening 12-28-2026",
+    "link": "https://dinaropinions.com/venezuela-economic-update-monday-evening-12-28-2026/",
+    "recorded_at": "2026-12-29T16:26:05.671411+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
