@@ -84,7 +84,7 @@ def send_message(message, opener=None, sleeper=time.sleep):
                 continue
             raise
         except (urllib.error.URLError, TimeoutError, socket.timeout) as error:
-            raise DeliveryUncertain("Telegram delivery is UNCERTAIN; do not auto-retry this story") from error
+            raise DeliveryUncertain(f"Telegram delivery is UNCERTAIN ({type(error).__name__}: {str(error)[:160]}); do not auto-retry this story") from error
     raise RuntimeError("Telegram rate limit persisted after one safe retry")
 
 def build_stories(news):
