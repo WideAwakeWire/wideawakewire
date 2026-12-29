@@ -611,13 +611,13 @@
     "pause_reason": "User-requested pause of non-priority rate-limited X account; retained in feeds.json"
   },
   "usa/X @realDonaldTrump": {
-    "consecutive_failures": 3,
-    "last_failure": "2026-12-28T01:00:35.666821+00:00",
+    "consecutive_failures": 4,
+    "last_failure": "2026-12-29T11:30:31.471652+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-29T01:00:35.666821+00:00",
+    "disabled_until": "2026-12-30T11:30:31.471652+00:00",
     "poll_interval_hours": 6,
-    "next_check_at": "2026-12-29T01:00:35.666821+00:00",
+    "next_check_at": "2026-12-30T11:30:31.471652+00:00",
     "polling_priority": 7,
     "polling_note": "User-approved priority X source; staggered 6-hour polling. Respect 429 Retry-After and exponential backoff.",
     "quarantine_reason": "RATE_LIMIT"
@@ -934,11 +934,11 @@
     "quarantine_reason": "RATE_LIMIT"
   },
   "rv/X @DinarUpdates": {
-    "consecutive_failures": 2,
-    "last_failure": "2026-12-28T14:30:33.394983+00:00",
+    "consecutive_failures": 3,
+    "last_failure": "2026-12-29T11:30:31.471652+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-29T02:30:33.394983+00:00",
+    "disabled_until": "2026-12-30T11:30:31.471652+00:00",
     "quarantine_reason": "RATE_LIMIT"
   },
   "disclosure/X @EBSAlertNetwork": {
