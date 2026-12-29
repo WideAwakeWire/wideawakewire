@@ -263,12 +263,27 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
     mark = (r"^[\W_]*(?:" + "|".join(re.escape(x) for x in required_labels) + r")\b[\s:：.,!！\-–—]*") if required_labels else ""
     notes = {}   # post number -> time of a note that holds only the sorting word
     if mine and required_labels and include_authored:
-        for b in get(url).split("tgme_widget_message_wrap")[1:]:
-            n, w = re.search(r'data-post="[^"]+/(\d+)"', b), re.search(r'<time[^>]*datetime="([^"]+)"', b)
-            m = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', b, re.S)
-            t = clean(m.group(1)) if m else ""
-            if n and w and re.match(mark, t, re.I) and not re.sub(mark, "", t, flags=re.I).strip():
-                notes[int(n.group(1))] = to_dt(w.group(1))
+        # Scan the same history window as the intake pass. A label-only post
+        # can be several Telegram preview pages behind the newest messages;
+        # collecting notes from page one alone silently drops those forwards.
+        note_url = url
+        for _ in range(max(1, pages)):
+            note_ids, note_oldest = [], None
+            for b in get(note_url).split("tgme_widget_message_wrap")[1:]:
+                n = re.search(r'data-post="[^"]+/(\\d+)"', b)
+                w = re.search(r'<time[^>]*datetime="([^"]+)"', b)
+                m = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', b, re.S)
+                if not (n and w):
+                    continue
+                note_ids.append(int(n.group(1)))
+                note_dt = to_dt(w.group(1))
+                note_oldest = note_dt if note_oldest is None or (note_dt and note_dt < note_oldest) else note_oldest
+                t = clean(m.group(1)) if m else ""
+                if re.match(mark, t, re.I) and not re.sub(mark, "", t, flags=re.I).strip():
+                    notes[int(n.group(1))] = note_dt
+            if not note_ids or (cutoff and note_oldest and note_oldest < cutoff):
+                break
+            note_url = f"https://t.me/s/{chan}?before={min(note_ids)}"
     for _ in range(max(1, pages)):
         ids, oldest = [], None
         for block in get(url).split("tgme_widget_message_wrap")[1:]:
@@ -283,9 +298,9 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             if mine and "━━━" in block and "Wide Awake Wire</i>" in block:
                 continue
             # The WAW channel is both a destination and a manual intake point.
-            # Only genuine third-party forwards are eligible for intake. This
-            # excludes agent-authored distribution posts even when they carry a
-            # section heading; those stories already exist in their website desk.
+            # Only explicitly labelled manual intake posts are eligible.
+            # Agent-authored WAW distribution copies are excluded by the
+            # signature check above; unlabelled posts are not imported.
             forwarded = bool(re.search(r"tgme_widget_message_forwarded_from", block))
             # A manual desk label is the authority for intake. Telegram's public
             # preview does not consistently expose forwarded_from metadata for
