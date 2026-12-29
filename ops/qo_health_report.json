@@ -1,6 +1,6 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-28T19:02:24.631379-05:00",
+  "timestamp_et": "2026-12-28T19:17:17.376763-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
@@ -20,7 +20,7 @@
     "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-29T00:00:32.442350+00:00",
+    "updated": "2026-12-29T00:15:25.163980+00:00",
     "age_seconds": 112,
     "max_age_seconds": 2700,
     "stale": false
@@ -214,6 +214,6 @@
       "disabled_until": "2026-12-29T02:30:33.394983+00:00"
     }
   ],
-  "duration_seconds": 1.6,
-  "commit": "814e6a5915c773d36547ce20a8c9c1706cb60800"
+  "duration_seconds": 1.1,
+  "commit": "7b5f09fc4417aa9f83de66feea403a4de86a3b03"
 }
