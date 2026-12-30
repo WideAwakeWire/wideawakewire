@@ -100,8 +100,8 @@
     "last_error": null
   },
   "rv/RVhighlights": {
-    "last_success": "2026-12-29T11:00:38.683551+00:00",
-    "last_item_count": 9,
+    "last_success": "2026-12-30T11:15:40.925744+00:00",
+    "last_item_count": 14,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -109,8 +109,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/DailyRvXrpMain": {
-    "last_success": "2026-12-29T11:00:38.683551+00:00",
-    "last_item_count": 272,
+    "last_success": "2026-12-30T11:15:40.925744+00:00",
+    "last_item_count": 262,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -118,8 +118,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/mikebara33": {
-    "last_success": "2026-12-29T11:00:38.683551+00:00",
-    "last_item_count": 3,
+    "last_success": "2026-12-30T11:15:40.925744+00:00",
+    "last_item_count": 5,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -127,8 +127,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/MelaniastasiaRomanov": {
-    "last_success": "2026-12-29T11:00:38.683551+00:00",
-    "last_item_count": 6,
+    "last_success": "2026-12-30T11:15:40.925744+00:00",
+    "last_item_count": 10,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -136,7 +136,7 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/bigdad1976": {
-    "last_success": "2026-12-29T11:00:38.683551+00:00",
+    "last_success": "2026-12-30T11:15:40.925744+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -145,7 +145,7 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/GESARA_Show_Intel": {
-    "last_success": "2026-12-29T11:00:38.683551+00:00",
+    "last_success": "2026-12-30T11:15:40.925744+00:00",
     "last_item_count": 17,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -154,7 +154,7 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/GESARAShow": {
-    "last_success": "2026-12-29T11:00:38.683551+00:00",
+    "last_success": "2026-12-30T11:15:40.925744+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -163,8 +163,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/ResetIntelligenceOfficial": {
-    "last_success": "2026-12-29T11:00:38.683551+00:00",
-    "last_item_count": 12,
+    "last_success": "2026-12-30T11:15:40.925744+00:00",
+    "last_item_count": 15,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -720,8 +720,8 @@
     "last_error": null
   },
   "disclosure/breaking911_911": {
-    "last_success": "2026-12-29T11:00:38.683551+00:00",
-    "last_item_count": 1,
+    "last_success": "2026-12-30T11:15:40.925744+00:00",
+    "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -830,11 +830,11 @@
   "disclosure/U.S. Department of Justice — Press Releases (Official)": {
     "last_success": "2026-12-29T19:00:35.350942+00:00",
     "last_item_count": 25,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-29T18:45:42.181675+00:00"
+    "last_error": "configured feed https://www.justice.gov/news/rss?type=press_release&m=1 failed (HTTPError: HTTP Error 401: Unauthorized); site fallback https://www.justice.gov/news/press-releases also failed (RuntimeError: no feed found for https://www.justice.gov/news/press-releases)",
+    "last_failure": "2026-12-30T11:15:40.925744+00:00"
   },
   "disclosure/FBI — National Press Releases (Official)": {
     "last_success": "2026-12-29T11:27:55.380717+00:00",
