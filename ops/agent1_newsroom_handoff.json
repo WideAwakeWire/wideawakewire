@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-29T22:32:02.107368-05:00",
+  "created_at_et": "2026-12-29T22:49:28.926368-05:00",
   "issue_count": 25,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -64,10 +64,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 51,
+      "consecutive_failures": 52,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-29T21:30:31.372552+00:00",
-      "disabled_until": "2026-12-30T03:30:31.372552+00:00"
+      "last_failure": "2026-12-30T03:45:25.738118+00:00",
+      "disabled_until": "2026-12-30T09:45:25.738118+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -112,10 +112,10 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 51,
+      "consecutive_failures": 52,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-29T21:30:31.372552+00:00",
-      "disabled_until": "2026-12-30T03:30:31.372552+00:00"
+      "last_failure": "2026-12-30T03:45:25.738118+00:00",
+      "disabled_until": "2026-12-30T09:45:25.738118+00:00"
     },
     {
       "source": "world/France 24",
@@ -144,10 +144,10 @@
     {
       "source": "wealth/CoinDesk",
       "status": "QUARANTINED",
-      "consecutive_failures": 25,
+      "consecutive_failures": 26,
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-29T03:30:42.668331+00:00",
-      "disabled_until": "2026-12-30T03:30:42.668331+00:00"
+      "last_failure": "2026-12-30T03:45:25.738118+00:00",
+      "disabled_until": "2026-12-31T03:45:25.738118+00:00"
     },
     {
       "source": "wealth/Coinbase Blog",
