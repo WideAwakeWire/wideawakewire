@@ -23,7 +23,7 @@ migrations_dir = "../migrations"
 
 [vars]
 WAW_RUNTIME_MODE = "shadow"
-WAW_LEDGER_IMPORT_MODE = "off"
+WAW_LEDGER_IMPORT_MODE = "enabled"
 WAW_TELEGRAM_PUBLISH_MODE = "off"
 
 [triggers]
