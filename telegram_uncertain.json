@@ -138,5 +138,12 @@
     "recorded_at": "2026-12-30T08:01:58.896854+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "221cf293b403e4262b0f7655f293c809d327619b48e68f3819ba354432fc6ce2": {
+    "headline": "Best Of Upstream: The $130 Leggings In Your Closet Could Be Packing Chemicals Linked To Infertility",
+    "link": "https://www.dailywire.com/news/best-of-upstream-the-130-leggings-in-your-closet-could-be-packing-chemicals-linked-to-infertility",
+    "recorded_at": "2026-12-30T11:17:16.639484+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
