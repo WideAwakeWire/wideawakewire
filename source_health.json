@@ -34,11 +34,11 @@
   "rv/Dinar Opinions": {
     "last_success": "2026-12-30T09:15:26.793061+00:00",
     "last_item_count": 10,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-30T09:00:49.680513+00:00"
+    "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+    "last_failure": "2026-12-30T09:45:26.956057+00:00"
   },
   "rv/Frank26 / KTFA": {
     "last_success": "2026-12-30T09:00:49.680513+00:00",
@@ -357,15 +357,15 @@
     "quarantine_reason": "RATE_LIMIT"
   },
   "rv/X @BatDudeUpdates": {
-    "consecutive_failures": 4,
-    "last_failure": "2026-12-29T09:45:25.388107+00:00",
+    "consecutive_failures": 5,
+    "last_failure": "2026-12-30T09:45:26.956057+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
     "last_success": "2026-12-26T00:45:39.016773+00:00",
     "last_item_count": 0,
-    "disabled_until": "2026-12-30T09:45:25.388107+00:00",
+    "disabled_until": "2026-12-31T09:45:26.956057+00:00",
     "poll_interval_hours": 6,
-    "next_check_at": "2026-12-30T09:45:25.388107+00:00",
+    "next_check_at": "2026-12-31T09:45:26.956057+00:00",
     "polling_priority": 2,
     "polling_note": "User-approved priority X source; staggered 6-hour polling. Respect 429 Retry-After and exponential backoff.",
     "quarantine_reason": "RATE_LIMIT"
@@ -513,11 +513,11 @@
     "last_error": null
   },
   "usa/Newsmax": {
-    "consecutive_failures": 52,
-    "last_failure": "2026-12-30T03:45:25.738118+00:00",
+    "consecutive_failures": 53,
+    "last_failure": "2026-12-30T09:45:26.956057+00:00",
     "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-30T09:45:25.738118+00:00",
+    "disabled_until": "2026-12-30T15:45:26.956057+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "usa/OANN": {
@@ -670,11 +670,11 @@
     "last_error": null
   },
   "world/Epoch Times World": {
-    "consecutive_failures": 52,
-    "last_failure": "2026-12-30T03:45:25.738118+00:00",
+    "consecutive_failures": 53,
+    "last_failure": "2026-12-30T09:45:26.956057+00:00",
     "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-30T09:45:25.738118+00:00",
+    "disabled_until": "2026-12-30T15:45:26.956057+00:00",
     "quarantine_reason": "REPEATED_FAILURE"
   },
   "world/BBC World": {
