@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T06:19:23.417170-05:00",
+  "timestamp_et": "2026-12-30T06:32:09.536954-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=108s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=98s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T11:17:35.355238+00:00",
-    "age_seconds": 108,
+    "updated": "2026-12-30T11:30:31.768099+00:00",
+    "age_seconds": 98,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -112,10 +112,10 @@
     {
       "source": "usa/X @realDonaldTrump",
       "status": "QUARANTINED",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-29T11:30:31.471652+00:00",
-      "disabled_until": "2026-12-30T11:30:31.471652+00:00"
+      "last_failure": "2026-12-30T11:30:31.768099+00:00",
+      "disabled_until": "2026-12-31T11:30:31.768099+00:00"
     },
     {
       "source": "world/Global Research",
@@ -216,10 +216,10 @@
     {
       "source": "rv/X @DinarUpdates",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-29T11:30:31.471652+00:00",
-      "disabled_until": "2026-12-30T11:30:31.471652+00:00"
+      "last_failure": "2026-12-30T11:30:31.768099+00:00",
+      "disabled_until": "2026-12-31T11:30:31.768099+00:00"
     },
     {
       "source": "disclosure/X @EBSAlertNetwork",
@@ -230,6 +230,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 1.18,
-  "commit": "b2b165e3039383ba64d117c88b66e4f36d924058"
+  "duration_seconds": 1.34,
+  "commit": "040b7d7a3966db4c9e7fbc6a734bcc1ce107a43c"
 }
