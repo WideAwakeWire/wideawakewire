@@ -33,6 +33,7 @@ function linkOf(block) {
   return decodeEntities(tag(block, ["link"]).trim());
 }
 function parseRss(xml, source, now) {
+  const config = source.config || JSON.parse(source.config_json || "{}");
   const chunks = [...xml.matchAll(/<(?:item|entry)\b[^>]*>[\s\S]*?<\/(?:item|entry)\s*>/gi)];
   const items = [];
   for (const match of chunks) {
@@ -41,15 +42,15 @@ function parseRss(xml, source, now) {
     const link = linkOf(block);
     const timestamp = Date.parse(tag(block, ["pubDate", "published", "updated", "date"]));
     if (!title || !link || !Number.isFinite(timestamp) || timestamp > now.getTime() + 300000) continue;
-    const summary = source.config.details === false ? "" : clean(tag(block, ["description", "summary", "encoded", "content"])).slice(0, 240);
+    const summary = config.details === false ? "" : clean(tag(block, ["description", "summary", "encoded", "content"])).slice(0, 240);
     const media = block.match(/<(?:enclosure|media:content|media:thumbnail)\b[^>]*\burl=["']([^"']+)["'][^>]*>/i);
     const image = block.match(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/i);
-    if ((source.config.title_match || []).length && !source.config.title_match.some(term=>title.toLowerCase().includes(String(term).toLowerCase()))) continue;
+    if ((config.title_match || []).length && !config.title_match.some(term=>title.toLowerCase().includes(String(term).toLowerCase()))) continue;
     items.push({
       title, source: source.source_name, link, time: new Date(timestamp).toISOString(),
-      kind: source.config.kind || "alt", summary,
+      kind: config.kind || "alt", summary,
       image: media ? decodeEntities(media[1]) : (image ? decodeEntities(image[1]) : ""),
-      media: null, tg: source.config.channel || ""
+      media: null, tg: config.channel || ""
     });
   }
   return items.sort((a, b) => b.time.localeCompare(a.time)).slice(0, MAX_ITEMS_PER_SOURCE);
