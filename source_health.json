@@ -627,8 +627,8 @@
     "quarantine_reason": "RATE_LIMIT"
   },
   "world/RT": {
-    "last_success": "2026-12-29T06:15:29.246232+00:00",
-    "last_item_count": 27,
+    "last_success": "2026-12-30T06:15:45.471105+00:00",
+    "last_item_count": 25,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
