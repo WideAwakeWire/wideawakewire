@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T13:47:38.688480-05:00",
+  "timestamp_et": "2026-12-30T13:52:25.696053-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=129s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=113s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 24",
-    "Source circuit breaker: 25 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
+    "Source circuit breaker: 26 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T18:45:29.206823+00:00",
-    "age_seconds": 129,
+    "updated": "2026-12-30T18:50:32.776086+00:00",
+    "age_seconds": 113,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -116,6 +116,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-30T11:30:31.768099+00:00",
       "disabled_until": "2026-12-31T11:30:31.768099+00:00"
+    },
+    {
+      "source": "world/RT",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.rt.com/rss/news/ failed: TimeoutError: The read operation timed out",
+      "last_failure": "2026-12-30T18:50:32.776086+00:00",
+      "disabled_until": null
     },
     {
       "source": "world/Global Research",
@@ -230,6 +238,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 1.41,
-  "commit": "62cfe06ae1735539791c2671925c5f5327e8987d"
+  "duration_seconds": 1.62,
+  "commit": "fb7587b02fe09a577e424c8644ca3c78d6fb9bec"
 }

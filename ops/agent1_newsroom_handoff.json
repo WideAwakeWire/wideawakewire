@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-30T12:47:20.441209-05:00",
-  "issue_count": 25,
+  "created_at_et": "2026-12-30T13:52:25.696053-05:00",
+  "issue_count": 26,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -100,6 +100,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-30T11:30:31.768099+00:00",
       "disabled_until": "2026-12-31T11:30:31.768099+00:00"
+    },
+    {
+      "source": "world/RT",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.rt.com/rss/news/ failed: TimeoutError: The read operation timed out",
+      "last_failure": "2026-12-30T18:50:32.776086+00:00",
+      "disabled_until": null
     },
     {
       "source": "world/Global Research",
