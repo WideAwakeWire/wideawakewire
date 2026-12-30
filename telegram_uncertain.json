@@ -131,5 +131,12 @@
     "recorded_at": "2026-12-30T03:31:47.070866+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "0e35dc6e2104c4aa119065e99be185ecfe33bb9de9fc627b03d5d9a58a6fdf52": {
+    "headline": "NYC Hospital Caught Offering Saudis 45% Off Organs As Americans Die Waiting",
+    "link": "https://www.zerohedge.com/markets/nyc-hospital-caught-offering-saudis-45-organs-americans-die-waiting",
+    "recorded_at": "2026-12-30T08:01:58.896854+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
