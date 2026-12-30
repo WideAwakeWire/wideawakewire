@@ -152,5 +152,12 @@
     "recorded_at": "2026-12-30T12:32:03.211102+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "a40729ace10f9baa477d9d2c676cdc4b17117a3fc65031b63f08f17694f3f7ba": {
+    "headline": "RON HART: My Annual Look Back At 2026 And Forward To 2027",
+    "link": "https://dailycaller.com/2026/12/30/ron-hart-2026-in-review-and-look-forward-to-2027-new-years-donald-trump-cuba-ilhan-omar-elon-musk",
+    "recorded_at": "2026-12-30T16:17:26.677930+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
