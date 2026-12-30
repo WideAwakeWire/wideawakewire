@@ -512,12 +512,13 @@ export async function runtimeNews(env) {
 }
 
 export async function runtimeStatus(env) {
-  const [counts, sources, items] = await Promise.all([
+  const [counts, sources, items, meta] = await Promise.all([
     env.DB.prepare("SELECT status,COUNT(*) AS count FROM source_state GROUP BY status").all(),
     env.DB.prepare("SELECT source_key,source_name,source_type,status,consecutive_failures,last_success_at,last_error,next_check_at FROM source_state ORDER BY section_id,source_name").all(),
-    env.DB.prepare("SELECT MAX(inserted_at) AS last_item_at,COUNT(*) AS item_count FROM news_items").first()
+    env.DB.prepare("SELECT MAX(inserted_at) AS last_item_at,COUNT(*) AS item_count FROM news_items").first(),
+    env.DB.prepare("SELECT key,value_json FROM runtime_meta WHERE key IN ('telegram_baseline_complete','telegram_import_offset')").all()
   ]);
   const sourceCounts = {};
   for (const row of counts.results || []) sourceCounts[row.status] = row.count;
-  return { checked_at: new Date().toISOString(), source_counts: sourceCounts, sources: sources.results || [], items: items || {} };
+  return { checked_at: new Date().toISOString(), source_counts: sourceCounts, sources: sources.results || [], items: items || {}, ledger_import: Object.fromEntries((meta.results || []).map(row => [row.key,row.value_json])) };
 }
