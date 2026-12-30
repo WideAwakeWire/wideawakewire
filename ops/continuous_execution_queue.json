@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_et": "2026-12-29T08:22:30-05:00",
+  "updated_at_et": "2026-12-30T08:12:44-05:00",
   "purpose": "Persistent WAW execution queue. Finish the defined upgrade before expanding scope; keep ongoing source discovery, reliability maintenance, growth and monetization as separate continuing workstreams.",
   "rules": [
     "Every Agent 1 and Agent 2 run reads this queue and advances only work within its ownership.",
@@ -47,14 +47,15 @@
       "owner": "Agent 2",
       "status": "in_progress",
       "last_known_evidence": "2026-12-28 08:17 ET: Update news run 52302690404 succeeded; its fetch, website publish, live-revision check, Telegram publish and delivery-state persistence steps all completed. QO run 52303004070 succeeded; post-repair live_health_verification remains DEGRADED due 25 Agent 1 source faults and 5 unresolved Telegram delivery holds. QO freshness was 104 seconds (limit 45 minutes). Pages deployment 52303049675 succeeded. Seven new Telegram stories were published with message IDs 7474–7480; five prior uncertain outcomes remain held to prevent duplicates. Agent 2 action 2026-12-29 08:51 ET: fixed Update news push validation trigger omission by adding telegram_publish.py and tests/test_telegram_publish.py; commit bb123a4626f35720c783735784d4a48fbb73d8b7. Triggered Update news run 52534738451, QO 52534738325, freshness watchdog 52534738434. All were queued at first check; test/live verification pending. UPG-03 remains in_progress until these runs and live freshness/delivery are verified.",
-      "next_action": "Continue measuring consecutive scheduled Update news runs, Pages deployments and QO live checks; verify the live updated timestamp and Telegram delivery ledger after each cycle. Keep UPG-03 open until freshness, deployment and delivery state remain verified across the monitoring window; route source faults to Agent 1 and do not retry uncertain Telegram sends.",
+      "next_action": "Measure scheduled Update news events only (exclude manual dispatches) across the next observation window; verify live news timestamp and Telegram ledger after each. Keep UPG-03 open until a sustained run of scheduled cycles and delivery evidence is verified. Agent 1 must close the 25-source handoff; do not retry UNCERTAIN Telegram sends.",
       "completion_evidence": [
         "Run-history measurements",
         "Verified live freshness",
         "Telegram deduplication/delivery evidence",
         "No hidden failed workflow steps"
       ],
-      "scope": "defined_upgrade"
+      "scope": "defined_upgrade",
+      "last_run_evidence": "2026-12-30 08:12 ET Agent 2 verification: QO Repairman run 52755448361 completed; authoritative live_health_verification DEGRADED, 25 Agent 1 source faults, Agent 1 handoff OPEN (25), Telegram delivery uncertainty holds 22; live news age 102s (<2700s), homepage/PWA/RV/RSS/sitemap and data/JS checks PASS. Update news run 52754257265 (scheduled) and 52755137096 (manual) completed with all steps PASS; Pages deployment 52755490146 succeeded. Two earlier Update news failures 52750290060 and 52738431059 were inspected: collector and website publish ran; Telegram publisher raised on URLError connection reset for a story, recorded UNCERTAIN, then delivery state persisted successfully; no resend attempted. This is a transport uncertainty, not a script/test defect; duplicate-safety hold retained. Recent scheduled run timestamps show schedule events at 10:24:11Z, 11:16:47Z, 11:57:55Z, 12:54:45Z; gaps exceed 15 minutes and many 15-minute runs in this list are workflow_dispatch, so continuous 15-minute schedule reliability is NOT VERIFIED. Next: continue scheduled-only sampling; Agent 1 owns 25 source faults; no automatic Telegram resend."
     },
     {
       "id": "OPS-01",
