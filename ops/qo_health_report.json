@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T10:41:49.212727-05:00",
+  "timestamp_et": "2026-12-30T10:49:26.636082-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=676s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=239s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T15:30:33.247010+00:00",
-    "age_seconds": 676,
+    "updated": "2026-12-30T15:45:27.445920+00:00",
+    "age_seconds": 239,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -80,10 +80,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-30T09:45:26.956057+00:00",
-      "disabled_until": "2026-12-30T15:45:26.956057+00:00"
+      "last_failure": "2026-12-30T15:45:27.445920+00:00",
+      "disabled_until": "2026-12-30T21:45:27.445920+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -120,10 +120,10 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 53,
+      "consecutive_failures": 54,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-30T09:45:26.956057+00:00",
-      "disabled_until": "2026-12-30T15:45:26.956057+00:00"
+      "last_failure": "2026-12-30T15:45:27.445920+00:00",
+      "disabled_until": "2026-12-30T21:45:27.445920+00:00"
     },
     {
       "source": "investigations/National Security Archive",
@@ -214,6 +214,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 1.41,
-  "commit": "f9f9174761bedbba385bb0a6848dddef507c76cc"
+  "duration_seconds": 0.9,
+  "commit": "704027d15daa811bc26007265350c8276c27f1aa"
 }
