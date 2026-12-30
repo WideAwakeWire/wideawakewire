@@ -34,11 +34,11 @@
   "rv/Dinar Opinions": {
     "last_success": "2026-12-30T02:26:12.649916+00:00",
     "last_item_count": 10,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-30T02:15:51.791270+00:00"
+    "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+    "last_failure": "2026-12-30T03:15:39.516996+00:00"
   },
   "rv/Frank26 / KTFA": {
     "last_success": "2026-12-29T09:00:46.848562+00:00",
