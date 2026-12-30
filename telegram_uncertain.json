@@ -166,5 +166,12 @@
     "recorded_at": "2026-12-30T17:09:16.959765+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "d0de634ecf9e373ec582a5e905cf209b9062b82caa56fe3e1bf48615a5a6b842": {
+    "headline": "‘Symbolic Opposition’: Democrats Plan Vote on Cuba War Powers Resolution They Expect Trump To Veto",
+    "link": "https://news.antiwar.com/2026/12/30/symbolic-opposition-democrats-plan-vote-on-cuba-war-powers-resolution-they-expect-trump-to-veto/?utm_source=rss&utm_medium=rss&utm_campaign=symbolic-opposition-democrats-plan-vote-on-cuba-war-powers-resolution-they-expect-trump-to-veto",
+    "recorded_at": "2026-12-30T19:02:13.226726+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
