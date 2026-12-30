@@ -159,5 +159,12 @@
     "recorded_at": "2026-12-30T16:17:26.677930+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "8a8e3452fb624fc2e30c6e5a229d1547b9023b7b9f79edde7597e786883d1eac": {
+    "headline": "Arizona’s Top Election Official Just Took a Second Job at His Own Lawyers’ Firm",
+    "link": "https://www.thegatewaypundit.com/2026/12/arizonas-top-election-official-just-took-second-job/",
+    "recorded_at": "2026-12-30T17:09:16.959765+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
