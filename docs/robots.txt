@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wideawakewire.github.io/wideawakewire/sitemap.xml
+Sitemap: https://waw-central.ckris-mobile.workers.dev/sitemap.xml

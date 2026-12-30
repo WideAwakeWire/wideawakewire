@@ -1,0 +1,30 @@
+name = "waw-central"
+main = "src/index.js"
+compatibility_date = "2026-12-30"
+workers_dev = true
+account_id = "8089260eaf4e6048e44c815daafb42b9"
+
+[assets]
+directory = "../../docs"
+binding = "ASSETS"
+run_worker_first = [
+  "/api/*", "/central", "/central/*",
+  "/news.json", "/rss.xml", "/rv.xml", "/usa.xml", "/world.xml", "/wealth.xml",
+  "/disclosure.xml", "/investigations.xml", "/sitemap.xml",
+  "/rv", "/rv/*", "/usa", "/usa/*", "/world", "/world/*", "/wealth", "/wealth/*",
+  "/disclosure", "/disclosure/*", "/investigations", "/investigations/*"
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "waw-central-runtime"
+database_id = "00e2ed2f-7ae7-41c0-9531-a27f61980bb5"
+migrations_dir = "../migrations"
+
+[vars]
+WAW_RUNTIME_MODE = "shadow"
+WAW_LEDGER_IMPORT_MODE = "enabled"
+WAW_TELEGRAM_PUBLISH_MODE = "off"
+
+[triggers]
+crons = ["* * * * *"]
