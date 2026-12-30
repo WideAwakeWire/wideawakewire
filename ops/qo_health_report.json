@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T12:22:23.812093-05:00",
+  "timestamp_et": "2026-12-30T12:32:57.278847-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=107s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=129s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 24",
-    "Source circuit breaker: 24 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
+    "Source circuit breaker: 26 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T17:20:36.770949+00:00",
-    "age_seconds": 107,
+    "updated": "2026-12-30T17:30:47.733653+00:00",
+    "age_seconds": 129,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,6 +29,14 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
+    {
+      "source": "rv/Dinar Opinions",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "last_failure": "2026-12-30T17:30:47.733653+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -116,6 +124,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-30T11:30:31.768099+00:00",
       "disabled_until": "2026-12-31T11:30:31.768099+00:00"
+    },
+    {
+      "source": "world/Global Research",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.globalresearch.ca/feed failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2026-12-30T17:30:47.733653+00:00",
+      "disabled_until": "2026-12-31T17:30:47.733653+00:00"
     },
     {
       "source": "world/Epoch Times World",
@@ -222,6 +238,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 0.78,
-  "commit": "dfd04a8c991aa4f201ebd35a5253c7d664f9793c"
+  "duration_seconds": 0.4,
+  "commit": "3d03afad6dc1aac1c0134ef33184d330079c8f37"
 }
