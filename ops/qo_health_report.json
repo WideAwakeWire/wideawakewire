@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T07:02:23.613472-05:00",
+  "timestamp_et": "2026-12-30T07:17:22.018739-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=107s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=111s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T12:00:36.987031+00:00",
-    "age_seconds": 107,
+    "updated": "2026-12-30T12:15:30.977922+00:00",
+    "age_seconds": 111,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -96,10 +96,10 @@
     {
       "source": "usa/X @mattwalsh",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-29T12:15:27.518349+00:00",
-      "disabled_until": "2026-12-30T12:15:27.518349+00:00"
+      "last_failure": "2026-12-30T12:15:30.977922+00:00",
+      "disabled_until": "2026-12-31T12:15:30.977922+00:00"
     },
     {
       "source": "usa/X @megynkelly",
@@ -231,5 +231,5 @@
     }
   ],
   "duration_seconds": 1.43,
-  "commit": "814bfd0a9c66d9fcf90df4f57a1708c52e86e84a"
+  "commit": "ebe06cd5525d65a2538771c8cf224e3ebf6d6d83"
 }
