@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T12:09:49.805419-05:00",
+  "timestamp_et": "2026-12-30T12:17:34.658129-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=147s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=127s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 24",
-    "Source circuit breaker: 23 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
+    "Source circuit breaker: 24 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T17:07:22.577057+00:00",
-    "age_seconds": 147,
+    "updated": "2026-12-30T17:15:27.898250+00:00",
+    "age_seconds": 127,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -126,6 +126,14 @@
       "disabled_until": "2026-12-30T21:45:27.445920+00:00"
     },
     {
+      "source": "world/France 24",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2026-12-30T17:15:27.898250+00:00",
+      "disabled_until": "2026-12-31T17:15:27.898250+00:00"
+    },
+    {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
       "consecutive_failures": 43,
@@ -214,6 +222,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 1.13,
-  "commit": "98fa4fb695e0930c87fbbe059ccc87ab53bf8dd1"
+  "duration_seconds": 1.58,
+  "commit": "c894950621aea938138c4f12395f9ee8930f0891"
 }
