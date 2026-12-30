@@ -145,5 +145,12 @@
     "recorded_at": "2026-12-30T11:17:16.639484+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "6a90fec215417ea2c3c1bf230a372ba405355af40e1f761f5708b8af25c6a339": {
+    "headline": "‘Still in shock’: Havana reels from unprovoked US attack (VIDEO)",
+    "link": "https://rt-english.com/news/650820-cuba-us-strikes-shock/?utm_source=rss&utm_medium=rss&utm_campaign=RSS",
+    "recorded_at": "2026-12-30T12:32:03.211102+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
