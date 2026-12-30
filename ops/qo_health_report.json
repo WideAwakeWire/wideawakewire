@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-29T22:17:45.217462-05:00",
+  "timestamp_et": "2026-12-29T22:27:29.338031-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=126s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=113s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T03:15:39.516996+00:00",
-    "age_seconds": 126,
+    "updated": "2026-12-30T03:25:35.839732+00:00",
+    "age_seconds": 113,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -32,9 +32,9 @@
     {
       "source": "rv/Dinar Opinions",
       "status": "FAILING",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-30T03:15:39.516996+00:00",
+      "last_failure": "2026-12-30T03:25:35.839732+00:00",
       "disabled_until": null
     },
     {
@@ -238,6 +238,6 @@
       "disabled_until": "2026-12-30T06:45:23.227541+00:00"
     }
   ],
-  "duration_seconds": 1.51,
-  "commit": "7b0ac1df9b3278c6f5e0e23a68f9182feac07fbc"
+  "duration_seconds": 0.84,
+  "commit": "cbafa7ed52684047593024a4ca514ff7ef7986c3"
 }
