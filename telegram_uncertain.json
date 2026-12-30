@@ -124,5 +124,12 @@
     "recorded_at": "2026-12-29T20:32:03.393317+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "707c782f50e184ab4196c28392da0d597b920939427899d40eb499cf9c0ecbd0": {
+    "headline": "https://x.com/Kentuckygirl1/status/2137731076709552475?5F=w54T9rqzeommM4y6LEo&s=20",
+    "link": "https://t.me/DailyRvXrpMain/58772",
+    "recorded_at": "2026-12-30T03:31:47.070866+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
