@@ -223,7 +223,7 @@ if ("serviceWorker" in navigator) {
  });
 }
 pickUI();
-$("#refresh").onclick=()=>location.reload();tick();setInterval(tick,1000);setInterval(load,15*60*1000);load();
+$("#refresh").onclick=()=>load();tick();setInterval(tick,1000);setInterval(load,15*60*1000);load();
 
 document.addEventListener("click",async e=>{const b=e.target.closest(".share-btn");if(!b)return;const url="https://wideawakewire.github.io/wideawakewire/?section="+encodeURIComponent(b.dataset.shareSection);const title=b.dataset.shareTitle||"Wide Awake Wire";try{if(navigator.share){await navigator.share({title,text:title+" — Wide Awake Wire",url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);const old=b.textContent;b.textContent="✓ Link copied";setTimeout(()=>b.textContent=old,2200);}else{window.prompt("Copy this Wide Awake Wire link:",url);}}catch(err){if(err.name!=="AbortError")console.warn("Share failed",err);}});
 document.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const box=b.nextElementSibling,v=b.dataset.v,t=b.dataset.t;
