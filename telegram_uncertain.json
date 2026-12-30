@@ -180,5 +180,12 @@
     "recorded_at": "2026-12-30T19:31:59.227116+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "278cb5df8ac26c268351d418747492d891623f5493ca5a51bc6f133db478f5c0": {
+    "headline": "NYC Locals Hope One-Man Crime Spree with Nearly 100 Arrests Finally Gets Serious Jail Time",
+    "link": "https://www.breitbart.com/crime/2026/12/30/nyc-locals-hope-one-man-crime-spree-with-nearly-100-arrests-finally-gets-serious-jail-time/",
+    "recorded_at": "2026-12-30T21:16:54.538321+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
