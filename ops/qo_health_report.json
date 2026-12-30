@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T14:47:44.281871-05:00",
+  "timestamp_et": "2026-12-30T15:02:22.544831-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=139s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=111s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 26",
-    "Source circuit breaker: 26 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
+    "Source circuit breaker: 25 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T19:45:25.764182+00:00",
-    "age_seconds": 139,
+    "updated": "2026-12-30T20:00:31.883819+00:00",
+    "age_seconds": 111,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -116,14 +116,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-30T11:30:31.768099+00:00",
       "disabled_until": "2026-12-31T11:30:31.768099+00:00"
-    },
-    {
-      "source": "world/RT",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.rt.com/rss/news/ failed: TimeoutError: The read operation timed out",
-      "last_failure": "2026-12-30T19:45:25.764182+00:00",
-      "disabled_until": null
     },
     {
       "source": "world/Global Research",
@@ -238,6 +230,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 1.61,
-  "commit": "d76438ea38ee8e41dfc9f4e3c9b6ae205c5806ad"
+  "duration_seconds": 0.94,
+  "commit": "25a764d021ff86250036e750d11d831004db5301"
 }
