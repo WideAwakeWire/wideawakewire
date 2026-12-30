@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T08:32:50.704653-05:00",
+  "timestamp_et": "2026-12-30T08:47:12.272216-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=136s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=109s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 22",
-    "Source circuit breaker: 26 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
+    "Source circuit breaker: 25 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T13:30:35.225335+00:00",
-    "age_seconds": 136,
+    "updated": "2026-12-30T13:45:23.594563+00:00",
+    "age_seconds": 109,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -116,14 +116,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-30T11:30:31.768099+00:00",
       "disabled_until": "2026-12-31T11:30:31.768099+00:00"
-    },
-    {
-      "source": "world/RT",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.rt.com/rss/news/ failed: URLError: <urlopen error timed out>",
-      "last_failure": "2026-12-30T13:30:35.225335+00:00",
-      "disabled_until": null
     },
     {
       "source": "world/Global Research",
@@ -238,6 +230,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 2.19,
-  "commit": "371e88dd1467122fad2befef06c684f5b833f10f"
+  "duration_seconds": 1.45,
+  "commit": "c3f163d8077a5320fc3792570f7e1fb2229fa884"
 }
