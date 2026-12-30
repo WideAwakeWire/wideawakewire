@@ -173,5 +173,12 @@
     "recorded_at": "2026-12-30T19:02:13.226726+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "ee80d7e667791c4f66a3210f536e0f70adbfef2979fb220a2ebf152848cd9838": {
+    "headline": "Meta AI Chief Alexandr Wang Caught on Tape Calling Humans 'Retards,' Predicting End Of Capitalism",
+    "link": "https://www.breitbart.com/tech/2026/12/30/meta-ai-chief-alexandr-wang-caught-on-tape-calling-humans-retards-predicting-end-of-capitalism/",
+    "recorded_at": "2026-12-30T19:31:59.227116+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
