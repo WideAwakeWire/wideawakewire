@@ -1,0 +1,74 @@
+name: Deploy WAW website to Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/deploy-cloudflare.yml"
+      - "cloudflare/schema.sql"
+      - "cloudflare/migrations/**"
+      - "cloudflare/waw-central/**"
+      - "docs/index.html"
+      - "docs/about/**"
+      - "docs/advertise/**"
+      - "docs/contact/**"
+      - "docs/privacy/**"
+      - "docs/manifest.webmanifest"
+      - "docs/sw.js"
+      - "docs/robots.txt"
+      - "docs/*icon*.png"
+  workflow_dispatch:
+
+concurrency:
+  group: waw-cloudflare-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Check for the Cloudflare deployment token
+        id: token
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Cloudflare deploy skipped. Add the CLOUDFLARE_API_TOKEN repository secret after creating a scoped Cloudflare token."
+          fi
+
+      - name: Apply D1 schema migrations
+        if: steps.token.outputs.available == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.172.1 d1 migrations apply DB --remote --force --config cloudflare/waw-central/wrangler.toml
+
+      - name: Deploy Worker and static assets
+        if: steps.token.outputs.available == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.172.1 deploy --config cloudflare/waw-central/wrangler.toml
+
+      - name: Verify production routes
+        if: steps.token.outputs.available == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://waw-central.ckris-mobile.workers.dev"
+          curl --fail --silent --show-error "$base/" | grep -q "Wide Awake Wire"
+          curl --fail --silent --show-error "$base/news.json" | python -c 'import json,sys; assert isinstance(json.load(sys.stdin), dict)'
+          curl --fail --silent --show-error "$base/central" | grep -q "WIDE AWAKE WIRE"
+          curl --fail --silent --show-error "$base/api/status" | python -c 'import json,sys; d=json.load(sys.stdin); assert "website" in d and "operations" in d'
+          curl --fail --silent --show-error "$base/api/runtime/status" | python -c 'import json,sys; d=json.load(sys.stdin); assert "source_counts" in d and "items" in d'
+          curl --fail --silent --show-error "$base/api/runtime/news.json" | python -c 'import json,sys; d=json.load(sys.stdin); assert "sections" in d'

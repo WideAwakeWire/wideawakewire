@@ -808,7 +808,7 @@ def publish_rss(payload):
     """Write RSS feeds and crawlable department pages from the current headlines."""
     from xml.etree.ElementTree import Element, SubElement, ElementTree, register_namespace
     from email.utils import format_datetime
-    base = "https://wideawakewire.github.io/wideawakewire/"
+    base = "https://waw-central.ckris-mobile.workers.dev/"
     os.makedirs("docs", exist_ok=True)
     enabled = [s for s in payload["sections"] if s.get("enabled")]
 
