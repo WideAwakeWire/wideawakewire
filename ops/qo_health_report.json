@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T10:17:20.652385-05:00",
+  "timestamp_et": "2026-12-30T10:32:42.080609-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=115s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=129s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 22",
-    "Source circuit breaker: 24 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
+    "Source circuit breaker: 23 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-30T15:15:26.002506+00:00",
-    "age_seconds": 115,
+    "updated": "2026-12-30T15:30:33.247010+00:00",
+    "age_seconds": 129,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -126,14 +126,6 @@
       "disabled_until": "2026-12-30T15:45:26.956057+00:00"
     },
     {
-      "source": "world/France 24",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-29T15:15:28.115323+00:00",
-      "disabled_until": "2026-12-30T15:15:28.115323+00:00"
-    },
-    {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
       "consecutive_failures": 43,
@@ -222,6 +214,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 1.38,
-  "commit": "b4307faea4999cb99667e3f7e93c8b4511d6134d"
+  "duration_seconds": 0.89,
+  "commit": "638af2fefd122981bdd86376912031aa8f83267c"
 }
