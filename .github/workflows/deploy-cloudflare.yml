@@ -60,6 +60,21 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx --yes wrangler@4.172.1 deploy --config cloudflare/waw-central/wrangler.toml
 
+      - name: Store Telegram credentials in Worker secrets
+        if: steps.token.outputs.available == 'true'
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ]; then
+            printf '%s' "$TELEGRAM_BOT_TOKEN" | npx --yes wrangler@4.172.1 secret put TELEGRAM_BOT_TOKEN --config cloudflare/waw-central/wrangler.toml
+            printf '%s' "$TELEGRAM_CHAT_ID" | npx --yes wrangler@4.172.1 secret put TELEGRAM_CHAT_ID --config cloudflare/waw-central/wrangler.toml
+          else
+            echo "::notice::Telegram Worker secrets were not set because one or both GitHub secrets are missing."
+          fi
+
       - name: Verify production routes
         if: steps.token.outputs.available == 'true'
         shell: bash
