@@ -100,8 +100,8 @@
     "last_error": null
   },
   "rv/RVhighlights": {
-    "last_success": "2026-12-30T11:15:40.925744+00:00",
-    "last_item_count": 14,
+    "last_success": "2026-12-31T11:30:28.497015+00:00",
+    "last_item_count": 18,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -109,8 +109,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/DailyRvXrpMain": {
-    "last_success": "2026-12-30T11:15:40.925744+00:00",
-    "last_item_count": 262,
+    "last_success": "2026-12-31T11:30:28.497015+00:00",
+    "last_item_count": 271,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -118,8 +118,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/mikebara33": {
-    "last_success": "2026-12-30T11:15:40.925744+00:00",
-    "last_item_count": 5,
+    "last_success": "2026-12-31T11:30:28.497015+00:00",
+    "last_item_count": 6,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -127,8 +127,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/MelaniastasiaRomanov": {
-    "last_success": "2026-12-30T11:15:40.925744+00:00",
-    "last_item_count": 10,
+    "last_success": "2026-12-31T11:30:28.497015+00:00",
+    "last_item_count": 15,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -136,7 +136,7 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/bigdad1976": {
-    "last_success": "2026-12-30T11:15:40.925744+00:00",
+    "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -145,8 +145,8 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/GESARA_Show_Intel": {
-    "last_success": "2026-12-30T11:15:40.925744+00:00",
-    "last_item_count": 17,
+    "last_success": "2026-12-31T11:30:28.497015+00:00",
+    "last_item_count": 27,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
@@ -154,7 +154,7 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/GESARAShow": {
-    "last_success": "2026-12-30T11:15:40.925744+00:00",
+    "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 0,
     "consecutive_failures": 0,
     "status": "HEALTHY",
@@ -163,7 +163,7 @@
     "last_failure": "2026-12-27T06:53:33.742836+00:00"
   },
   "rv/ResetIntelligenceOfficial": {
-    "last_success": "2026-12-30T11:15:40.925744+00:00",
+    "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 15,
     "consecutive_failures": 0,
     "status": "HEALTHY",
