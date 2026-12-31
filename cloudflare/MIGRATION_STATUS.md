@@ -1,44 +1,39 @@
 # Cloudflare migration status
 
-## Target
-
-Move the WAW website runtime to the free Cloudflare account at `waw-central.ckris-mobile.workers.dev`, keeping GitHub as the source repository and avoiding paid services.
-
 ## Current deployment
 
-- The Worker and static site are deployed at the selected `workers.dev` hostname.
+- The Worker and static site are deployed at `waw-central.ckris-mobile.workers.dev`.
 - The free D1 database `waw-central-runtime` is bound to the Worker and its schema migrations are applied.
-- Worker routes, health endpoints, and the D1-backed runtime news endpoint have passed deployment route checks.
-- A one-minute Cron trigger is collecting RSS, Telegram previews, X syndication, and the configured archive source in shadow mode.
-- Telegram sent/uncertain/discarded ledger import is running in resumable chunks. Telegram delivery is off until the import baseline is complete and reviewed.
-- The Cloudflare API token is stored as a GitHub Actions secret and is not stored in this repository.
-- No custom domain is configured; the free `workers.dev` address is the live target.
+- Worker route checks passed after deployment.
+- A one-minute Cron trigger collects RSS, Telegram public previews, X syndication, and the configured archive source.
+- The Telegram sent/uncertain/discarded ledger import completed. The runtime status reported `telegram_baseline_complete=true` and import offset `6000`.
+- Telegram delivery remains off in the Cloudflare Worker while its publishing path is reviewed.
+- No custom domain is configured; the free `workers.dev` hostname is the live target.
 
 ## Public feed cutover
 
-The public site still serves its canonical `/news.json`, RSS/XML feeds, department pages, and sitemap from GitHub-generated assets proxied through the Worker. The Worker branch now includes a gated D1-backed handler for `/news.json`, `/rss.xml`, and the department XML feeds. Its default `WAW_PUBLIC_FEED_MODE` is `shadow`, so the current public routes remain unchanged until D1 content parity is checked. Department pages and their assets continue to use the static site bundle; those pages can consume the D1 feed after the gate is enabled.
+The Cloudflare Worker now serves canonical `/news.json`, `/rss.xml`, and the department RSS/XML feeds from D1. Before the cutover, the runtime and public feed summaries had the same 10 sections and similar coverage (389 D1 groups and 394 current public groups); the newest timestamps aligned across sections. Public feed mode is enabled for these Worker routes.
 
-Before enabling the public feed gate, confirm that the Telegram ledger import has completed, compare the D1-backed output with the current public feed, and check RSS validity and section coverage. The sitemap and historical department-page files remain static assets.
+The home page and department pages remain static site assets served by the Worker. They consume the canonical `/news.json` feed. The sitemap and historical department-page files remain static assets.
 
 ## Remaining work
 
-1. Complete and verify the D1 Telegram ledger import.
-2. Compare D1 news content, section coverage, retention, summaries, source links, and grouping against the current public feed.
-3. Verify the D1-backed JSON and RSS/XML routes, then enable `WAW_PUBLIC_FEED_MODE` when parity is acceptable.
-4. Port the freshness watchdog and bounded repair workflows to Cloudflare scheduled services, with recovery behavior verified.
-5. Verify mobile/PWA behavior, sitemap coverage, route caching, and update cadence on the live Worker.
-6. Keep GitHub as the source repository and CI system. Retire the old scheduled runtime only after Cloudflare has passed the verification period.
+1. Verify the live JSON, aggregate RSS, department RSS, mobile/PWA behavior, sitemap, caching, and update cadence after the cutover.
+2. Continue checking source health and the D1 feed for collection gaps and inaccessible upstream sources.
+3. Port freshness recovery and bounded repair workflows to Cloudflare scheduled services, then verify their recovery behavior.
+4. Review Telegram publishing parity and delivery safety before enabling Cloudflare sends.
+5. Keep GitHub as the source repository and CI system. Retire the existing GitHub scheduled runtime only after Cloudflare collection, recovery, and publishing have passed a verification period.
 
 ## Existing runtime inventory
 
 - `fetch_news.py` collects configured sources using Python concurrency and optional `yt-dlp` subprocess work.
 - `source_health.py` maintains source health and cooldown state.
 - `telegram_publish.py` publishes generated news and maintains delivery ledgers.
-- `.github/workflows/update.yml` currently runs the existing collection and Telegram publishing pipeline.
+- `.github/workflows/update.yml` still runs the existing collection and Telegram publishing pipeline.
 - `.github/workflows/freshness-watchdog.yml` checks freshness and dispatches recovery.
 - `.github/workflows/qo-repairman.yml` runs health checks, bounded repairs, and writes repair history.
 
-The Worker collector provides a Worker-compatible path for RSS, Telegram public previews, X syndication, and the configured archive source. Full Python collector parity, including subprocess-based media work, is not yet complete.
+The Worker collector provides the Cloudflare path for RSS, Telegram public previews, X syndication, and the configured archive source. Full Python collector parity, including subprocess-based media work, is not yet complete.
 
 ## Access and cost boundaries
 
