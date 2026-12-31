@@ -1,5 +1,5 @@
 {
-  "generated_at_et": "2026-12-27T08:51:41-05:00",
+  "generated_at_et": "2026-12-31T08:11:30-05:00",
   "role": "Agent D — Disclosure Source Discovery & Intake",
   "provenance_legend": {
     "user_provided": "Supplied by user or prior project instruction",
@@ -368,6 +368,52 @@
       "commit": null,
       "deployment": "No Disclosure code/data changes in this run; no new deployment claim.",
       "next_action": "Inspect the exact public Telegram source messages 8089 and 7610, validate whether each is a disclosure item and whether the generic audio placeholder should be excluded; test DOJ/FBI/NARA RSS from the collector run and verify new primary records route into Disclosure."
+    },
+    {
+      "run_at_et": "2026-12-31T08:11:30-05:00",
+      "detected": "feeds.json Disclosure section had feeds:[] and telegram_only:true; commit ecfe8a63d19fa4137eb96f970a80917c70d171f5 removed existing official DOJ/FBI/NARA/GAO sources and the House Oversight summary.",
+      "root_cause": "A Telegram-only runtime/config change excluded all external Disclosure feeds and manual summaries. source_health.json retained stale historical success entries, which did not mean the sources were still configured.",
+      "change_made": "Restored eight official feed entries from known-good feeds.json revision dc3539f647b868481f16fdacb7e672401ef8a3a9, removed telegram_only, restored EBSAlertNetwork X source record, and restored the previously inspected House Oversight committee release summary. WAW Telegram intake remains unchanged.",
+      "commits": [
+        "e75eed204401d39887ae68dfe01ca6bf8178d87e",
+        "b0ee33a29757680b1627ecb0ce7b6b9af7009a23"
+      ],
+      "restored_existing_sources": [
+        "https://www.justice.gov/news/rss?type=press_release&m=1",
+        "https://www.fbi.gov/feeds/national-press-releases/rss.xml",
+        "https://www.archives.gov/news/rss.php",
+        "https://www.fbi.gov/feeds/fbi-top-stories/rss.xml",
+        "https://www.fbi.gov/news/rss.xml",
+        "https://www.fbi.gov/feeds/congressional-testimony/rss.xml",
+        "https://www.gao.gov/rss/reports.xml",
+        "https://www.gao.gov/rss/press.xml"
+      ],
+      "restored_manual_item": "https://oversight.house.gov/release/house-oversight-and-science-committees-release-investigative-findings-on-politicization-of-national-academies-climate-reports/",
+      "candidates": [
+        {
+          "name": "GovInfo Congressional Hearings RSS",
+          "url": "https://www.govinfo.gov/rss/chrg.xml",
+          "status": "candidate — official feed link confirmed on GovInfo RSS index; endpoint fetch failed in web inspection; not registered"
+        },
+        {
+          "name": "GovInfo Congressional Reports RSS",
+          "url": "https://www.govinfo.gov/rss/crpt.xml",
+          "status": "candidate — official feed link confirmed on GovInfo RSS index; endpoint fetch failed in web inspection; not registered"
+        },
+        {
+          "name": "GovInfo Federal Register RSS",
+          "url": "https://www.govinfo.gov/rss/fr.xml",
+          "status": "candidate — official feed link confirmed on GovInfo RSS index; endpoint fetch failed in web inspection; not registered"
+        }
+      ],
+      "validation": "feeds.json now contains 8 official Disclosure feeds and EBSAlertNetwork; my_summaries.json contains the restored House Oversight item. GitHub Update news run 52970477848 was in_progress and Pages run 52970483131 pending at last check. Live Disclosure XML/page not yet confirmed.",
+      "new_sources_registered": 0,
+      "new_disclosure_records_ingested": 0,
+      "blockers": [
+        "Collector run and live Pages publication still pending; no successful fetch evidence for the restored feeds in this run yet.",
+        "Web inspection could not open the three GovInfo feed endpoints; do not add until endpoint fetch/format and collector ingestion are verified."
+      ],
+      "next_action": "Inspect Update news run 52970477848 and resulting source_health.json/docs/disclosure.xml; verify eight sources are fetched and the House Oversight record plus new official items appear in Disclosure. Confirm Pages deployment and live Disclosure page."
     }
   ],
   "updated_at_et": "2026-12-29T08:22:00-05:00"
