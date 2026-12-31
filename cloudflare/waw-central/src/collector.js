@@ -108,13 +108,21 @@ async function syncSources(env, configText, config, now) {
   const hash = await sha256(configText);
   const previous = await env.DB.prepare("SELECT value_json FROM runtime_meta WHERE key='feed_config_hash'").first();
   if (previous && previous.value_json === JSON.stringify(hash)) return;
-  const rows = sourceDescriptors(config).map(source => env.DB.prepare(
+  const sourceList = sourceDescriptors(config);
+  const rows = sourceList.map(source => env.DB.prepare(
     "INSERT INTO source_state(source_key,section_id,source_name,source_type,source_url,config_json,status,updated_at) VALUES(?,?,?,?,?,?,?,?) " +
     "ON CONFLICT(source_key) DO UPDATE SET section_id=excluded.section_id,source_name=excluded.source_name,source_type=excluded.source_type,source_url=excluded.source_url,config_json=excluded.config_json,status=CASE WHEN excluded.status='PAUSED' THEN 'PAUSED' WHEN source_state.status='PAUSED' THEN 'HEALTHY' ELSE source_state.status END,updated_at=excluded.updated_at"
   ).bind(source.source_key, source.section_id, source.source_name, source.source_type, source.source_url,
     JSON.stringify({ ...source.config, enabled: source.enabled, poll_minutes: source.poll_minutes }),
     source.enabled ? "HEALTHY" : "PAUSED", now));
   for (let i = 0; i < rows.length; i += 50) await env.DB.batch(rows.slice(i, i + 50));
+  for (const section of config.sections.filter(item => item.telegram_only === true)) {
+    const allowed = sourceList.filter(source => source.section_id === section.id).map(source => source.source_key);
+    if (!allowed.length) throw new Error("Telegram-only section has no configured Telegram source: " + section.id);
+    const placeholders = allowed.map(() => "?").join(",");
+    await env.DB.prepare("UPDATE source_state SET status='PAUSED',next_check_at=NULL,updated_at=? WHERE section_id=? AND source_key NOT IN (" + placeholders + ") AND status!='PAUSED'")
+      .bind(now, section.id, ...allowed).run();
+  }
   await env.DB.prepare("INSERT INTO runtime_meta(key,value_json,updated_at) VALUES('feed_config_hash',?,?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json,updated_at=excluded.updated_at")
     .bind(JSON.stringify(hash), now).run();
 }
@@ -502,15 +510,23 @@ function makeManualGroup(m) {
 export async function runtimeNews(env) {
   const config=await publicJson("feeds.json",null);
   if (!config?.sections) throw new Error("feeds.json is unavailable");
-  const now=new Date(), rows=await env.DB.prepare("SELECT payload_json,section_id FROM news_items WHERE expires_at>? ORDER BY published_at DESC LIMIT 3000").bind(now.toISOString()).all();
-  const items=(rows.results||[]).map(row=>{try{return {...JSON.parse(row.payload_json),section_id:row.section_id}}catch{return null}}).filter(Boolean);
+  const now=new Date(), rows=await env.DB.prepare("SELECT payload_json,section_id,source_key FROM news_items WHERE expires_at>? ORDER BY published_at DESC LIMIT 3000").bind(now.toISOString()).all();
+  const telegramOnly = new Set(config.sections.filter(section => section.telegram_only === true).map(section => section.id));
+  const allowedSources = new Map();
+  for (const source of sourceDescriptors(config)) {
+    if (!telegramOnly.has(source.section_id)) continue;
+    if (!allowedSources.has(source.section_id)) allowedSources.set(source.section_id, new Set());
+    allowedSources.get(source.section_id).add(source.source_key);
+  }
+  const items=(rows.results||[]).map(row=>{try{return {...JSON.parse(row.payload_json),section_id:row.section_id,source_key:row.source_key}}catch{return null}})
+    .filter(item=>item&&(!telegramOnly.has(item.section_id)||allowedSources.get(item.section_id)?.has(item.source_key)));
   const manual=await publicJson("my_summaries.json",[]);
   const brief=await publicJson("rv_daily_summary.json",null);
   const threshold=Number(config.settings?.big_news_min_mainstream||3);
   const sections=config.sections.map(section=>{
     const sectionItems=items.filter(item=>(item.route_section||item.section_id||"")===section.id);
     const groups=groupItems(sectionItems,threshold);
-    const custom=(manual||[]).filter(m=>m.section===section.id&&m.date&&Date.parse(m.date)<=now.getTime()&&now.getTime()-Date.parse(m.date)<=Number(m.keep_days||14)*86400000).map(makeManualGroup);
+    const custom=section.telegram_only?[]:(manual||[]).filter(m=>m.section===section.id&&m.date&&Date.parse(m.date)<=now.getTime()&&now.getTime()-Date.parse(m.date)<=Number(m.keep_days||14)*86400000).map(makeManualGroup);
     return {id:section.id,name:section.name,enabled:section.enabled===true,groups:[...groups,...custom].sort((a,b)=>b.latest.localeCompare(a.latest)).slice(0,150)};
   });
   return {updated:now.toISOString(),sections,rv_brief:brief};
