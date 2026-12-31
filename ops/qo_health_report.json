@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-31T12:17:07.999294-05:00",
+  "timestamp_et": "2026-12-31T12:31:47.239828-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=105s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=77s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 31",
-    "Source circuit breaker: 24 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
+    "Source circuit breaker: 23 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-31T17:15:23.132722+00:00",
-    "age_seconds": 105,
+    "updated": "2026-12-31T17:30:30.289786+00:00",
+    "age_seconds": 77,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -126,14 +126,6 @@
       "disabled_until": "2026-12-31T22:15:22.518200+00:00"
     },
     {
-      "source": "world/France 24",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-30T17:15:27.898250+00:00",
-      "disabled_until": "2026-12-31T17:15:27.898250+00:00"
-    },
-    {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
       "consecutive_failures": 44,
@@ -222,6 +214,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 0.97,
-  "commit": "83541ba3502a0fbc7b0ac055d684a849ff5e3a39"
+  "duration_seconds": 0.66,
+  "commit": "5c272c739e806b6722951b19807a4d7d718dabc6"
 }
