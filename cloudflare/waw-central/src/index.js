@@ -81,6 +81,30 @@ function json(data, status = 200) {
   });
 }
 
+const PUBLIC_XML_SECTIONS = new Map([["/rv.xml","rv"],["/usa.xml","usa"],["/world.xml","world"],["/wealth.xml","wealth"],["/disclosure.xml","disclosure"],["/investigations.xml","investigations"]]);
+function xmlText(value) { return String(value || "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&apos;" }[char])); }
+function runtimeRss(news, sectionId) {
+  const sections = (news.sections || []).filter(section => !sectionId || section.id === sectionId);
+  const groups = sections.flatMap(section => (section.groups || []).map(group => ({ section, group }))).slice(0, 300);
+  const title = sectionId ? (sections[0]?.name || sectionId) + " — Wide Awake Wire" : "Wide Awake Wire — Latest News";
+  const items = groups.map(({ section, group }) => {
+    const source = (group.sources || [])[0] || {};
+    const url = source.link || "https://waw-central.ckris-mobile.workers.dev/?section=" + encodeURIComponent(section.id);
+    const summary = [group.summary, (group.sources || []).map(item => item.source || item.name).filter(Boolean).join(", ") ? "Sources: " + (group.sources || []).map(item => item.source || item.name).filter(Boolean).join(", ") : ""].filter(Boolean).join(" | ");
+    const published = new Date(group.latest || group.time || news.updated);
+    return "<item><title>" + xmlText(group.headline) + "</title><link>" + xmlText(url) + "</link><description>" + xmlText(summary) + "</description><guid isPermaLink=\"false\">" + xmlText(url) + "</guid>" + (Number.isFinite(published.getTime()) ? "<pubDate>" + published.toUTCString() + "</pubDate>" : "") + "<category>" + xmlText(section.name) + "</category></item>";
+  }).join("");
+  const updated = new Date(news.updated || Date.now());
+  return "<?xml version=\"1.0\" encoding=\"utf-8\"?><rss version=\"2.0\"><channel><title>" + xmlText(title) + "</title><link>https://waw-central.ckris-mobile.workers.dev/</link><description>Live headlines from Wide Awake Wire.</description><language>en-us</language><lastBuildDate>" + updated.toUTCString() + "</lastBuildDate>" + items + "</channel></rss>";
+}
+async function publicFeedResponse(request, env, pathname) {
+  const news = await runtimeNews(env);
+  if (pathname === "/news.json") return json(news);
+  const sectionId = PUBLIC_XML_SECTIONS.get(pathname);
+  const xml = runtimeRss(news, sectionId);
+  return new Response(request.method === "HEAD" ? null : xml, { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=60", "x-content-type-options": "nosniff" } });
+}
+
 async function checkedFetch(url, headers = {}) {
   try {
     const response = await fetch(url, { headers, cf: { cacheTtl: 0, cacheEverything: false } });
@@ -182,6 +206,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+    if (env.WAW_PUBLIC_FEED_MODE === "enabled" && (url.pathname === "/news.json" || url.pathname === "/rss.xml" || PUBLIC_XML_SECTIONS.has(url.pathname))) return publicFeedResponse(request, env, url.pathname);
     if (url.pathname === "/api/status") return json(await status());
     if (url.pathname === "/api/runtime/status") return json(await runtimeStatus(env));
     if (url.pathname === "/api/runtime/news.json") return json(await runtimeNews(env));
