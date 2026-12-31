@@ -194,5 +194,12 @@
     "recorded_at": "2026-12-31T05:01:39.259118+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "d74e9b79dd0c7e6464512c549df5580ebc1fc9b261d858cc50857619c94e0f04": {
+    "headline": "Let Them Eat Lobster Salad: The Year Celebrities Forgot How To Read The Room",
+    "link": "https://www.dailywire.com/news/let-them-eat-lobster-salad-the-year-celebrities-forgot-how-to-read-the-room",
+    "recorded_at": "2026-12-31T11:16:49.697644+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
