@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-31T11:07:24.415667-05:00",
-  "issue_count": 26,
+  "created_at_et": "2026-12-31T11:18:55.505069-05:00",
+  "issue_count": 24,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,14 +13,6 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
-    {
-      "source": "rv/Dinar Opinions",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
-      "last_failure": "2026-12-31T16:05:31.475335+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -62,20 +54,12 @@
       "disabled_until": "2027-01-01T09:45:27.659543+00:00"
     },
     {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 2,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-31T04:07:48.114979+00:00",
-      "disabled_until": "2026-12-31T16:07:48.114979+00:00"
-    },
-    {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 57,
+      "consecutive_failures": 58,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2026-12-31T10:15:22.038733+00:00",
-      "disabled_until": "2026-12-31T16:15:22.038733+00:00"
+      "last_failure": "2026-12-31T16:15:22.518200+00:00",
+      "disabled_until": "2026-12-31T22:15:22.518200+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -120,10 +104,10 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 57,
+      "consecutive_failures": 58,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2026-12-31T10:15:22.038733+00:00",
-      "disabled_until": "2026-12-31T16:15:22.038733+00:00"
+      "last_failure": "2026-12-31T16:15:22.518200+00:00",
+      "disabled_until": "2026-12-31T22:15:22.518200+00:00"
     },
     {
       "source": "world/France 24",
