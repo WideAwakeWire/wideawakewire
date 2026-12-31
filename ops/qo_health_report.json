@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-31T08:14:56.995525-05:00",
+  "timestamp_et": "2026-12-31T08:16:45.347617-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=106s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=109s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 30",
-    "Source circuit breaker: 26 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
+    "Source circuit breaker: 25 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-31T13:13:10.206743+00:00",
-    "age_seconds": 106,
+    "updated": "2026-12-31T13:14:56.403041+00:00",
+    "age_seconds": 109,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -29,14 +29,6 @@
     "action": "NOT_NEEDED"
   },
   "source_faults": [
-    {
-      "source": "rv/Dinar Recaps — Frank26 highlights",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=Frank26&format=rss failed: URLError: <urlopen error [Errno 104] Connection reset by peer>",
-      "last_failure": "2026-12-31T13:13:10.206743+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -238,6 +230,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 0.57,
-  "commit": "7181f9ec6bf4e1c8df108f14103342e0b82ef41a"
+  "duration_seconds": 1.5,
+  "commit": "ad4bcb0cfdfb37ae52f80fbdcd358ce59e240b30"
 }
