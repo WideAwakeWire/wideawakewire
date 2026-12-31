@@ -83,5 +83,30 @@
       "Members were expected to get higher contract rates with a referral code from the banks.",
       "Rates listed: Iraqi dinar $28.50, Vietnam dong $9 to $13, Indonesian rupiah $6, Afghan afghani $1.17."
     ]
+  },
+  {
+    "section": "disclosure",
+    "date": "2026-12-22T15:00:00+00:00",
+    "source": "House Committee on Oversight and Government Reform — official press release",
+    "title": "House Oversight and Science Committees publish staff report on National Academies climate-report process",
+    "link": "https://oversight.house.gov/release/house-oversight-and-science-committees-release-investigative-findings-on-politicization-of-national-academies-climate-reports/",
+    "keep_days": 21,
+    "summary": "The House Oversight and Science Committees announced on December 22, 2026 that they released a joint majority staff report examining the National Academies of Sciences, Engineering, and Medicine (NASEM) and its development of climate-related reports. The committee release alleges that the report process involved predetermined conclusions, abbreviated peer review, limited consideration of competing views and litigation objectives. These are findings and characterizations advanced by the committees; this WAW item reports the release and does not independently validate the underlying allegations. The committee page links the full report.",
+    "sources": [
+      {
+        "name": "House Committee on Oversight and Government Reform — official release (Dec. 22, 2026)",
+        "link": "https://oversight.house.gov/release/house-oversight-and-science-committees-release-investigative-findings-on-politicization-of-national-academies-climate-reports/"
+      },
+      {
+        "name": "House Committee on Science, Space, and Technology — linked full report landing page",
+        "link": "https://republicans-science.house.gov/"
+      }
+    ],
+    "bullets": [
+      "Primary source: official House committee press release dated December 22, 2026.",
+      "The committees say they released a joint majority staff report on NASEM's climate-report development process.",
+      "Claims about predetermined conclusions, peer review and litigation influence are findings presented by the committees, not independent WAW findings.",
+      "The committee release links the full staff report."
+    ]
   }
 ]
