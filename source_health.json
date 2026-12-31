@@ -904,11 +904,11 @@
     "quarantine_reason": "RATE_LIMIT"
   },
   "world/X @gatewaypundit": {
-    "consecutive_failures": 5,
-    "last_failure": "2026-12-30T06:00:38.387697+00:00",
+    "consecutive_failures": 6,
+    "last_failure": "2026-12-31T18:00:54.789993+00:00",
     "last_error": "HTTP Error 429: Too Many Requests",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-31T06:00:38.387697+00:00",
+    "disabled_until": "2027-01-01T18:00:54.789993+00:00",
     "quarantine_reason": "RATE_LIMIT"
   },
   "disclosure/FBI — Congressional Testimony (Official)": {
