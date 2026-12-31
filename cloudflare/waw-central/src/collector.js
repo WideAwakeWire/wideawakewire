@@ -235,7 +235,8 @@ async function fetchTelegram(source, now) {
   const labels=config.required_labels||[], notes=new Map();
   for (const p of blocks) if (labels.length && config.include_authored) {
     const hit=labelHit(p.body,labels), cleaned=clean(p.body);
-    if (hit && cleaned.replace(hit,"").trim()==="") notes.set(p.id,p.time);
+    const normalized=norm(cleaned).replace(/^[\\W_]+/,"");
+    if (hit && normalized.slice(String(hit).length).trim()==="") notes.set(p.id,p.time);
   }
   const out=[], mine=["breaking911_911","breaking911911"].includes(chan.toLowerCase());
   for (const p of blocks) {
