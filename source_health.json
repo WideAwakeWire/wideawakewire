@@ -891,11 +891,11 @@
     "last_item_count": 0
   },
   "rv/Dinar Revaluation — Bruce's Big Call highlights": {
-    "consecutive_failures": 4,
-    "last_failure": "2026-12-30T04:32:30.027323+00:00",
+    "consecutive_failures": 5,
+    "last_failure": "2026-12-31T04:40:04.055128+00:00",
     "last_error": "configured feed https://dinarevaluation.blogspot.com/feeds/posts/default?alt=rss failed: HTTPError: HTTP Error 404: Not Found",
     "status": "QUARANTINED",
-    "disabled_until": "2026-12-31T04:32:30.027323+00:00",
+    "disabled_until": "2027-01-01T04:40:04.055128+00:00",
     "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "rv/X @Enoch_GS": {
