@@ -86,7 +86,8 @@ function sourceDescriptors(config) {
         config: { keep_hours: keep, topics: section.topics || [], pages: channel.pages || 1,
           label: channel.label || channel.name, extra_topics: channel.extra_topics || [],
           required_labels: channel.required_labels || [], include_authored: channel.include_authored === true,
-          route_unmatched: section.id === "rv" && channel.name === "DailyRvXrpMain" }
+          route_unmatched: section.id === "rv" && channel.name === "DailyRvXrpMain",
+          backfill_hours: Number(channel.backfill_hours || 0), backfill_poll_minutes: Number(channel.backfill_poll_minutes || 1) }
       });
     }
     for (const handle of section.x_accounts || []) {
@@ -111,7 +112,7 @@ async function syncSources(env, configText, config, now) {
   const sourceList = sourceDescriptors(config);
   const rows = sourceList.map(source => env.DB.prepare(
     "INSERT INTO source_state(source_key,section_id,source_name,source_type,source_url,config_json,status,updated_at) VALUES(?,?,?,?,?,?,?,?) " +
-    "ON CONFLICT(source_key) DO UPDATE SET section_id=excluded.section_id,source_name=excluded.source_name,source_type=excluded.source_type,source_url=excluded.source_url,config_json=excluded.config_json,status=CASE WHEN excluded.status='PAUSED' THEN 'PAUSED' WHEN source_state.status='PAUSED' THEN 'HEALTHY' ELSE source_state.status END,updated_at=excluded.updated_at"
+    "ON CONFLICT(source_key) DO UPDATE SET section_id=excluded.section_id,source_name=excluded.source_name,source_type=excluded.source_type,source_url=excluded.source_url,config_json=excluded.config_json,next_check_at=CASE WHEN source_state.config_json!=excluded.config_json THEN excluded.updated_at ELSE source_state.next_check_at END,status=CASE WHEN excluded.status='PAUSED' THEN 'PAUSED' WHEN source_state.status='PAUSED' THEN 'HEALTHY' ELSE source_state.status END,updated_at=excluded.updated_at"
   ).bind(source.source_key, source.section_id, source.source_name, source.source_type, source.source_url,
     JSON.stringify({ ...source.config, enabled: source.enabled, poll_minutes: source.poll_minutes }),
     source.enabled ? "HEALTHY" : "PAUSED", now));
@@ -222,24 +223,45 @@ function makeItem(topic, body, when, source, link, image, media, tg) {
   }
   return item;
 }
-async function fetchTelegram(source, now) {
+async function fetchTelegram(env, source, now) {
   const config=JSON.parse(source.config_json||"{}"), chan=source.source_name, pages=Math.max(1,Math.min(30,Number(config.pages||1)));
-  let url="https://t.me/s/"+chan, blocks=[], oldest=null;
+  const backfillHours=Math.max(0,Number(config.backfill_hours||0)), backfillKey="telegram_backfill/"+source.source_key;
+  let progress=null;
+  if (backfillHours>0) {
+    const row=await env.DB.prepare("SELECT value_json FROM runtime_meta WHERE key=?").bind(backfillKey).first();
+    try { progress=row?JSON.parse(row.value_json):null; } catch { progress=null; }
+  }
+  const backfilling=backfillHours>0&&progress?.complete!==true;
+  const startBefore=backfilling&&progress?.before?Number(progress.before):null;
+  let url="https://t.me/s/"+chan+(startBefore?("?before="+startBefore):""), blocks=[], oldest=null, cursorBefore=null, backfillDone=!backfilling;
+  const keepCutoff=now.getTime()-Number(config.keep_hours||36)*3600000;
+  const backfillCutoff=now.getTime()-backfillHours*3600000;
   for (let page=0;page<pages;page++) {
     const res=await fetch(url,{headers:{"user-agent":"Mozilla/5.0 (compatible; WideAwakeWireBot/1.0)"},signal:AbortSignal.timeout(12000)});
     if (!res.ok) { const e=new Error("Telegram HTTP "+res.status);e.status=res.status;e.retryAfter=res.headers.get("retry-after");throw e; }
     const html=await res.text(), pageBlocks=html.split("tgme_widget_message_wrap").slice(1), pageIds=[];
+    let pageOldest=null;
     for (const block of pageBlocks) {
       const post=block.match(/data-post=["']([^"']+)["']/), tm=block.match(/<time[^>]*datetime=["']([^"']+)["']/i);
       if (!post||!tm) continue;
       const id=Number(post[1].split("/").pop()), stamp=Date.parse(tm[1]);
       if (!Number.isFinite(id)||!Number.isFinite(stamp)) continue;
-      pageIds.push(id); oldest=oldest===null?stamp:Math.min(oldest,stamp);
+      pageIds.push(id); pageOldest=pageOldest===null?stamp:Math.min(pageOldest,stamp); oldest=oldest===null?stamp:Math.min(oldest,stamp);
       blocks.push({html:block,post:post[1],id,time:new Date(stamp),body:(block.match(/tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/i)||[])[1]||""});
     }
-    if (!pageIds.length || oldest < now.getTime()-Number(config.keep_hours||36)*3600000) break;
-    url="https://t.me/s/"+chan+"?before="+Math.min(...pageIds);
+    if (!pageIds.length) { if (backfilling) backfillDone=true; break; }
+    cursorBefore=Math.min(...pageIds);
+    if (backfilling&&pageOldest<=backfillCutoff) { backfillDone=true; break; }
+    if (oldest<keepCutoff) { if (backfilling) backfillDone=true; break; }
+    url="https://t.me/s/"+chan+"?before="+cursorBefore;
   }
+  if (backfilling) {
+    const complete=backfillDone||!cursorBefore;
+    source.telegram_backfill_pending=!complete;
+    const value={complete,before:complete?null:cursorBefore,updated_at:now.toISOString()};
+    await env.DB.prepare("INSERT INTO runtime_meta(key,value_json,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json,updated_at=excluded.updated_at")
+      .bind(backfillKey,JSON.stringify(value),now.toISOString()).run();
+  } else source.telegram_backfill_pending=false;
   const labels=config.required_labels||[], notes=new Map();
   for (const p of blocks) if (labels.length && config.include_authored) {
     const hit=labelHit(p.body,labels), cleaned=clean(p.body);
@@ -345,8 +367,8 @@ async function discoverFeed(site) {
   throw new Error("No feed found for configured site");
 }
 
-async function fetchSource(source) {
-  if (source.source_type === "telegram") return fetchTelegram(source,new Date());
+async function fetchSource(env,source) {
+  if (source.source_type === "telegram") return fetchTelegram(env,source,new Date());
   if (source.source_type === "x") return fetchX(source);
   if (source.source_type === "archive") return fetchArchive(source,new Date());
   const config=JSON.parse(source.config_json||"{}");
@@ -374,6 +396,7 @@ async function recordFailure(env, source, error, now) {
 async function recordSuccess(env, source, items, now) {
   const config = JSON.parse(source.config_json || "{}");
   const keep = Math.max(1, Number(config.keep_hours || 36));
+  const pollMinutes=source.telegram_backfill_pending===true?Math.max(1,Number(config.backfill_poll_minutes||1)):Number(config.poll_minutes||DEFAULT_POLL_MINUTES);
   const statements = [];
   for (const item of items) {
     const itemKey = await sha256(source.source_key + "\n" + item.link);
@@ -384,7 +407,7 @@ async function recordSuccess(env, source, items, now) {
       new Date(now.getTime() + keep * 3600000).toISOString()));
   }
   statements.push(env.DB.prepare("UPDATE source_state SET consecutive_failures=0,last_success_at=?,last_failure_at=NULL,last_error=NULL,quarantine_reason=NULL,disabled_until=NULL,last_item_count=?,next_check_at=?,status='HEALTHY',updated_at=? WHERE source_key=?")
-    .bind(now.toISOString(), items.length, new Date(now.getTime() + Number(config.poll_minutes || DEFAULT_POLL_MINUTES) * 60000).toISOString(),
+    .bind(now.toISOString(), items.length, new Date(now.getTime() + pollMinutes * 60000).toISOString(),
       now.toISOString(), source.source_key));
   await env.DB.batch(statements);
 }
@@ -437,7 +460,7 @@ export async function collectDueSources(env, scheduledAt) {
   let processed=0;
   await Promise.all(due.map(async source=>{
     try {
-      const items=await fetchSource(source);
+      const items=await fetchSource(env,source);
       const keep=Number(JSON.parse(source.config_json||"{}").keep_hours||36);
       const filtered=items.filter(item=>Date.parse(item.time)>Date.parse(now)-keep*3600000);
       if (source.section_id === "disclosure") for (const item of filtered) {
