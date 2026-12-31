@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-30T21:43:42.033308-05:00",
+  "timestamp_et": "2026-12-30T21:47:43.390615-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=789s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=135s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 27",
-    "Source circuit breaker: 25 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
+    "Source circuit breaker: 24 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (24 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-31T02:30:33.471364+00:00",
-    "age_seconds": 789,
+    "updated": "2026-12-31T02:45:28.389195+00:00",
+    "age_seconds": 135,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -68,14 +68,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-30T09:45:26.956057+00:00",
       "disabled_until": "2026-12-31T09:45:26.956057+00:00"
-    },
-    {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-30T20:30:35.837097+00:00",
-      "disabled_until": "2026-12-31T02:30:35.837097+00:00"
     },
     {
       "source": "usa/Newsmax",
@@ -144,18 +136,18 @@
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 43,
+      "consecutive_failures": 44,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2026-12-30T02:45:28.031537+00:00",
-      "disabled_until": "2026-12-31T02:45:28.031537+00:00"
+      "last_failure": "2026-12-31T02:45:28.389195+00:00",
+      "disabled_until": "2027-01-01T02:45:28.389195+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 43,
+      "consecutive_failures": 44,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2026-12-30T02:45:28.031537+00:00",
-      "disabled_until": "2026-12-31T02:45:28.031537+00:00"
+      "last_failure": "2026-12-31T02:45:28.389195+00:00",
+      "disabled_until": "2027-01-01T02:45:28.389195+00:00"
     },
     {
       "source": "wealth/CoinDesk",
@@ -168,10 +160,10 @@
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 43,
+      "consecutive_failures": 44,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2026-12-30T02:45:28.031537+00:00",
-      "disabled_until": "2026-12-31T02:45:28.031537+00:00"
+      "last_failure": "2026-12-31T02:45:28.389195+00:00",
+      "disabled_until": "2027-01-01T02:45:28.389195+00:00"
     },
     {
       "source": "rv/X @DinarWatchTeam",
@@ -230,6 +222,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 1.58,
-  "commit": "580121cf967b4560a714e98d17f81b383e76a931"
+  "duration_seconds": 1.1,
+  "commit": "61783f9475499f8b1a3b49cd7041f2cd20048d17"
 }
