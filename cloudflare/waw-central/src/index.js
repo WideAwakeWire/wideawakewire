@@ -82,7 +82,7 @@ function json(data, status = 200) {
 }
 
 const PUBLIC_XML_SECTIONS = new Map([["/rv.xml","rv"],["/usa.xml","usa"],["/world.xml","world"],["/wealth.xml","wealth"],["/disclosure.xml","disclosure"],["/investigations.xml","investigations"]]);
-function xmlText(value) { return String(value || "").replace(/[&<>\"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",\"\"\": "&quot;","'":"&apos;"}[char])); }
+function xmlText(value) { return String(value || "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&apos;" }[char])); }
 function runtimeRss(news, sectionId) {
   const sections = (news.sections || []).filter(section => !sectionId || section.id === sectionId);
   const groups = sections.flatMap(section => (section.groups || []).map(group => ({ section, group }))).slice(0, 300);
