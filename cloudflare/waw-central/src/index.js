@@ -227,6 +227,8 @@ export default {
         cf: { cacheEverything: true, cacheTtl: 60 }
       });
       const headers = new Headers(upstream.headers);
+      const contentType = assetPath.endsWith(".html") ? "text/html; charset=utf-8" : (assetPath.endsWith(".xml") ? "application/xml; charset=utf-8" : null);
+      if (contentType) headers.set("content-type", contentType);
       headers.set("cache-control", "public, max-age=60");
       headers.set("x-content-type-options", "nosniff");
       headers.delete("content-length");
