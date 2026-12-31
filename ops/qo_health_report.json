@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-31T12:47:14.449249-05:00",
+  "timestamp_et": "2026-12-31T13:03:13.240207-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=108s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=138s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (22 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-31T17:45:26.113698+00:00",
-    "age_seconds": 108,
+    "updated": "2026-12-31T18:00:54.789993+00:00",
+    "age_seconds": 138,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -176,10 +176,10 @@
     {
       "source": "world/X @gatewaypundit",
       "status": "QUARANTINED",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-30T06:00:38.387697+00:00",
-      "disabled_until": "2026-12-31T06:00:38.387697+00:00"
+      "last_failure": "2026-12-31T18:00:54.789993+00:00",
+      "disabled_until": "2027-01-01T18:00:54.789993+00:00"
     },
     {
       "source": "rv/X @THE_TNT_TEAM",
@@ -206,6 +206,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 1.29,
-  "commit": "a74b4f0697c7b54e1c9e873fab3f507c950571e8"
+  "duration_seconds": 1.12,
+  "commit": "099771952c98de9444d7b73fab8bd1fef58a2524"
 }
