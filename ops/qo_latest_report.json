@@ -1,8 +1,8 @@
 {
-  "timestamp_et": "2026-12-30T20:32:00.353680-05:00",
-  "workflow_run_id": "52879273345",
+  "timestamp_et": "2026-12-30T20:33:29.701071-05:00",
+  "workflow_run_id": "52879467219",
   "workflow_run_attempt": "1",
-  "commit": "1c9625d73babf00f7d1d3f1e2a8e1c9374188bcf",
+  "commit": "089edd2353bb91b3f055014e9dfb1539d7af3508",
   "agent": "QO",
   "status": "DEGRADED",
   "results": [
@@ -26,10 +26,10 @@
   ],
   "live_health_verification": {
     "status": "DEGRADED",
-    "timestamp_et": "2026-12-30T20:32:00.451694-05:00",
+    "timestamp_et": "2026-12-30T20:33:29.775141-05:00",
     "freshness": {
-      "updated": "2026-12-31T01:15:27.732194+00:00",
-      "age_seconds": 992,
+      "updated": "2026-12-31T01:30:48.624687+00:00",
+      "age_seconds": 161,
       "max_age_seconds": 2700,
       "stale": false
     },
@@ -40,7 +40,7 @@
     "agent1_handoff": {
       "status": "OPEN",
       "issue_count": 26,
-      "changed": true
+      "changed": false
     }
   }
 }
