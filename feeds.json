@@ -134,7 +134,7 @@
           "pages": 8
         },
         {
-          "name": "breaking911_911",
+          "name": "wideawakewire",
           "label": "Wide Awake Wire Telegram — USA BREAKING intake",
           "pages": 30,
           "required_labels": [
@@ -227,8 +227,8 @@
       ],
       "telegram": [
         {
-          "name": "breaking911_911",
-          "label": "Wide Awake Wire",
+          "name": "wideawakewire",
+          "label": "Wide Awake Wire Telegram — Worldwide intake",
           "pages": 8,
           "required_labels": [
             "WORLDWIDE",
@@ -516,8 +516,8 @@
           "pages": 8
         },
         {
-          "name": "breaking911_911",
-          "label": "Wide Awake Wire Telegram (forwarded RV calls)",
+          "name": "wideawakewire",
+          "label": "Wide Awake Wire Telegram — RV intake",
           "pages": 30,
           "required_labels": [
             "RV"
@@ -639,8 +639,8 @@
       "feeds": [],
       "telegram": [
         {
-          "name": "breaking911_911",
-          "label": "Wide Awake Wire Telegram — Disclosures intake",
+          "name": "wideawakewire",
+          "label": "Wide Awake Wire Telegram — Disclosure intake",
           "pages": 30,
           "required_labels": [
             "disclosures",

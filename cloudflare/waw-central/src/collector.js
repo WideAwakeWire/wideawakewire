@@ -116,9 +116,13 @@ async function syncSources(env, configText, config, now) {
     JSON.stringify({ ...source.config, enabled: source.enabled, poll_minutes: source.poll_minutes }),
     source.enabled ? "HEALTHY" : "PAUSED", now));
   for (let i = 0; i < rows.length; i += 50) await env.DB.batch(rows.slice(i, i + 50));
-  for (const section of config.sections.filter(item => item.telegram_only === true)) {
+  for (const section of config.sections) {
     const allowed = sourceList.filter(source => source.section_id === section.id).map(source => source.source_key);
-    if (!allowed.length) throw new Error("Telegram-only section has no configured Telegram source: " + section.id);
+    if (!allowed.length) {
+      await env.DB.prepare("UPDATE source_state SET status='PAUSED',next_check_at=NULL,updated_at=? WHERE section_id=? AND status!='PAUSED'")
+        .bind(now, section.id).run();
+      continue;
+    }
     const placeholders = allowed.map(() => "?").join(",");
     await env.DB.prepare("UPDATE source_state SET status='PAUSED',next_check_at=NULL,updated_at=? WHERE section_id=? AND source_key NOT IN (" + placeholders + ") AND status!='PAUSED'")
       .bind(now, section.id, ...allowed).run();
@@ -243,10 +247,10 @@ async function fetchTelegram(source, now) {
   const labels=config.required_labels||[], notes=new Map();
   for (const p of blocks) if (labels.length && config.include_authored) {
     const hit=labelHit(p.body,labels), cleaned=clean(p.body);
-    const normalized=norm(cleaned).replace(/^[\\W_]+/,"");
+    const normalized=norm(cleaned).replace(/^[^a-z0-9]+/,"");
     if (hit && normalized.slice(String(hit).length).trim()==="") notes.set(p.id,p.time);
   }
-  const out=[], mine=["breaking911_911","breaking911911"].includes(chan.toLowerCase());
+  const out=[], mine=["breaking911_911","breaking911911","wideawakewire"].includes(chan.toLowerCase());
   for (const p of blocks) {
     const b=p.html, tg="https://t.me/"+p.post, body=clean(p.body);
     if (mine && b.includes("━━━") && b.includes("Wide Awake Wire</i>")) continue;
@@ -511,15 +515,9 @@ export async function runtimeNews(env) {
   const config=await publicJson("feeds.json",null);
   if (!config?.sections) throw new Error("feeds.json is unavailable");
   const now=new Date(), rows=await env.DB.prepare("SELECT payload_json,section_id,source_key FROM news_items WHERE expires_at>? ORDER BY published_at DESC LIMIT 3000").bind(now.toISOString()).all();
-  const telegramOnly = new Set(config.sections.filter(section => section.telegram_only === true).map(section => section.id));
-  const allowedSources = new Map();
-  for (const source of sourceDescriptors(config)) {
-    if (!telegramOnly.has(source.section_id)) continue;
-    if (!allowedSources.has(source.section_id)) allowedSources.set(source.section_id, new Set());
-    allowedSources.get(source.section_id).add(source.source_key);
-  }
+  const configuredSources = new Set(sourceDescriptors(config).map(source => source.source_key));
   const items=(rows.results||[]).map(row=>{try{return {...JSON.parse(row.payload_json),section_id:row.section_id,source_key:row.source_key}}catch{return null}})
-    .filter(item=>item&&(!telegramOnly.has(item.section_id)||allowedSources.get(item.section_id)?.has(item.source_key)));
+    .filter(item=>item&&configuredSources.has(item.source_key));
   const manual=await publicJson("my_summaries.json",[]);
   const brief=await publicJson("rv_daily_summary.json",null);
   const threshold=Number(config.settings?.big_news_min_mainstream||3);
