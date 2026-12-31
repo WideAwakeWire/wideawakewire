@@ -187,5 +187,12 @@
     "recorded_at": "2026-12-30T21:16:54.538321+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "24571f0070c4daea8d96d35fc3b9513f75d517f7afc6cf6fb30dd02425f23717": {
+    "headline": "Sports Site Admits Melania 'Escort' Story 'Should Not Have Been Published'",
+    "link": "https://www.breitbart.com/the-media/2026/12/30/sports-site-admits-melania-escort-story-should-not-have-been-published/",
+    "recorded_at": "2026-12-31T05:01:39.259118+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
