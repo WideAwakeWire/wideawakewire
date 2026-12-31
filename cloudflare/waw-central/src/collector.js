@@ -255,17 +255,31 @@ async function fetchTelegram(source, now) {
     const b=p.html, tg="https://t.me/"+p.post, body=clean(p.body);
     if (mine && b.includes("━━━") && b.includes("Wide Awake Wire</i>")) continue;
     const label=labelHit(body,labels), adjacent=!!(labels.length&&notes.has(p.id-1)&&Math.abs(p.time-notes.get(p.id-1))<=120000);
-    if (mine && !(label||adjacent)) continue;
+    const explicitlyRouted=!!(label||adjacent);
     let content=body;
     if (label) content=clean(body.slice(String(label).length)).replace(/^[\s:：.,!！\-–—]+/,"");
     const pvm=b.match(/tgme_widget_message_link_preview[^>]*href=["']([^"']+)["']/i), preview=decodeEntities(pvm?pvm[1]:"");
     const desc=clean((b.match(/link_preview_description[^>]*>([\s\S]*?)<\/div>/i)||[])[1]||"");
     const ptitle=clean((b.match(/link_preview_title[^>]*>([\s\S]*?)<\/div>/i)||[])[1]||"");
     const image=imageFrom(b), media=mediaFrom(b,p.post);
+    // The WAW channel is also a newsroom source, not just a manually labelled feed.
+    // Preserve explicit section labels, but classify unlabelled RV and disclosure posts
+    // by their configured RV topics / disclosure signals so those sections do not go silent.
+    let classifiedUnlabelled=false;
+    if (mine && !explicitlyRouted) {
+      if (source.section_id === "rv") {
+        classifiedUnlabelled=!!(chooseTopic(norm(content+" "+ptitle+" "+desc),config.topics,content+" "+ptitle+" "+desc)
+          || chooseTopic(norm(content+" "+ptitle+" "+desc),config.extra_topics,content+" "+ptitle+" "+desc));
+      } else if (source.section_id === "disclosure") {
+        classifiedUnlabelled=isDisclosureStory({title:content||ptitle,summary:desc});
+      }
+      if (!classifiedUnlabelled) continue;
+    }
     if (!(config.topics||[]).length || labels.length) {
-      if (!content && !media) continue;
-      const first=content.slice(0,160)||"Video or audio post";
-      out.push({title:first,source:"Telegram: "+chan,link:tg,time:p.time.toISOString(),kind:"alt",summary:safeLines(content.slice(first.length),2,240),image,media,tg,explicit_section_label:mine&&labels.length>0});
+      if (!content && !media && !ptitle && !desc) continue;
+      const display=content||ptitle||desc;
+      const first=display.slice(0,160)||"Video or audio post";
+      out.push({title:first,source:"Telegram: "+chan,link:tg,time:p.time.toISOString(),kind:"alt",summary:safeLines(display.slice(first.length)||desc,2,240),image,media,tg,explicit_section_label:mine&&labels.length>0&&explicitlyRouted});
       continue;
     }
     const hay=norm(b), postText=norm(b.replace(/<[^>]+>/g," "));
