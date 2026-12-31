@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_et": "2026-12-30T08:46:00-05:00",
+  "updated_at_et": "2026-12-31T08:08:49-05:00",
   "purpose": "Persistent WAW execution queue. Finish the defined upgrade before expanding scope; keep ongoing source discovery, reliability maintenance, growth and monetization as separate continuing workstreams.",
   "rules": [
     "Every Agent 1 and Agent 2 run reads this queue and advances only work within its ownership.",
@@ -16,14 +16,14 @@
       "title": "Reconcile upgrade acceptance criteria against live repository and site",
       "owner": "Agent 1",
       "status": "in_progress",
-      "next_action": "Verify Pages deployment contains commit 66109eef9f9f5a352e6f463da839efbb18bcda69, then run browser-level refresh and narrow/mobile checks. Keep UPG-01 open until live deployment and interaction are observed.",
+      "next_action": "Verify the deployed GitHub Pages homepage and Disclosure page with an accessible HTTP/browser route; confirm the Refresh control invokes load() and updates the visible timestamp/data on desktop and narrow/mobile layout. Do not close UPG-01 until observed.",
       "completion_evidence": [
         "Acceptance checklist",
         "Relevant tests",
         "Live endpoint/page verification"
       ],
       "scope": "defined_upgrade",
-      "last_run_evidence": "2026-12-30 08:46 ET: inspected docs/index.html, docs/sw.js, docs/manifest.webmanifest, docs/news.json, Disclosure page/XML, current QO health report and latest Actions runs. QO report confirms live homepage, manifest, icon, RV route, RSS, sitemap and news.json structure pass; live news age 136s at 08:32 ET. Static review found Refresh button forced a full page reload although the existing load() routine already performs a timestamp-busted no-cache fetch and updates visible data. Changed handler to call load() directly. Commit 66109eef9f9f5a352e6f463da839efbb18bcda69. Re-fetched docs/index.html and confirmed new handler present / old handler absent. Pages deployment for this exact commit is not yet confirmed; web inspection tool could not open the live Pages URLs. Desktop/mobile interactive verification remains pending."
+      "last_run_evidence": "2026-12-31 08:08 ET: GitHub Pages deployment run 52969373730 completed SUCCESS at 13:02:59Z for commit a96f875d5104a984f7bdff632206fa607d6c9a01. GitHub compare API confirms the deployed commit descends from 66109eef9f9f5a352e6f463da839efbb18bcda69 (Refresh handler change), so that code is included in the deployed revision. Pages live URL and Disclosure page could not be opened by the web inspection tool; no browser-level desktop/mobile interaction evidence available. UPG-01 remains open pending direct live page/refresh/mobile verification."
     },
     {
       "id": "UPG-02",
