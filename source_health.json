@@ -787,10 +787,11 @@
   "wealth/Decrypt": {
     "last_success": "2026-12-31T09:15:38.932264+00:00",
     "last_item_count": 23,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
+    "consecutive_failures": 1,
+    "status": "FAILING",
     "disabled_until": null,
-    "last_error": null
+    "last_error": "configured feed https://decrypt.co/feed failed: TimeoutError: The read operation timed out",
+    "last_failure": "2026-12-31T23:15:24.266247+00:00"
   },
   "wealth/The Block": {
     "last_success": "2026-12-31T09:15:38.932264+00:00",
