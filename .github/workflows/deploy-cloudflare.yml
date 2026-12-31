@@ -88,6 +88,6 @@ jobs:
           test "$sitemap_type" = "application/xml; charset=utf-8"
           curl --fail --silent --show-error "$base/news.json" | python -c 'import json,sys; assert isinstance(json.load(sys.stdin), dict)'
           curl --fail --silent --show-error "$base/central" | grep "WIDE AWAKE WIRE" >/dev/null
-          curl --fail --silent --show-error "$base/api/status" | python -c 'import json,sys; d=json.load(sys.stdin); assert "website" in d and "operations" in d'
+          curl --fail --silent --show-error "$base/api/status" | python -c 'import json,sys; d=json.load(sys.stdin); assert d["website"]["ok"] and d["operations"]["source_health"]["available"] and d["operations"]["source_health"]["total"] > 0'
           curl --fail --silent --show-error "$base/api/runtime/status" | python -c 'import json,sys; d=json.load(sys.stdin); assert "source_counts" in d and "items" in d'
           curl --fail --silent --show-error "$base/api/runtime/news.json" | python -c 'import json,sys; d=json.load(sys.stdin); assert "sections" in d'
