@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-31T10:17:14.409209-05:00",
-  "issue_count": 26,
+  "created_at_et": "2026-12-31T10:32:18.054731-05:00",
+  "issue_count": 25,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,14 +13,6 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
-    {
-      "source": "rv/Dinar Recaps — Frank26 highlights",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=Frank26&format=rss failed: URLError: <urlopen error [Errno 104] Connection reset by peer>",
-      "last_failure": "2026-12-31T15:15:22.921238+00:00",
-      "disabled_until": null
-    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
