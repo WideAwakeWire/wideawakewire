@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-31T03:02:40.583779-05:00",
+  "timestamp_et": "2026-12-31T03:17:39.064889-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=124s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=113s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 28",
-    "Source circuit breaker: 28 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
+    "Source circuit breaker: 26 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-31T08:00:36.121810+00:00",
-    "age_seconds": 124,
+    "updated": "2026-12-31T08:15:46.469234+00:00",
+    "age_seconds": 113,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -30,27 +30,11 @@
   },
   "source_faults": [
     {
-      "source": "rv/Dinar Recaps — MilitiaMan",
+      "source": "rv/Dinar Opinions",
       "status": "FAILING",
       "consecutive_failures": 1,
-      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=Militiaman&format=rss failed: URLError: <urlopen error [Errno -5] No address associated with hostname>",
-      "last_failure": "2026-12-31T08:00:36.121810+00:00",
-      "disabled_until": null
-    },
-    {
-      "source": "rv/Dinar Recaps — MarkZ highlights",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=MarkZ&format=rss failed: URLError: <urlopen error [Errno -5] No address associated with hostname>",
-      "last_failure": "2026-12-31T08:00:36.121810+00:00",
-      "disabled_until": null
-    },
-    {
-      "source": "rv/Dinar Recaps — Frank26 highlights",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=Frank26&format=rss failed: URLError: <urlopen error [Errno -5] No address associated with hostname>",
-      "last_failure": "2026-12-31T08:00:36.121810+00:00",
+      "last_error": "configured feed https://dinaropinions.com/feed/ failed: URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "last_failure": "2026-12-31T08:15:46.469234+00:00",
       "disabled_until": null
     },
     {
@@ -254,6 +238,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 1.42,
-  "commit": "3c9c44de9f5d6d48c8e0fad95985105470d38de5"
+  "duration_seconds": 0.97,
+  "commit": "24500f4529d07739e53ccab297d11864563d95c9"
 }
