@@ -646,7 +646,9 @@
             "disclosures",
             "disclosure"
           ],
-          "include_authored": true
+          "include_authored": true,
+          "backfill_hours": 96,
+          "backfill_poll_minutes": 1
         }
       ],
       "topics": [],
