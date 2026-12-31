@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at_et": "2026-12-31T08:08:49-05:00",
+  "updated_at_et": "2026-12-31T08:12:00-05:00",
   "purpose": "Persistent WAW execution queue. Finish the defined upgrade before expanding scope; keep ongoing source discovery, reliability maintenance, growth and monetization as separate continuing workstreams.",
   "rules": [
     "Every Agent 1 and Agent 2 run reads this queue and advances only work within its ownership.",
@@ -90,13 +90,14 @@
       "title": "Verify Disclosure feed ingestion and routing",
       "owner": "Agent 1",
       "status": "open_verification",
-      "next_action": "Test official DOJ/FBI/NARA feeds in the collector, confirm new records enter the Disclosure data/page rather than only another section, and verify the live page.",
+      "next_action": "Inspect Update news run 52970477848, source_health.json and docs/disclosure.xml after completion. Confirm actual fetch counts and new official records, then verify the live Disclosure page and Pages deployment. Keep open until evidence passes.",
       "completion_evidence": [
         "Collector evidence",
         "Disclosure records",
         "Live-page verification"
       ],
-      "scope": "ongoing_editorial"
+      "scope": "ongoing_editorial",
+      "last_run_evidence": "2026-12-31 08:11 ET: Detected Disclosure regression: feeds.json had feeds=[] and telegram_only=true, introduced by commit ecfe8a63d19fa4137eb96f970a80917c70d171f5. Restored eight official DOJ/FBI/NARA/GAO feed entries from known-good commit dc3539f647b868481f16fdacb7e672401ef8a3a9 and removed telegram_only; restored EBSAlertNetwork X source and House Oversight committee release summary. Commits e75eed204401d39887ae68dfe01ca6bf8178d87e and b0ee33a29757680b1627ecb0ce7b6b9af7009a23. Verified config and summary via GitHub readback. Update news run 52970477848 was in progress and Pages run 52970483131 pending at last check; collector ingestion/live Disclosure still unverified."
     },
     {
       "id": "SOC-01",
