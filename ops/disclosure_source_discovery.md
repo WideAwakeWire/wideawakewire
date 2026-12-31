@@ -74,3 +74,20 @@ House Oversight and Science Committees publish staff report on National Academie
 - Routing: Disclosure is enabled and has DOJ, FBI National Press Releases, NARA, FBI Top Stories, FBI All News and FBI Congressional Testimony feeds. Investigations feeds remain separate. WAW Telegram intake code explicitly excludes WAW-authored non-forwarded outbound posts; no intake change made.
 - New Disclosure records ingested by this run: 0 confirmed. Latest live generated Disclosure output and collector counts still require verification.
 - $0 spent. No source newly added, so no source-discovery email sent.
+
+## 2026-12-31 08:11 ET — Agent D routing repair
+
+**DETECTED → ROOT CAUSE:** The current feeds.json Disclosure section had an empty feeds array and telegram_only=true. Commit ecfe8a63d19fa4137eb96f970a80917c70d171f5 had removed all eight official DOJ/FBI/NARA/GAO feeds and the House Oversight manual summary, and changed the runtime to suppress external sources and manual summaries. The old source_health.json entries were stale historical records, not proof of current configuration.
+
+**CHANGE MADE:** Restored the eight official feeds from the last known populated configuration at dc3539f647b868481f16fdacb7e672401ef8a3a9, removed telegram_only, restored the existing EBSAlertNetwork X source entry, and restored the previously inspected House Oversight committee release. The existing WAW Telegram intake source was preserved.
+
+- Feed config commit: e75eed204401d39887ae68dfe01ca6bf8178d87e
+- Manual Disclosure item commit: b0ee33a29757680b1627ecb0ce7b6b9af7009a23
+- Update news run: https://github.com/WideAwakeWire/wideawakewire/actions/runs/52970477848 (in progress at last check).
+- Pages run: https://github.com/WideAwakeWire/wideawakewire/actions/runs/52970483131 (pending at last check).
+
+**DISCOVERY:** GovInfo's official RSS directory confirms collection feeds. Three candidates were identified: Congressional Hearings https://www.govinfo.gov/rss/chrg.xml, Congressional Reports https://www.govinfo.gov/rss/crpt.xml, and Federal Register https://www.govinfo.gov/rss/fr.xml. The directory links to these exact endpoints, but direct endpoint inspection failed in the web inspection environment. They are candidates only and were not registered.
+
+**TEST / VERIFIED OUTCOME:** Re-fetched feeds.json and confirmed eight official feeds plus EBSAlertNetwork are restored; re-fetched my_summaries.json and confirmed the House Oversight item is present. Collector ingestion and live Disclosure publication remain pending; no new Disclosure records or newly discovered sources are claimed in this run. Cost: $0.
+
+**Next:** Inspect the collector run and source-health results, verify new official records route into docs/disclosure.xml and the live Disclosure page, then close the handoff only after a successful collector and Pages verification.
