@@ -45,7 +45,8 @@ jobs:
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Cloudflare deploy skipped. Add the CLOUDFLARE_API_TOKEN repository secret after creating a scoped Cloudflare token."
+            echo "::error::Cloudflare deployment cannot proceed: CLOUDFLARE_API_TOKEN repository secret is missing."
+            exit 1
           fi
 
       - name: Apply D1 schema migrations
