@@ -177,7 +177,7 @@ def main():
             message_id = send_message(render_message(story))
         except DeliveryUncertain as error:
             record_uncertain(uncertain, story, error)
-            print("Telegram delivery UNCERTAIN; story held from automatic resend:", story["headline"])
+            print("Telegram delivery UNCERTAIN; story held from automatic resend:", story["headline"], "| transport detail:", str(error)[:240])
             failed.append(story["headline"])
             break
         except Exception as error:
