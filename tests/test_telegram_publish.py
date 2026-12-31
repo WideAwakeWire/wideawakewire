@@ -58,6 +58,7 @@ class TelegramPublisherTests(unittest.TestCase):
                 saved = json.loads((Path(directory) / "uncertain.json").read_text())
                 self.assertEqual(saved["hash"]["status"], "UNCERTAIN")
                 self.assertEqual(saved["hash"]["link"], "https://example.com")
+                self.assertEqual(saved["hash"]["reason"], "timeout")
 
     def test_invalid_news_schema_is_rejected(self):
         with self.assertRaises(ValueError):
