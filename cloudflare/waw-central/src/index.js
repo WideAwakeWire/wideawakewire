@@ -1,7 +1,6 @@
 import { collectDueSources, runtimeNews, runtimeStatus } from "./collector.js";
 import { deliverTelegramDigest, importLegacyLedgersChunk } from "./telegram.js";
 
-const SITE_NEWS = "https://waw-central.ckris-mobile.workers.dev/news.json";
 const RUNS_API = "https://api.github.com/repos/WideAwakeWire/wideawakewire/actions/runs?per_page=1";
 const EXECUTION_QUEUE = "https://raw.githubusercontent.com/WideAwakeWire/wideawakewire/main/ops/continuous_execution_queue.json";
 const LATEST_HEALTH = "https://raw.githubusercontent.com/WideAwakeWire/wideawakewire/main/ops/qo_health_report.json";
@@ -116,7 +115,7 @@ async function checkedFetch(url, headers = {}) {
 
 async function status(env) {
   const [siteResult, githubResult, queueResult, healthResult, runtime] = await Promise.all([
-    checkedFetch(SITE_NEWS),
+    runtimeNews(env).then(data => ({ ok: true, data })).catch(error => ({ ok: false, detail: String(error).slice(0, 180) })),
     checkedFetch(RUNS_API, { "accept": "application/vnd.github+json", "user-agent": "WAW-Central-ReadOnly" }),
     checkedFetch(EXECUTION_QUEUE),
     checkedFetch(LATEST_HEALTH),
@@ -126,7 +125,7 @@ async function status(env) {
   let website = { ok: false, detail: siteResult.detail || "Feed unavailable" };
   if (siteResult.ok) {
     try {
-      const payload = await siteResult.response.json();
+      const payload = siteResult.data;
       const updated = payload.updated || payload.generated_at || payload.timestamp || null;
       let age = null;
       if (updated) {
@@ -134,7 +133,7 @@ async function status(env) {
         if (Number.isFinite(parsed)) age = Math.max(0, Math.round((Date.now() - parsed) / 60000));
       }
       news = { updated, age_minutes: age };
-      website = { ok: true, detail: "Public news.json responds successfully" };
+      website = { ok: Array.isArray(payload.sections), detail: Array.isArray(payload.sections) ? "D1-backed public news feed responds successfully" : "D1 feed did not contain a sections array" };
     } catch {
       website = { ok: false, detail: "Feed responded but was not valid JSON" };
     }
