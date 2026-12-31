@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-30T23:42:06.762664-05:00",
-  "issue_count": 25,
+  "created_at_et": "2026-12-31T03:02:14.630075-05:00",
+  "issue_count": 28,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,6 +13,30 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
+    {
+      "source": "rv/Dinar Recaps — MilitiaMan",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=Militiaman&format=rss failed: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+      "last_failure": "2026-12-31T08:00:36.121810+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/Dinar Recaps — MarkZ highlights",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=MarkZ&format=rss failed: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+      "last_failure": "2026-12-31T08:00:36.121810+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/Dinar Recaps — Frank26 highlights",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dinarrecaps.com/our-blog?category=Frank26&format=rss failed: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+      "last_failure": "2026-12-31T08:00:36.121810+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
