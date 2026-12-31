@@ -201,5 +201,12 @@
     "recorded_at": "2026-12-31T11:16:49.697644+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "5e6b677f12af3f1c54f3023823fa211bcec63854b9e83ca78b64d95d657e5297": {
+    "headline": "Ozempic Is Changing What Americans Spend On Groceries — And What They Order At The Bar",
+    "link": "https://www.dailywire.com/news/ozempic-is-changing-what-americans-spend-on-groceries-and-what-they-order-at-the-bar",
+    "recorded_at": "2026-12-31T13:11:35.100221+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
