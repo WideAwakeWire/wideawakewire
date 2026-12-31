@@ -135,6 +135,9 @@ def feed_job(f):
         items = read_feed(f["name"], url, f.get("kind", "alt"), f.get("details", True), f.get("fetch_audio", False), f.get("channel"))
         if f.get("title_match"):
             items = [i for i in items if any(k.lower() in i["title"].lower() for k in f["title_match"])]
+        if f.get("always_disclosure"):
+            for item in items:
+                item["explicit_section_label"] = True
         return items
     if f.get("url"):
         try:

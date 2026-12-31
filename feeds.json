@@ -689,6 +689,18 @@
           "kind": "alt",
           "url": "https://www.fbi.gov/feeds/congressional-testimony/rss.xml",
           "site": "https://www.fbi.gov/feeds/congressional-testimony"
+        },
+        {
+          "name": "U.S. GAO — Reports & Testimonies (Official)",
+          "kind": "alt",
+          "url": "https://www.gao.gov/rss/reports.xml",
+          "always_disclosure": true
+        },
+        {
+          "name": "U.S. GAO — Press Releases (Official)",
+          "kind": "alt",
+          "url": "https://www.gao.gov/rss/press.xml",
+          "always_disclosure": true
         }
       ],
       "telegram": [

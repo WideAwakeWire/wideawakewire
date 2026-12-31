@@ -46,12 +46,14 @@ function parseRss(xml, source, now) {
     const media = block.match(/<(?:enclosure|media:content|media:thumbnail)\b[^>]*\burl=["']([^"']+)["'][^>]*>/i);
     const image = block.match(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/i);
     if ((config.title_match || []).length && !config.title_match.some(term=>title.toLowerCase().includes(String(term).toLowerCase()))) continue;
-    items.push({
+    const item = {
       title, source: source.source_name, link, time: new Date(timestamp).toISOString(),
       kind: config.kind || "alt", summary,
       image: media ? decodeEntities(media[1]) : (image ? decodeEntities(image[1]) : ""),
       media: null, tg: config.channel || ""
-    });
+    };
+    if (config.always_disclosure === true) item.explicit_section_label = true;
+    items.push(item);
   }
   return items.sort((a, b) => b.time.localeCompare(a.time)).slice(0, MAX_ITEMS_PER_SOURCE);
 }
@@ -71,7 +73,8 @@ function sourceDescriptors(config) {
         source_type: "rss", source_url: feed.url || "", enabled,
         poll_minutes: Math.max(DEFAULT_POLL_MINUTES, Number(feed.poll_interval_hours || 0) * 60 || DEFAULT_POLL_MINUTES),
         config: { kind: feed.kind || "alt", keep_hours: keep, topics: section.topics || [], site: feed.site || "",
-          details: feed.details !== false, title_match: feed.title_match || [], channel: feed.channel || "" }
+          details: feed.details !== false, title_match: feed.title_match || [], channel: feed.channel || "",
+          always_disclosure: feed.always_disclosure === true }
       });
     }
     for (const raw of section.telegram || []) {
