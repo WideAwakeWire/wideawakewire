@@ -1,9 +1,8 @@
 import { collectDueSources, runtimeNews, runtimeStatus } from "./collector.js";
 import { deliverTelegramDigest, importLegacyLedgersChunk } from "./telegram.js";
 
-const SITE_NEWS = "https://raw.githubusercontent.com/WideAwakeWire/wideawakewire/main/docs/news.json";
+const SITE_NEWS = "https://waw-central.ckris-mobile.workers.dev/news.json";
 const RUNS_API = "https://api.github.com/repos/WideAwakeWire/wideawakewire/actions/runs?per_page=1";
-const SOURCE_HEALTH = "https://raw.githubusercontent.com/WideAwakeWire/wideawakewire/main/source_health.json";
 const EXECUTION_QUEUE = "https://raw.githubusercontent.com/WideAwakeWire/wideawakewire/main/ops/continuous_execution_queue.json";
 const LATEST_HEALTH = "https://raw.githubusercontent.com/WideAwakeWire/wideawakewire/main/ops/qo_health_report.json";
 const DYNAMIC_ASSETS = {
@@ -115,13 +114,13 @@ async function checkedFetch(url, headers = {}) {
   }
 }
 
-async function status() {
-  const [siteResult, githubResult, sourceResult, queueResult, healthResult] = await Promise.all([
+async function status(env) {
+  const [siteResult, githubResult, queueResult, healthResult, runtime] = await Promise.all([
     checkedFetch(SITE_NEWS),
     checkedFetch(RUNS_API, { "accept": "application/vnd.github+json", "user-agent": "WAW-Central-ReadOnly" }),
-    checkedFetch(SOURCE_HEALTH),
     checkedFetch(EXECUTION_QUEUE),
-    checkedFetch(LATEST_HEALTH)
+    checkedFetch(LATEST_HEALTH),
+    runtimeStatus(env)
   ]);
   let news = { updated: null, age_minutes: null };
   let website = { ok: false, detail: siteResult.detail || "Feed unavailable" };
@@ -154,22 +153,17 @@ async function status() {
     }
   }
   const operations = {
-    source_health: { available: false, total: 0, healthy: 0, issues: 0, updated: null, detail: sourceResult.detail || "Source-health data unavailable" },
+    source_health: { available: false, total: 0, healthy: 0, issues: 0, updated: null, detail: "Runtime source health unavailable" },
     queue: { available: false, total: 0, active: 0, updated: null, detail: queueResult.detail || "Execution queue unavailable" },
     latest_report: { available: false, result: null, timestamp: null, source_faults: null, detail: healthResult.detail || "Operations report unavailable" }
   };
-  if (sourceResult.ok) {
-    try {
-      const sources = await sourceResult.response.json();
-      const records = Object.values(sources).filter(value => value && typeof value === "object");
-      const healthy = records.filter(value => String(value.status || "").toUpperCase() === "HEALTHY").length;
-      const timestamps = records.map(value => Date.parse(value.last_success || "")).filter(Number.isFinite);
-      operations.source_health = {
-        available: true, total: records.length, healthy, issues: records.length - healthy,
-        updated: timestamps.length ? new Date(Math.max(...timestamps)).toISOString() : null, detail: null
-      };
-    } catch { operations.source_health.detail = "Source-health data could not be parsed"; }
-  }
+  const sourceRecords = runtime.sources || [];
+  const sourceHealthy = sourceRecords.filter(value => String(value.status || "").toUpperCase() === "HEALTHY").length;
+  const sourceTimestamps = sourceRecords.map(value => Date.parse(value.last_success_at || "")).filter(Number.isFinite);
+  operations.source_health = {
+    available: true, total: sourceRecords.length, healthy: sourceHealthy, issues: sourceRecords.length - sourceHealthy,
+    updated: sourceTimestamps.length ? new Date(Math.max(...sourceTimestamps)).toISOString() : null, detail: null
+  };
   if (queueResult.ok) {
     try {
       const payload = await queueResult.response.json();
@@ -207,7 +201,7 @@ export default {
     const url = new URL(request.url);
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
     if (env.WAW_PUBLIC_FEED_MODE === "enabled" && (url.pathname === "/news.json" || url.pathname === "/rss.xml" || PUBLIC_XML_SECTIONS.has(url.pathname))) return publicFeedResponse(request, env, url.pathname);
-    if (url.pathname === "/api/status") return json(await status());
+    if (url.pathname === "/api/status") return json(await status(env));
     if (url.pathname === "/api/runtime/status") return json(await runtimeStatus(env));
     if (url.pathname === "/api/runtime/news.json") return json(await runtimeNews(env));
     if (url.pathname === "/central" || url.pathname.startsWith("/central/")) return new Response(PAGE, {
