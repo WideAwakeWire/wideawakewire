@@ -82,6 +82,10 @@ jobs:
           set -euo pipefail
           base="https://waw-central.ckris-mobile.workers.dev"
           curl --fail --silent --show-error "$base/" | grep "Wide Awake Wire" >/dev/null
+          page_type=$(curl --fail --silent --show-error --output /dev/null --write-out '%{content_type}' "$base/rv/")
+          test "$page_type" = "text/html; charset=utf-8"
+          sitemap_type=$(curl --fail --silent --show-error --output /dev/null --write-out '%{content_type}' "$base/sitemap.xml")
+          test "$sitemap_type" = "application/xml; charset=utf-8"
           curl --fail --silent --show-error "$base/news.json" | python -c 'import json,sys; assert isinstance(json.load(sys.stdin), dict)'
           curl --fail --silent --show-error "$base/central" | grep "WIDE AWAKE WIRE" >/dev/null
           curl --fail --silent --show-error "$base/api/status" | python -c 'import json,sys; d=json.load(sys.stdin); assert "website" in d and "operations" in d'
