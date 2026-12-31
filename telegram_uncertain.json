@@ -208,5 +208,12 @@
     "recorded_at": "2026-12-31T13:11:35.100221+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "525cc302a27b47bbcc4fb31a548e175291c54780cd9c7fa5b2f3c6c3cf3e9a19": {
+    "headline": "Flashback: Russia Recruited Up to 15,000 Cubans for War Against Ukraine, Intelligence Says",
+    "link": "https://www.thegatewaypundit.com/2026/12/communist-cubas-dirty-little-secret-russia-recruited-up/",
+    "recorded_at": "2026-12-31T16:31:38.367839+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
