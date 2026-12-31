@@ -1,6 +1,6 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-31T04:32:11.867700-05:00",
+  "timestamp_et": "2026-12-31T04:46:58.082075-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
@@ -20,7 +20,7 @@
     "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2026-12-31T09:30:41.646556+00:00",
+    "updated": "2026-12-31T09:45:27.659543+00:00",
     "age_seconds": 90,
     "max_age_seconds": 2700,
     "stale": false
@@ -64,10 +64,10 @@
     {
       "source": "rv/X @BatDudeUpdates",
       "status": "QUARANTINED",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-30T09:45:26.956057+00:00",
-      "disabled_until": "2026-12-31T09:45:26.956057+00:00"
+      "last_failure": "2026-12-31T09:45:27.659543+00:00",
+      "disabled_until": "2027-01-01T09:45:27.659543+00:00"
     },
     {
       "source": "usa/Reuters",
@@ -230,6 +230,6 @@
       "disabled_until": "2026-12-31T06:45:42.858174+00:00"
     }
   ],
-  "duration_seconds": 0.99,
-  "commit": "c0de1589fec5e119eec7617de62cb9101d82a0a1"
+  "duration_seconds": 0.64,
+  "commit": "6b934dccf991b87de91299ffe82c326c0fd54c5d"
 }
