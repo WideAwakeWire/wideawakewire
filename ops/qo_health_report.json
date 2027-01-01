@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-01T01:01:28.022616-05:00",
+  "timestamp_et": "2027-01-01T01:16:54.608469-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=56s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=89s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (38 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-01T06:00:31.925607+00:00",
-    "age_seconds": 56,
+    "updated": "2027-01-01T06:15:25.387157+00:00",
+    "age_seconds": 89,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -32,66 +32,66 @@
     {
       "source": "rv/RVhighlights",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "rv/DailyRvXrpMain",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "rv/mikebara33",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "rv/MelaniastasiaRomanov",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "rv/bigdad1976",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "rv/GESARA_Show_Intel",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "rv/GESARAShow",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "rv/ResetIntelligenceOfficial",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "rv/X @wolviechosenone",
@@ -152,10 +152,10 @@
     {
       "source": "usa/RealDonaldoTrumpo",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -304,36 +304,36 @@
     {
       "source": "rv/wideawakewire",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "usa/wideawakewire",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "world/wideawakewire",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     },
     {
       "source": "disclosure/wideawakewire",
       "status": "QUARANTINED",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-      "last_failure": "2027-01-01T05:15:21.612572+00:00",
-      "disabled_until": "2027-01-01T06:15:21.612572+00:00"
+      "last_failure": "2027-01-01T06:15:25.387157+00:00",
+      "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     }
   ],
-  "duration_seconds": 0.45,
-  "commit": "7e904f1c8016b9232f97f797027d8f7b6f7598cf"
+  "duration_seconds": 1.36,
+  "commit": "b9a745b4d437907386d0b91cbb4fd73f5e7f710f"
 }
