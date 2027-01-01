@@ -23,6 +23,7 @@ UNCERTAIN_FILE = Path("telegram_uncertain.json")
 DISCARDED_FILE = Path("telegram_discarded.json")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 DESTINATION_CHAT_ID = "@breaking911_911"  # WAW Telegram publication destination; never use the chat/community group.
+CHAT_ID = DESTINATION_CHAT_ID  # Backward-compatible name used by the publisher tests.
 ICONS = {"usa":"🇺🇸","worldwide":"🌎","rv":"🚐","wealth":"🏦","disclosure":"🔎","investigations":"📂"}
 
 class DeliveryUncertain(RuntimeError):
@@ -62,7 +63,7 @@ def send_message(message, opener=None, sleeper=time.sleep):
     opener = opener or urllib.request.urlopen
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     data = urllib.parse.urlencode({
-        "chat_id": DESTINATION_CHAT_ID, "text": message, "parse_mode": "HTML",
+        "chat_id": CHAT_ID, "text": message, "parse_mode": "HTML",
         "disable_web_page_preview": "false"
     }).encode("utf-8")
     for attempt in range(2):
