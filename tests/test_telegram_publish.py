@@ -11,15 +11,17 @@ class FakeResponse:
 
 class TelegramPublisherTests(unittest.TestCase):
     def test_send_calls_api_and_returns_message_id(self):
-        with patch.object(publisher, "BOT_TOKEN", "test-token"), patch.object(publisher, "CHAT_ID", "@test"):
+        with patch.object(publisher, "BOT_TOKEN", "test-token"):
             calls = []
             def opener(request, timeout):
-                calls.append((request.full_url, timeout))
+                calls.append((request.full_url, timeout, request.data))
                 return FakeResponse({"ok": True, "result": {"message_id": 42}})
             self.assertEqual(publisher.send_message("test", opener=opener), 42)
             self.assertEqual(len(calls), 1)
             self.assertIn("/sendMessage", calls[0][0])
             self.assertEqual(calls[0][1], 30)
+            import urllib.parse
+            self.assertEqual(urllib.parse.parse_qs(calls[0][2].decode())["chat_id"], ["@breaking911_911"])
 
     def test_ambiguous_network_failure_is_not_retried(self):
         import urllib.error
