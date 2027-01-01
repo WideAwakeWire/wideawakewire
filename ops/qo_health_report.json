@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-01T10:01:32.436093-05:00",
+  "timestamp_et": "2027-01-01T10:12:42.577430-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=61s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=67s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-01T15:00:31.490512+00:00",
-    "age_seconds": 61,
+    "updated": "2027-01-01T15:11:34.917933+00:00",
+    "age_seconds": 67,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -216,10 +216,10 @@
     {
       "source": "rv/X @THE_TNT_TEAM",
       "status": "QUARANTINED",
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-31T15:00:43.687294+00:00",
-      "disabled_until": "2027-01-01T15:00:43.687294+00:00"
+      "last_failure": "2027-01-01T15:11:34.917933+00:00",
+      "disabled_until": "2027-01-02T15:11:34.917933+00:00"
     },
     {
       "source": "rv/X @DinarUpdates",
@@ -254,6 +254,6 @@
       "disabled_until": "2027-01-01T20:30:29.885163+00:00"
     }
   ],
-  "duration_seconds": 2.47,
-  "commit": "3d8e09c51900a4e0d884d9295c68d339eff201c9"
+  "duration_seconds": 1.1,
+  "commit": "befcca53ee1404cf7a7d5c01c692b22646887d81"
 }
