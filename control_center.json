@@ -310,6 +310,18 @@
       "telegram_intake": "none",
       "telegram_labeling": "none",
       "rule": "Do not send, import, or classify posts from @wideawakewire or any other Telegram channel into this section."
+    },
+    "disclosure": {
+      "section_id": "disclosure",
+      "section_name": "Disclosure",
+      "only_source": "https://t.me/wideawakewire",
+      "telegram_intake": "only",
+      "required_labels": [
+        "DISCLOSURE"
+      ],
+      "forwarding": "Forward eligible explicitly DISCLOSURE-labeled posts from @wideawakewire to the WAW website Disclosure section.",
+      "other_sources": "none",
+      "rule": "The Disclosure website section receives content only from https://t.me/wideawakewire. Do not add RSS, X, other Telegram channels, or other external sources to this section. Only posts explicitly marked DISCLOSURE are eligible."
     }
   },
   "cloudflare_implementation": {
