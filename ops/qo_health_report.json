@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-01T08:01:53.751179-05:00",
+  "timestamp_et": "2027-01-01T08:16:35.771932-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=63s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=74s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 31",
-    "Source circuit breaker: 26 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
+    "Source circuit breaker: 27 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-01T13:00:49.971462+00:00",
-    "age_seconds": 63,
+    "updated": "2027-01-01T13:15:21.068849+00:00",
+    "age_seconds": 74,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -176,10 +176,10 @@
     {
       "source": "rv/X @DinarWatchTeam",
       "status": "QUARANTINED",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-31T01:15:27.732194+00:00",
-      "disabled_until": "2027-01-01T01:15:27.732194+00:00"
+      "last_failure": "2027-01-01T13:15:21.068849+00:00",
+      "disabled_until": "2027-01-02T13:15:21.068849+00:00"
     },
     {
       "source": "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)",
@@ -236,8 +236,16 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-31T18:45:30.085636+00:00",
       "disabled_until": "2027-01-01T18:45:30.085636+00:00"
+    },
+    {
+      "source": "rv/X @RVhighlights",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2027-01-01T13:15:21.068849+00:00",
+      "disabled_until": "2027-01-01T19:15:21.068849+00:00"
     }
   ],
-  "duration_seconds": 1.47,
-  "commit": "dfb4a271c74ea2a2e1a1aa1370d63675e8d7c0c9"
+  "duration_seconds": 0.97,
+  "commit": "9face83e7d488ca8e2d44dde95f45f13ec501243"
 }

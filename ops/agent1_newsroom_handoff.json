@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2027-01-01T05:47:04.241492-05:00",
-  "issue_count": 26,
+  "created_at_et": "2027-01-01T08:16:35.771932-05:00",
+  "issue_count": 27,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -160,10 +160,10 @@
     {
       "source": "rv/X @DinarWatchTeam",
       "status": "QUARANTINED",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-31T01:15:27.732194+00:00",
-      "disabled_until": "2027-01-01T01:15:27.732194+00:00"
+      "last_failure": "2027-01-01T13:15:21.068849+00:00",
+      "disabled_until": "2027-01-02T13:15:21.068849+00:00"
     },
     {
       "source": "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)",
@@ -220,6 +220,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-31T18:45:30.085636+00:00",
       "disabled_until": "2027-01-01T18:45:30.085636+00:00"
+    },
+    {
+      "source": "rv/X @RVhighlights",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_failure": "2027-01-01T13:15:21.068849+00:00",
+      "disabled_until": "2027-01-01T19:15:21.068849+00:00"
     }
   ]
 }
