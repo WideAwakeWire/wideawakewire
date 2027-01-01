@@ -255,9 +255,9 @@ def read_bruce_archive(url, cutoff):
     return out
 
 def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None, include_authored=False, section_id=None):
-    """Read configured Telegram sources. The WAW channel is classified by desk:
-    RV and Disclosure use post content; USA and Worldwide require desk labels.
-    WAW-authored distribution copies are excluded to prevent loops.
+    """Read configured Telegram sources. Every WAW intake post requires its
+    section label, either at the start of the post or as the immediately
+    preceding label-only Telegram message. WAW distribution copies are excluded.
     """
     out, url = [], f"https://t.me/s/{chan}"
     mine = chan.lower() in {"breaking911_911", "breaking911911", "wideawakewire"}
@@ -306,45 +306,12 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             # A manual desk label is the authority for intake. Telegram's public
             # preview does not consistently expose forwarded_from metadata for
             # every forwarded/copied post, so do not require that HTML marker.
-            # Accept either a label at the start of this post or the immediately
-            # preceding label-only post (within 120 seconds).
+            # Accept a label at the start of the message or a label-only post
+            # immediately before it. No elapsed-time limit: adjacency is the rule.
             manual_label = bool(required_labels and msg and re.match(mark, clean(msg.group(1)), re.I))
             number = int(post.group(1).split("/")[-1])
-            adjacent_label = bool(required_labels and number - 1 in notes and dt and notes[number - 1]
-                                  and abs((dt - notes[number - 1]).total_seconds()) <= 120)
-            # @wideawakewire is the only website intake channel. RV and Disclosure
-            # are classified from the actual post and preview content; neither requires
-            # a manual label. USA and Worldwide continue to require their desk labels.
-            unlabelled_waw = mine and chan.lower() == "wideawakewire" and not (manual_label or adjacent_label)
-            if mine and not (manual_label or adjacent_label) and not (unlabelled_waw and section_id in {"rv", "disclosure"}):
-                continue
-            if unlabelled_waw:
-                body = clean(msg.group(1)) if msg else ""
-                body = re.sub(r"https?://\\S+", " ", body).strip()
-                pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
-                ptitle = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
-                pdesc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
-                title = clean(ptitle.group(1)) if ptitle else ""
-                description = clean(pdesc.group(1)) if pdesc else ""
-                classification = " ".join(x for x in (body, title, description) if x)
-                if section_id == "rv" and not pick_topic(norm(classification), topics, norm(classification)):
-                    continue
-                if section_id == "disclosure" and not is_disclosure_story({"title": body or title, "summary": description}):
-                    continue
-                display = body or " ".join(x for x in (title, description) if x)
-                media = find_media(block)
-                if not media and any(k in block for k in TG_MEDIA):
-                    media = {"type": "tg", "post": post.group(1)}
-                if not display and media:
-                    display = "Video or audio post"
-                if display or media:
-                    first = display[:160] if display else "Video or audio post"
-                    item = {"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt,
-                            "kind": "alt", "summary": lines(display[len(first):]), "image": find_image(block),
-                            "media": media, "tg": tg}
-                    if section_id == "disclosure":
-                        item["disclosure_classified"] = True
-                    out.append(item)
+            adjacent_label = bool(required_labels and number - 1 in notes)
+            if mine and chan.lower() == "wideawakewire" and not (manual_label or adjacent_label):
                 continue
             if not topics or required_labels:            # plain channel or explicitly labeled intake: include text, video and audio posts
                 body = clean(msg.group(1)) if msg else ""
@@ -842,12 +809,6 @@ def main():
                 if s["id"] == "rv":
                     routed_to_usa.extend(i for i in got if i.get("route_section") == "usa")
                     got = [i for i in got if i.get("route_section") != "usa"]
-                if s["id"] == "disclosure":
-                    # Keep only genuine hidden-information revelations in Disclosure.
-                    # Routine DOJ/FBI/legal/government updates are sent to USA Breaking.
-                    disclosure_items = [i for i in got if is_disclosure_story(i)]
-                    routed_to_usa.extend(i for i in got if not is_disclosure_story(i))
-                    got = disclosure_items
                 items += got
                 print(f"ok   {health_key}: {len(got)}")
         if s["id"] == "rv":
