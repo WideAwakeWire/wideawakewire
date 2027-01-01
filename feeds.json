@@ -409,7 +409,10 @@
           "name": "wideawakewire",
           "label": "Wide Awake Wire Telegram — RV intake",
           "pages": 30,
-          "include_authored": true
+          "include_authored": true,
+          "required_labels": [
+            "RV"
+          ]
         }
       ],
       "bruce_archive": "https://bigcalluniverse.com/callarchive/",
@@ -529,7 +532,11 @@
           "name": "wideawakewire",
           "label": "Wide Awake Wire Telegram — Disclosure intake",
           "pages": 30,
-          "include_authored": true
+          "include_authored": true,
+          "required_labels": [
+            "DISCLOSURE",
+            "DISCLOSURES"
+          ]
         }
       ],
       "topics": [],
