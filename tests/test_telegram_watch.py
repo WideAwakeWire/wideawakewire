@@ -1,5 +1,5 @@
 import unittest
-from telegram_watch import merge_section_groups
+from telegram_watch import merge_section_groups, validate_media_card_separation
 
 
 class TelegramWatcherTests(unittest.TestCase):
@@ -39,6 +39,26 @@ class TelegramWatcherTests(unittest.TestCase):
         result = merge_section_groups(existing, incoming)
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["sources"][0]["link"], "https://t.me/wideawakewire/8")
+
+
+    def test_rejects_distinct_generic_media_posts_merged_into_one_card(self):
+        groups = [{
+            "headline": "Video or audio post",
+            "sources": [
+                {"title": "Video or audio post", "link": "https://t.me/wideawakewire/64"},
+                {"title": "Video or audio post", "link": "https://t.me/wideawakewire/66"},
+            ],
+        }]
+        with self.assertRaisesRegex(RuntimeError, "merged into one card"):
+            validate_media_card_separation(groups)
+
+    def test_accepts_separate_generic_media_cards(self):
+        groups = [
+            {"headline": "Video or audio post", "sources": [{"title": "Video or audio post", "link": "https://t.me/wideawakewire/64"}]},
+            {"headline": "Video or audio post", "sources": [{"title": "Video or audio post", "link": "https://t.me/wideawakewire/66"}]},
+            {"headline": "Video or audio post", "sources": [{"title": "Video or audio post", "link": "https://t.me/wideawakewire/68"}]},
+        ]
+        self.assertEqual(validate_media_card_separation(groups), 3)
 
 if __name__ == "__main__":
     unittest.main()
