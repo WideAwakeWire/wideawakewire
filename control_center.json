@@ -169,18 +169,16 @@
       "status": "RV collection runs first in the current scheduled pipeline; mandatory editorial/media QA rules are recorded; deep AI media review remains a separate capability gap"
     },
     "agentD": {
-      "name": "Disclosure",
+      "name": "Government Records & Disclosures",
       "scope": [
+        "government records",
+        "official document repositories",
         "government disclosures",
-        "independent researchers",
-        "politics",
-        "technology",
-        "history",
-        "health",
-        "other fields"
+        "independent watchdog and investigative organizations",
+        "public records and source directories"
       ],
       "intake_channel": "none",
-      "status": "No Telegram intake. Disclosure content must come from its separately configured research/editorial sources; never import from @wideawakewire or any Telegram channel."
+      "status": "The Government Records & Disclosures website section does not receive posts from Telegram. No Telegram channel intake, forwarding, or Telegram labeling is used for this section. Its content comes from its configured government and independent records/disclosure sources."
     },
     "agentQA": {
       "name": "Independent Quality Audit",
@@ -306,10 +304,12 @@
       ],
       "remove_broken_feed": "Remove the Dinar Revaluation / Blogspot Bruce RSS endpoint; no fallback to additional Bruce feeds."
     },
-    "disclosure": {
-      "telegram_intake": "disabled",
-      "telegram_source": "none",
-      "label_requirement": "none"
+    "government_records_disclosures": {
+      "section_id": "investigations",
+      "section_name": "Government Records & Disclosures",
+      "telegram_intake": "none",
+      "telegram_labeling": "none",
+      "rule": "Do not send, import, or classify posts from @wideawakewire or any other Telegram channel into this section."
     }
   },
   "cloudflare_implementation": {
