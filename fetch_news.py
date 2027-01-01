@@ -332,14 +332,26 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                     elif not noted:
                         continue
                     if mine:
-                        body = re.sub(r"https?://\S+", " ", body).strip()
-                        desc = re.search(r'link_preview_(?:title|description)[^>]*>(.*?)</div>', block, re.S)
-                        if not body and desc:
-                            body = clean(desc.group(1))
+                        body = re.sub(r"https?://\\S+", " ", body).strip()
+                        preview_title_match = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
+                        preview_desc_match = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
+                        preview_title = clean(preview_title_match.group(1)) if preview_title_match else ""
+                        preview_desc = clean(preview_desc_match.group(1)) if preview_desc_match else ""
+                        if not body and preview_title:
+                            body = preview_title + (". " + preview_desc if preview_desc else "")
+                        elif not body and preview_desc:
+                            body = preview_desc
+                        # TNT is a registered priority RV source. Telegram previews can
+                        # expose TNT branding even when the forwarded caption is absent.
+                        tnt_clue = bool(re.search(r"\\bTNT\\b|THE_TNT_TEAM|TNTRAYREN98|TNT Tony", block, re.I))
+                        if not body and tnt_clue and section_id == "rv":
+                            body = "TNT / TNT Tony — RV update. Source preview identifies TNT, but no readable caption or transcript was exposed."
                 if not body and media:
-                    body = "Video or audio post" if mine else "Video or audio post from " + label
+                    body = ("RV media update — source details unavailable. Open the original Telegram post for review."
+                            if mine and section_id == "rv" else
+                            "Media update from " + label + " — source details unavailable.")
                 if body or media:
-                    first = body[:160] if body else "Video or audio post"
+                    first = body[:160] if body else "Media update — source details unavailable"
                     out.append({"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt, "kind": "alt",
                                 "summary": lines(body[len(first):]), "image": find_image(block),
                                 "media": media, "tg": tg,
