@@ -88,6 +88,8 @@ def send_message(message, opener=None, sleeper=time.sleep):
     raise RuntimeError("Telegram rate limit persisted after one safe retry")
 
 def build_stories(news):
+    # Deliberately publish only ordinary section stories. The separate news["top5"]
+    # roundup is for social-media drafts only and must never create Telegram duplicates.
     stories = []
     for section in news["sections"]:
         if section.get("enabled") is not True:
