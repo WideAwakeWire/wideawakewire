@@ -1,6 +1,6 @@
 {
   "project": "Wide Awake Wire",
-  "updated_at": "2027-01-01T12:51:00Z",
+  "updated_at": "2027-01-01T13:38:13Z",
   "budget_usd": 0,
   "operating_rules": {
     "publish_requires_explicit_approval": true,
@@ -206,6 +206,92 @@
       "website_deployment": "GitHub Pages deployment for commit 7ff129469a02af4d527b632039a5c4cfd22c7ef8 completed successfully (run 53140772976). This commit contains the homepage Top 5 box and populated top5 data.",
       "telegram_exclusion_test": "telegram_publish.py reads only news.sections; the separate top5 field is not included in Telegram messages. Regression test added in tests/test_telegram_publish.py. Current Update news workflow validation step passed after compatibility fix; full collection/delivery run remains in progress.",
       "daily_automation": "WAW Social & Growth Agent re-enabled; status active; daily flexible schedule, next run 2027-01-01 08:00 AM America/New_York. Top 5 social-only instructions appended."
+    },
+    {
+      "date_et": "2027-01-01",
+      "time_et": "08:38",
+      "status": "completed_research_and_handoff; top5_social_asset_blocked_by_invalid_site_box",
+      "opportunity_and_evidence": "Fresh organic search opportunity: XRP January 2027 escrow. XRP Insights ledger snapshot at XRP Ledger #109,384,529 (2027-01-01 12:20 UTC) reports one 500,000,000 XRP escrow finished at 11:50:32 UTC and another 500,000,000 XRP still unlocked-but-not-finished. Official XRPL docs state EscrowFinish is the transaction that delivers escrowed funds; any account may submit it. This does not establish a sale, exchange-rate change, or price effect.",
+      "source_urls": [
+        "https://xrp-insights.com/xrp-radar/escrow",
+        "https://xrpl.org/docs/references/protocol/transactions/types/escrowfinish",
+        "https://xrpl.org/docs/concepts/payment-types/escrow",
+        "https://ripple.com/insights/explanation-ripples-xrp-escrow/"
+      ],
+      "waw_destination_url": "https://wideawakewire.github.io/wideawakewire/wealth/",
+      "tangible_asset": {
+        "type": "SEO package and short-video script/storyboard",
+        "title": "XRP January 2027 Escrow: 500 Million Released, 500 Million Still Locked",
+        "platform": "YouTube Shorts and TikTok (script only; no media generated/exported)",
+        "status": "SCRIPT-READY, NOT VIDEO-EXPORTED",
+        "voiceover": "Did one billion XRP enter circulation on January 1? Not all at once. The XRP Ledger snapshot at 12:20 UTC showed one 500-million-XRP escrow had completed, while another 500 million remained on the ledger. Why the difference? An escrow becoming eligible is not the same as funds moving. The XRP Ledger requires a separate EscrowFinish transaction to deliver the funds. This ledger activity does not prove Ripple sold the XRP, and it does not predict XRP's price. We separate the on-chain facts from the speculation at Wide Awake Wire.",
+        "storyboard": [
+          "0–4s: On-screen title: “1 BILLION XRP? Not one single unlock event.”",
+          "4–10s: Split-screen figures: “500M completed” / “500M still pending” with timestamp “Ledger snapshot: Jan 1, 12:20 UTC”.",
+          "10–19s: Simple timeline graphic: “Eligibility time → EscrowFinish transaction → funds delivered”.",
+          "19–26s: On-screen clarification: “Not proof of a sale. Not a price forecast.”",
+          "26–30s: WAW logo/end card and CTA: “Read the facts at Wide Awake Wire — Wealth & Financial Freedom.”"
+        ],
+        "thumbnail_brief": "Clean XRP ledger graphic with two clearly separated 500M figures, one marked completed and one pending; headline “WHAT ACTUALLY UNLOCKED?”; no price predictions or redemption imagery.",
+        "description": "A January 1, 2027 XRP Ledger snapshot showed 500 million XRP released from one escrow while another 500 million remained pending. XRPL documentation explains that eligibility and delivery are separate: EscrowFinish is the transaction that delivers escrowed funds. This is not evidence of a sale or a price forecast. Sources: https://xrp-insights.com/xrp-radar/escrow and https://xrpl.org/docs/references/protocol/transactions/types/escrowfinish",
+        "keywords": [
+          "XRP escrow January 2027",
+          "500 million XRP released",
+          "XRPL EscrowFinish",
+          "Ripple escrow",
+          "XRP Ledger escrow"
+        ]
+      },
+      "account_status": {
+        "facebook_pages": {
+          "account_id": "1529943756864995",
+          "connection_active": true,
+          "can_publish": true,
+          "observed_issue": "Prior real Facebook publication failed with API error 368 / subcode 4854002; Page restriction remains unresolved."
+        },
+        "youtube": {
+          "account_id": "UC7DRN1XaRvdZkqazCbyhD9g",
+          "connection_active": true,
+          "can_publish": true
+        },
+        "x": {
+          "account_id": "1886473751023214592",
+          "connection_active": true,
+          "can_publish": true,
+          "posting_cost": "vidIQ credits required to publish; no X draft/publication attempted."
+        },
+        "tiktok": {
+          "account_id": "_000A4Y75a3pup4QWKH8rMw3ErdYJGTXGrr0",
+          "connection_active": true,
+          "can_publish": true
+        }
+      },
+      "top5_audit": {
+        "current_news_updated": "2027-01-01T13:30:28.118922+00:00",
+        "top5_count": 5,
+        "distinct_stories": true,
+        "section_counts": {
+          "usa": 4,
+          "world": 1
+        },
+        "rule_violation": "The live docs/news.json top5 contains four USA Breaking stories and one Worldwide story, exceeding the maximum two stories per section. It contains no RV or Wealth story and no multi-source story. All five are within the preceding 24 hours, but the selection rules are not met.",
+        "saved_facebook_draft_id": "ad9e9714-e23c-4d0d-8496-d2e9a5b0b51e",
+        "saved_facebook_draft_revision": "6ccce29a",
+        "saved_facebook_draft_status": "draft; confirmed by readback; not published; not scheduled",
+        "draft_mismatch": "Saved Facebook draft uses a previous Top 5 selection with three USA stories, so it also breaches the two-per-section rule and does not match the current homepage Top 5. Do not publish or approve this draft.",
+        "approval_email_thread": "1a2d14b9b23802f7",
+        "approval_state": "No user reply in the approval thread at this check. No approval."
+      },
+      "post_history": "vidIQ returned four Facebook destination rows in the available window: two completed publications, one failed attempt (Facebook API error 368/subcode 4854002), and one older draft. No YouTube, X or TikTok rows were returned. No new publications this run.",
+      "metrics": "YouTube public channel snapshot: 0 subscribers, 0 views, 0 videos as returned by vidIQ at this run (0 credits). Reach, impressions, watch time, retention, referrals, clicks and conversion metrics unavailable in zero-credit reads. Facebook Page and X/TikTok account analytics require 5 vidIQ credits per call and were not used.",
+      "agent1_handoff": "HIGH PRIORITY — Fix Top 5 selection in the newsroom/site generator (Agent 1 owns website code). Current payload: https://wideawakewire.github.io/wideawakewire/news.json ; homepage: https://wideawakewire.github.io/wideawakewire/ . Exact change: select at most two stories per enabled section; only include stories from the last 24 hours; favor corroboration by distinct sources; deduplicate matching stories; choose across all enabled sections including RV and Wealth; render exactly five only when five eligible candidates exist; otherwise show fewer and disclose shortage. Regenerate top5 and invalidate/revise the stale Facebook draft only after a new valid payload exists. Do not alter ordinary Telegram delivery.",
+      "seo_handoff": "HIGH PRIORITY — Consider a short Wealth & Financial Freedom item at https://wideawakewire.github.io/wideawakewire/wealth/ about the January 1 XRP escrow ledger update. Use the exact SEO title and source links above. Explicitly state that the latest supplied tracker snapshot was at 12:20 UTC, showed 500M completed and 500M still pending, and that EscrowFinish—not eligibility alone—delivers funds. Do not infer sale, market impact, RV or a new financial system.",
+      "proposed_et_timing": "Next available WAW social review after Agent 1 confirms a valid Top 5 and Facebook restriction is resolved; no timing scheduled.",
+      "visibility": "No social content published or scheduled.",
+      "approval_reference_if_any": null,
+      "cost_usd": 0,
+      "vidiq_credits_used": 0,
+      "next_action": "Agent 1 to correct Top 5 section caps and add verified XRP ledger explainer if editorially appropriate. Keep current Facebook draft unpublished; obtain fresh approval only after replacing it with a valid current selection. Continue preparing video scripts only until a genuinely free media workflow is verified."
     }
   ],
   "required_run_record_fields": [
