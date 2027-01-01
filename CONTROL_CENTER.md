@@ -2,7 +2,7 @@
 
 ## Operating rules
 
-- The executable agent boundaries and repair process are defined in [AGENT_OPERATING_MANUAL.md](AGENT_OPERATING_MANUAL.md); machine-readable authority is in [ops/repair_policy.json](ops/repair_policy.json), with append-only repair history in [ops/repair_history.jsonl](ops/repair_history.jsonl).
+- The executable agent boundaries and repair process are defined in [AGENT_OPERATING_MANUAL.md](AGENT_OPERATING_MANUAL.md). Its mandatory Telegram intake/card QA procedure applies to every watcher cycle; machine-readable authority is in [ops/repair_policy.json](ops/repair_policy.json), with append-only repair history in [ops/repair_history.jsonl](ops/repair_history.jsonl).
 
 - All schedules and reports use **Eastern Time** (`America/New_York`), not Singapore time.
 - Budget ceiling: **$0** until revenue begins. No paid service, upgrade, promotion or new subscription.
