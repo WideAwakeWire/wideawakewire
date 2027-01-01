@@ -116,17 +116,25 @@ footer{max-width:860px;margin:10px auto 40px;padding:0 16px;color:var(--mut);fon
 .header-group a{font-size:13px}
 @media(max-width:760px){.header-links{grid-template-columns:1fr;gap:9px}.header-group.left,.header-group.right{justify-content:flex-start}.header-group.center{justify-content:center;align-self:stretch}.header-group.center .debtclock-link{align-self:center;margin-inline:auto}.header-group.center .debtclock-seal{margin-inline:auto}.header-group-label{width:100%;margin:0 0 2px}}
 
-/* Daily Top 5 News box — separate from department stories and Telegram publishing. */
-.top5-box{max-width:860px;margin:14px auto;padding:0 16px}
-.top5-card{border:2px solid var(--line);border-left:6px solid #b78318;border-radius:12px;padding:14px 18px;background:var(--card);box-shadow:0 3px 12px #00000012}
-.top5-card h2{margin:0 0 4px;font:800 1.35rem/1.2 system-ui;color:var(--text)}
-.top5-note{margin:0 0 10px;color:var(--mut);font-size:12px}
-.top5-list{margin:0;padding-left:25px;display:grid;gap:10px}
-.top5-list li{padding-left:3px}
-.top5-list a{font-weight:750;color:var(--link);text-decoration:underline}
-.top5-list p{margin:3px 0 0;color:var(--mut);font-size:13px;line-height:1.4}
-.top5-section{display:inline-block;margin-right:6px;color:var(--mut);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-@media(max-width:560px){.top5-box{padding:0 10px}.top5-card{padding:12px}.top5-list{gap:8px}}
+/* Compact, high-energy Top 5 headline ticker. Separate from ordinary Telegram stories. */
+.top5-box{width:100%;max-width:860px;margin:7px auto 10px;padding:0 16px}
+.top5-card{position:relative;overflow:hidden;border:1px solid #ffb52e;border-left:5px solid #ff3030;border-radius:8px;padding:6px 0 7px;background:linear-gradient(105deg,#101827 0%,#182b43 48%,#111827 100%);box-shadow:0 3px 12px #07111f35}
+.top5-head{display:flex;align-items:center;gap:8px;padding:0 10px 5px;color:#fff;font:900 11px/1.1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.top5-flash{display:inline-block;width:7px;height:7px;flex:none;border-radius:50%;background:#ff3434;box-shadow:0 0 9px #ff3434;animation:top5pulse 1s steps(2,end) infinite}
+.top5-daily{margin-left:auto;color:#a9bbd1;font:700 9px/1 system-ui,sans-serif;letter-spacing:.08em}
+@keyframes top5pulse{50%{opacity:.3}}
+.top5-bar{display:flex;overflow:hidden;white-space:nowrap;min-height:22px;border-top:1px solid #ffffff16}
+.top5-bar+.top5-bar{border-top:1px solid #ffffff0d}
+.top5-run{display:flex;flex:none;align-items:center;gap:22px;min-width:max-content;padding:3px 0 3px 14px;animation:top5scroll 42s linear infinite}
+.top5-bar:nth-of-type(3) .top5-run{animation-duration:34s;animation-direction:reverse}
+.top5-card:hover .top5-run,.top5-card:focus-within .top5-run{animation-play-state:paused}
+@keyframes top5scroll{to{transform:translateX(-50%)}}
+.top5-item{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:800 12px/1.25 "Bricolage Grotesque",system-ui,sans-serif}
+.top5-item:after{content:"◆";font-size:7px;color:#8fa2b9;margin-left:12px}
+.top5-item:hover{text-decoration:underline;text-underline-offset:3px}
+.top5-item.c1{color:#ff6868}.top5-item.c2{color:#ffd166}.top5-item.c3{color:#72dcff}.top5-item.c4{color:#b9a1ff}.top5-item.c5{color:#83f0b0}
+@media(max-width:560px){.top5-box{padding:0 9px;margin:5px auto 8px}.top5-card{padding-top:5px}.top5-head{font-size:10px}.top5-item{font-size:11px}.top5-run{gap:16px}}
+@media(prefers-reduced-motion:reduce){.top5-flash{animation:none}.top5-run{animation:none;white-space:normal;min-width:0;flex-wrap:wrap;padding:5px 9px}.top5-bar{overflow:visible}.top5-item{white-space:normal}}
 </style></head><body>
 <div class="notice" role="note"><div class="mq"><span><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span><span aria-hidden="true"><strong>Not verified.</strong> Headlines are collected automatically and published without review. Always check the original source.</span></div></div>
 <header>
@@ -171,7 +179,9 @@ function render(){if(!DATA)return;
  const line=all.map(g=>{const message=tickerMessage(g);return message?`<a href="${esc((g.sources[0]&&g.sources[0].link)||"#")}" target="_blank" rel="noopener"><strong>⚡ ${esc(message)}</strong></a>`:""}).filter(Boolean).join("");
  $("#track").innerHTML=line?line+line:"Waiting for the first update…";
  const top5=(DATA.top5||[]).slice(0,5);
- $("#top5-box").innerHTML=top5.length?'<div class="top5-card"><h2>TOP 5 NEWS</h2><p class="top5-note">Five latest complete stories across WAW desks · original sources linked</p><ol class="top5-list">'+top5.map(item=>'<li><span class="top5-section">'+esc(item.section_name||"News")+'</span><a href="'+esc(item.source_link||"#")+'" target="_blank" rel="noopener">'+esc(item.headline)+'</a><p>'+esc(item.summary||"")+'</p></li>').join("")+'</ol></div>':"";
+ const top5Item=(item,index)=>'<a class="top5-item c'+(index+1)+'" href="'+esc(item.source_link||"#")+'" target="_blank" rel="noopener"><span aria-hidden="true">✦</span>'+esc(item.headline)+'</a>';
+ const top5Row=(items)=>{const html=items.map(item=>top5Item(item,top5.indexOf(item))).join("");return html+html.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');};
+ $("#top5-box").innerHTML=top5.length?'<div class="top5-card" aria-label="Top five news highlights"><div class="top5-head"><span class="top5-flash"></span>TOP 5 NEWS <span class="top5-daily">DAILY HIGHLIGHTS</span></div><div class="top5-bar"><div class="top5-run">'+top5Row(top5.slice(0,3))+'</div></div><div class="top5-bar"><div class="top5-run">'+top5Row(top5.slice(3,5))+'</div></div></div>':"";
 
  const s=secs.find(x=>x.id===cur); if(!s){$("#list").innerHTML='<p class="empty">No news yet. Run the update once (see README).</p>';return}
  if(s.id==="investigations"){
