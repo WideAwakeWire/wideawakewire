@@ -127,7 +127,7 @@ def main():
             fresh = [p for p in posts if p.get("time") and now - keep < p["time"] <= now + timedelta(minutes=5)]
             incoming = fetch_news.group(fresh)
             media_cards = validate_media_card_separation(incoming)
-            print(f\"QA PASS {section_id}: {media_cards} generic media posts each have their own card\")
+            print(f"QA PASS {section_id}: {media_cards} generic media posts each have their own card")
             target = next((s for s in news["sections"] if s["id"] == section_id), None)
             if target is None:
                 raise RuntimeError(f"Missing generated news section: {section_id}")
