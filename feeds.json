@@ -650,9 +650,7 @@
         }
       ],
       "topics": [],
-      "x_accounts": [
-        "EBSAlertNetwork"
-      ],
+      "x_accounts": [],
       "telegram_only": true
     },
     {

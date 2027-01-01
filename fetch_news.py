@@ -273,7 +273,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
         for _ in range(max(1, pages)):
             note_ids, note_oldest = [], None
             for b in get(note_url).split("tgme_widget_message_wrap")[1:]:
-                n = re.search(r'data-post="[^"]+/(\\d+)"', b)
+                n = re.search(r'data-post="[^"]+/(\d+)"', b)
                 w = re.search(r'<time[^>]*datetime="([^"]+)"', b)
                 m = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', b, re.S)
                 if not (n and w):
