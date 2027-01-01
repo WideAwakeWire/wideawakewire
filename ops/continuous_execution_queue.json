@@ -23,7 +23,7 @@
         "Live endpoint/page verification"
       ],
       "scope": "defined_upgrade",
-      "last_run_evidence": "2027-01-01 08:51 ET: inspected docs/index.html at commit 66fe1d4277012605823adaa6a58f7622d14d99c4. Refresh control is wired to load(); load() fetches ./news.json with a timestamp cache-buster and cache:reload, validates response/timestamp, updates DATA and render(), and displays failure state. Automated 15-minute load() is also present. Direct live homepage and Disclosure page opens failed in the browser inspection route (not accessible); therefore desktop/mobile interaction and deployed visual state remain unverified. UPG-01 remains open."
+      "last_run_evidence": "2027-01-01 08:51 ET: inspected docs/index.html at commit 66fe1d4277012605823adaa6a58f7622d14d99c4. Refresh control is wired to load(); load() fetches ./news.json with a timestamp cache-buster and cache:reload, validates response/timestamp, updates DATA and render(), and displays failure state. Automated 15-minute load() is also present. Direct live homepage and Disclosure page opens failed in the browser inspection route (not accessible); therefore desktop/mobile interaction and deployed visual state remain unverified. UPG-01 remains open. Final check 2027-01-01 08:55 ET: Update news run 53147793429 completed SUCCESS; live news.json revision check passed, then Telegram publication and delivery-state persistence succeeded. This proves the refresh pipeline's generated news revision was live before Telegram, but does not substitute for browser interaction testing of desktop/mobile UI or the separate live Disclosure page."
     },
     {
       "id": "UPG-02",
@@ -90,14 +90,14 @@
       "title": "Verify Disclosure feed ingestion and routing",
       "owner": "Agent 1",
       "status": "open_verification",
-      "next_action": "Wait for run 53147793429 live-revision check and Telegram/persistence stages; verify Pages deployment and live Disclosure page. Then test GovInfo candidates in collector before registration.",
+      "next_action": "Verify the queued Pages deployment 53148020766, then test the live Disclosure page and exact current XML/HTML. Validate the three GovInfo feed candidates through the collector before registering them. Keep DISC-01 open until these checks pass.",
       "completion_evidence": [
         "Collector evidence",
         "Disclosure records",
         "Live-page verification"
       ],
       "scope": "ongoing_editorial",
-      "last_run_evidence": "2027-01-01 08:51 ET: Found main-branch regression (feeds=[] and telegram_only=true); restored eight official DOJ/FBI/NARA/GAO feed entries while retaining only wideawakewire as Disclosure Telegram intake. Config commit 4d1a5ee255a0b14c121e2cf5235caeb57ec7119f. Triggered Update news push run 53147793429: validation, fetch and website-data save steps passed; generated docs/disclosure.xml now contains 42 items including official government records (GAO titles). Source-health confirms FBI/NARA fetch success but 0 qualifying items, DOJ 25 prior items, GAO reports 25 prior items, FBI All News still quarantined for XML declaration parse error. Live revision check is still in progress and Telegram remains held until it passes."
+      "last_run_evidence": "2027-01-01 08:51 ET: Found main-branch regression (feeds=[] and telegram_only=true); restored eight official DOJ/FBI/NARA/GAO feed entries while retaining only wideawakewire as Disclosure Telegram intake. Config commit 4d1a5ee255a0b14c121e2cf5235caeb57ec7119f. Triggered Update news push run 53147793429: validation, fetch and website-data save steps passed; generated docs/disclosure.xml now contains 42 items including official government records (GAO titles). Source-health confirms FBI/NARA fetch success but 0 qualifying items, DOJ 25 prior items, GAO reports 25 prior items, FBI All News still quarantined for XML declaration parse error. Live revision check is still in progress and Telegram remains held until it passes. Final result: run 53147793429 completed SUCCESS at 13:54:34Z. All workflow steps passed, including live news.json revision verification, Telegram publish and Telegram state persistence. Log confirms 1 new Telegram story published to @breaking911_911, message ID 9947; URL https://t.me/breaking911_911/9947. This was not a Disclosure-specific Telegram story. The latest Pages build for the post-run ledger commits is queued (run 53148020766); direct live Disclosure page still not verified."
     },
     {
       "id": "SOC-01",
