@@ -58,7 +58,7 @@ Agent QA must independently sample and verify these requirements against the act
 
 The target is one canonical WAW story record with a website item ID, source identifiers, content/media fingerprint, Telegram message ID, category and sync status. A story should be published once and mirrored to the other destination. WAW-authored outbound posts must never be re-ingested as new tips.
 
-Incoming forwarded items are intake, not automatic editorial publication. Research and classify them first. Posts explicitly marked **Disclosure** or **Disclosures** enter the Disclosure desk. Other posts go through the appropriate desk and verification rules.
+Incoming forwarded items are intake, not automatic editorial publication. Research and classify them first. Every post from @wideawakewire must carry a desk label directing it to the WAW website section. A label-only message immediately preceding the story assigns that story to the labeled section: **Disclosure/Disclosures** → Disclosure; **RV** → RV; **USA Breaking/US Breaking** → USA Breaking; **Worldwide/World Wide** → Worldwide. A label may also appear at the beginning of the story itself. Unlabeled posts are not imported into any website section.
 
 **Current status:** website-to-Telegram outbound publishing and selected forwarded intake are present. Full bidirectional reconciliation and a shared publication ledger are not yet complete.
 
