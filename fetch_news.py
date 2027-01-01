@@ -351,6 +351,8 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                             "media": media, "tg": tg}
                     if section_id == "disclosure":
                         item["disclosure_classified"] = True
+                    if section_id == "disclosure":
+                        item["disclosure_classified"] = True
                     out.append(item)
                 continue
             if not topics or required_labels:            # plain channel or explicitly labeled intake: include text, video and audio posts
@@ -395,6 +397,10 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             if re.search(r"texas\s*snake|texassnake", classification_text + " " + hay):
                 continue
             topic = pick_topic(hay, topics, classification_text)
+            # An explicit RV desk label on the authorized WAW intake is sufficient
+            # routing authority; do not discard it just because the post omits RV keywords.
+            if not topic and mine and section_id == "rv" and (manual_label or adjacent_label):
+                topic = {"name": "RV update"}
             if not topic:
                 # General posts from mixed-topic RV channels belong in USA Breaking, not RV.
                 if route_unmatched:
