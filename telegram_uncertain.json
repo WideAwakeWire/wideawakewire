@@ -215,5 +215,12 @@
     "recorded_at": "2026-12-31T16:31:38.367839+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "1857dc90af2893297ec27e68e97bd7cdbbd1368f9553aa80ddbc0dbff7bf0d66": {
+    "headline": "Woke Goes to Texas? Texas Democrat Files Bill to Repeal State Ban on Campus DEI Offices",
+    "link": "https://www.thegatewaypundit.com/2027/01/woke-goes-texas-texas-democrat-files-bill-repeal/",
+    "recorded_at": "2027-01-01T23:38:10.362163+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
