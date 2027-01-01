@@ -409,9 +409,6 @@
           "name": "wideawakewire",
           "label": "Wide Awake Wire Telegram — RV intake",
           "pages": 30,
-          "required_labels": [
-            "RV"
-          ],
           "include_authored": true
         }
       ],
