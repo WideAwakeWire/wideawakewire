@@ -103,82 +103,74 @@
   "rv/RVhighlights": {
     "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 18,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "rv/DailyRvXrpMain": {
     "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 271,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "rv/mikebara33": {
     "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 6,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "rv/MelaniastasiaRomanov": {
     "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 15,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "rv/bigdad1976": {
     "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 0,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "rv/GESARA_Show_Intel": {
     "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 27,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "rv/GESARAShow": {
     "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 0,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "rv/ResetIntelligenceOfficial": {
     "last_success": "2026-12-31T11:30:28.497015+00:00",
     "last_item_count": 15,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "rv/breaking911_911": {
     "last_success": "2026-12-30T15:30:33.247010+00:00",
@@ -567,12 +559,11 @@
   "usa/RealDonaldoTrumpo": {
     "last_success": "2026-12-31T15:30:34.307175+00:00",
     "last_item_count": 0,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "usa/X @timcastIRL": {
     "consecutive_failures": 6,
@@ -985,41 +976,37 @@
   "rv/wideawakewire": {
     "last_success": "2026-12-31T05:00:34.226941+00:00",
     "last_item_count": 0,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "usa/wideawakewire": {
     "last_success": "2026-12-31T05:00:34.226941+00:00",
     "last_item_count": 0,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "world/wideawakewire": {
     "last_success": "2026-12-31T05:00:34.226941+00:00",
     "last_item_count": 0,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   },
   "disclosure/wideawakewire": {
     "last_success": "2026-12-31T05:00:34.226941+00:00",
     "last_item_count": 0,
-    "consecutive_failures": 4,
-    "status": "QUARANTINED",
-    "disabled_until": "2027-01-01T08:15:25.387157+00:00",
-    "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
-    "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "quarantine_reason": "REPEATED_FAILURE"
+    "consecutive_failures": 0,
+    "status": "HEALTHY",
+    "disabled_until": null,
+    "last_error": null,
+    "last_failure": "2027-01-01T06:15:25.387157+00:00"
   }
 }
