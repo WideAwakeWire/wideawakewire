@@ -252,17 +252,6 @@
       },
       "topics": [
         {
-          "name": "Bruce",
-          "title": "Bruce's Big Call",
-          "per_call": true,
-          "match": [
-            "bruce's big call",
-            "bruces big call",
-            "big call",
-            "storm's happy hour"
-          ]
-        },
-        {
           "name": "MarkZ",
           "prefix": "MarkZ: ",
           "match": [
@@ -344,6 +333,28 @@
             "vietnamese dong",
             "iraqi dinar"
           ]
+        },
+        {
+          "name": "Bruce Big Call RV clips",
+          "accounts": [
+            "DailyRvXrpMain",
+            "RVhighlights"
+          ],
+          "keywords": [
+            "rv",
+            "currency",
+            "currencies",
+            "dinar",
+            "dong",
+            "rupiah",
+            "bond",
+            "iraq",
+            "iqd",
+            "vnd",
+            "idr",
+            "revaluation",
+            "gcr"
+          ]
         }
       ],
       "x_accounts": [
@@ -366,155 +377,26 @@
         "kalehalen",
         "debbiedubois222",
         "stacyj722",
-        "Enoch_GS"
+        "Enoch_GS",
+        "DailyRvXrpMain",
+        "RVhighlights"
       ],
       "feeds": [
         {
-          "name": "Dinar Detectives",
-          "kind": "alt",
-          "url": "https://dinardetectives.com/news/feed",
-          "details": true
-        },
-        {
-          "name": "Dinar Chronicles",
-          "kind": "alt",
-          "url": "https://dinarchronicles.com/feed/",
-          "details": true
-        },
-        {
-          "name": "Search 4 Dinar",
-          "kind": "alt",
-          "url": "https://search4dinar.wordpress.com/feed/",
-          "details": true
-        },
-        {
-          "name": "Dinar Updates",
-          "kind": "alt",
-          "url": "https://dinarupdates.com/blog/?feed=rss2",
-          "details": true
-        },
-        {
-          "name": "Dinar Opinions",
-          "kind": "alt",
-          "url": "https://dinaropinions.com/feed/",
-          "details": true
-        },
-        {
-          "name": "Frank26 / KTFA",
-          "kind": "alt",
-          "url": "https://dinardetectives.com/dinar-guru/frank26/feed/",
-          "details": true
-        },
-        {
-          "name": "Dinar Recaps — MilitiaMan",
-          "kind": "alt",
-          "url": "https://dinarrecaps.com/our-blog?category=Militiaman&format=rss",
-          "details": true,
-          "title_match": [
-            "militiaman",
-            "militia man"
-          ]
-        },
-        {
-          "name": "TNT News / Dinar Chronicles",
-          "kind": "alt",
-          "url": "https://dinarchronicles.com/tag/tnt/feed/",
-          "details": true,
-          "title_match": [
-            "tnt"
-          ]
-        },
-        {
-          "name": "Dinar Recaps — MarkZ highlights",
-          "kind": "alt",
-          "url": "https://dinarrecaps.com/our-blog?category=MarkZ&format=rss",
-          "details": true,
-          "title_match": [
-            "markz"
-          ]
-        },
-        {
-          "name": "Dinar Recaps — Frank26 highlights",
-          "kind": "alt",
-          "url": "https://dinarrecaps.com/our-blog?category=Frank26&format=rss",
-          "details": true,
-          "title_match": [
-            "frank26",
-            "frank 26"
-          ]
-        },
-        {
-          "name": "Dinar Chronicles — Bruce's Big Call",
+          "name": "Dinar Chronicles — Bruce's Big Call written RV/currency summaries",
           "kind": "alt",
           "url": "https://dinarchronicles.com/tag/the-big-call/feed/",
           "details": true,
           "title_match": [
             "bruce",
-            "big call"
-          ]
-        },
-        {
-          "name": "Dinar Revaluation — Bruce's Big Call highlights",
-          "kind": "alt",
-          "url": "https://dinarevaluation.blogspot.com/feeds/posts/default?alt=rss",
-          "details": true,
-          "title_match": [
-            "bruce's big call",
-            "bruces big call"
+            "big call",
+            "rv",
+            "currency",
+            "currencies"
           ]
         }
       ],
       "telegram": [
-        {
-          "name": "RVhighlights",
-          "label": "RVhighlights",
-          "pages": 6
-        },
-        {
-          "name": "DailyRvXrpMain",
-          "label": "Daily RV & XRP",
-          "pages": 15
-        },
-        {
-          "name": "mikebara33",
-          "label": "Mike Bara's channel",
-          "pages": 4,
-          "extra_topics": [
-            {
-              "name": "Mike Bara",
-              "prefix": "Mike Bara: ",
-              "match": [
-                "news update",
-                "rv update"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "MelaniastasiaRomanov",
-          "label": "Melaniastasia Romanov",
-          "pages": 6
-        },
-        {
-          "name": "bigdad1976",
-          "label": "Big Dad",
-          "pages": 6
-        },
-        {
-          "name": "GESARA_Show_Intel",
-          "label": "GESARA Show Intel",
-          "pages": 8
-        },
-        {
-          "name": "GESARAShow",
-          "label": "The GESARA Show",
-          "pages": 5
-        },
-        {
-          "name": "ResetIntelligenceOfficial",
-          "label": "Reset Intelligence",
-          "pages": 8
-        },
         {
           "name": "wideawakewire",
           "label": "Wide Awake Wire Telegram — RV intake",
@@ -637,18 +519,7 @@
       "enabled": true,
       "keep_hours": 720,
       "feeds": [],
-      "telegram": [
-        {
-          "name": "wideawakewire",
-          "label": "Wide Awake Wire Telegram — Disclosure intake",
-          "pages": 30,
-          "required_labels": [
-            "disclosures",
-            "disclosure"
-          ],
-          "include_authored": true
-        }
-      ],
+      "telegram": [],
       "topics": [],
       "x_accounts": [],
       "telegram_only": true
