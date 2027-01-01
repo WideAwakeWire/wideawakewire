@@ -229,7 +229,7 @@
         {
           "name": "wideawakewire",
           "label": "Wide Awake Wire Telegram — Worldwide intake",
-          "pages": 8,
+          "pages": 30,
           "required_labels": [
             "WORLDWIDE",
             "WORLD WIDE"
