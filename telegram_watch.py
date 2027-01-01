@@ -1,8 +1,8 @@
 """Dedicated fast watcher for the user's own WAW Telegram intake channel.
 
-This job reads only @wideawakewire and only imports posts carrying the existing
-USA BREAKING, WORLDWIDE, RV, or DISCLOSURE desk labels. It does not poll other
-feeds and never publishes to Telegram.
+This job reads only @wideawakewire. RV and Disclosure are classified from post
+content; USA Breaking and Worldwide retain their desk-label rules. It never
+publishes to Telegram.
 """
 import json
 import os
@@ -113,7 +113,7 @@ def main():
                 changed = True
             record_success(health, key, len(fresh), now)
             successes += 1
-            print(f"OK {section_id}: scanned {len(posts)} labelled posts; {len(fresh)} in retention window; {len(incoming)} cards")
+            print(f"OK {section_id}: scanned {len(posts)} posts; {len(fresh)} in retention window; {len(incoming)} cards")
         except Exception as error:
             entry = record_failure(health, key, error, now)
             failures.append(section_id)
