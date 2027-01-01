@@ -66,6 +66,18 @@ class TelegramPublisherTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             publisher.validate_news({"updated": "now"})
 
+    def test_top5_roundup_is_not_sent_as_separate_telegram_posts(self):
+        news = {
+            "sections": [{"id":"usa","name":"USA Breaking","enabled":True,"groups":[{
+                "headline":"Ordinary website story","summary":"Summary",
+                "sources":[{"name":"Source","link":"https://example.com/story"}]
+            }]}],
+            "top5": [{"headline":"Top 5 News roundup","summary":"Five stories"}]
+        }
+        stories = publisher.build_stories(news)
+        self.assertEqual([story["headline"] for story in stories], ["Ordinary website story"])
+        self.assertNotIn("Top 5 News roundup", [story["headline"] for story in stories])
+
     def test_story_build_and_render(self):
         news = {"sections":[{"id":"rv","name":"RV","enabled":True,"groups":[{
             "headline":"RV update","summary":"Summary",
