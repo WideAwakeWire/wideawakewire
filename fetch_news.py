@@ -649,10 +649,15 @@ def group(items):
     groups = []
     for it in sorted(items, key=lambda x: x["time"]):
         w, k = words(it["title"]), it.get("key", "")
+        # Generic media placeholders are not headlines. Keep each Telegram post
+        # as its own card instead of merging unrelated videos/audio into one story.
+        generic_media_titles = {"video or audio post", "media post", "video post", "audio post"}
+        generic_media = it["title"].strip().lower() in generic_media_titles
         for g in groups:
+            group_generic_media = any(x["title"].strip().lower() in generic_media_titles for x in g["items"])
             if k and k in g["keys"]:                                        # same call / same post
                 g["items"].append(it); break
-            if not k.startswith("call:") and not any(x.startswith("call:") for x in g["keys"]) \
+            if not generic_media and not group_generic_media and not k.startswith("call:") and not any(x.startswith("call:") for x in g["keys"]) \
                and w and len(w & g["w"]) / len(w | g["w"]) >= 0.5:         # similar headline
                 g["items"].append(it); g["w"] |= w; g["keys"] |= {k} if k else set(); break
         else:
