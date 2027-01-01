@@ -526,88 +526,18 @@
       "name": "Disclosure",
       "enabled": true,
       "keep_hours": 720,
-      "feeds": [
-        {
-          "name": "U.S. Department of Justice — Press Releases (Official)",
-          "kind": "alt",
-          "url": "https://www.justice.gov/news/rss?type=press_release&m=1",
-          "site": "https://www.justice.gov/news/press-releases"
-        },
-        {
-          "name": "FBI — National Press Releases (Official)",
-          "kind": "alt",
-          "url": "https://www.fbi.gov/feeds/national-press-releases/rss.xml",
-          "site": "https://www.fbi.gov/feeds/national-press-releases"
-        },
-        {
-          "name": "National Archives — News (Official)",
-          "kind": "alt",
-          "url": "https://www.archives.gov/news/rss.php",
-          "site": "https://www.archives.gov/news"
-        },
-        {
-          "name": "FBI — Top Stories (Official)",
-          "kind": "alt",
-          "url": "https://www.fbi.gov/feeds/fbi-top-stories/rss.xml",
-          "site": "https://www.fbi.gov/news",
-          "source_type": "official_rss_atom",
-          "provenance": "agent-discovered",
-          "topics": [
-            "federal investigations",
-            "declassified records",
-            "law enforcement",
-            "public briefings"
-          ]
-        },
-        {
-          "name": "FBI — All News, Press Releases, Speeches & Testimony (Official)",
-          "kind": "alt",
-          "url": "https://www.fbi.gov/news/rss.xml",
-          "site": "https://www.fbi.gov/feeds/national-press-releases",
-          "source_type": "official_rss",
-          "provenance": "agent-discovered",
-          "topics": [
-            "government investigations",
-            "press releases",
-            "speeches",
-            "testimony",
-            "public records"
-          ]
-        },
-        {
-          "name": "FBI — Congressional Testimony (Official)",
-          "kind": "alt",
-          "url": "https://www.fbi.gov/feeds/congressional-testimony/rss.xml",
-          "site": "https://www.fbi.gov/feeds/congressional-testimony"
-        },
-        {
-          "name": "U.S. GAO — Reports & Testimonies (Official)",
-          "kind": "alt",
-          "url": "https://www.gao.gov/rss/reports.xml",
-          "always_disclosure": true
-        },
-        {
-          "name": "U.S. GAO — Press Releases (Official)",
-          "kind": "alt",
-          "url": "https://www.gao.gov/rss/press.xml",
-          "always_disclosure": true
-        }
-      ],
+      "feeds": [],
       "telegram": [
         {
           "name": "wideawakewire",
           "label": "Wide Awake Wire Telegram — Disclosure intake",
           "pages": 30,
-          "required_labels": [
-            "DISCLOSURE"
-          ],
           "include_authored": true
         }
       ],
       "topics": [],
-      "x_accounts": [
-        "EBSAlertNetwork"
-      ]
+      "x_accounts": [],
+      "telegram_only": true
     },
     {
       "id": "investigations",
