@@ -147,7 +147,9 @@
         "Bruce's Big Call",
         "TNT",
         "Frank26",
-        "Mike Bara"
+        "Mike Bara",
+        "Vietnamese dong (VND)",
+        "Indonesian rupiah (IDR)"
       ],
       "interval_minutes": 15,
       "priority": 1,
@@ -177,12 +179,8 @@
         "health",
         "other fields"
       ],
-      "intake_channel": "breaking911_911",
-      "intake_labels": [
-        "Disclosure",
-        "Disclosures"
-      ],
-      "status": "dedicated website section and labelled intake implemented; research workflow is staged"
+      "intake_channel": "none",
+      "status": "No Telegram intake. Disclosure content must come from its separately configured research/editorial sources; never import from @wideawakewire or any Telegram channel."
     },
     "agentQA": {
       "name": "Independent Quality Audit",
@@ -280,5 +278,44 @@
     "schedule": "Daily, flexible delivery around 8:00 AM America/New_York",
     "mode": "report_only",
     "budget_usd": 0
+  },
+  "editorial_requirements": {
+    "rv_currencies": [
+      "Iraqi dinar (IQD)",
+      "Vietnamese dong (VND)",
+      "Indonesian rupiah (IDR)",
+      "Venezuelan bolivar",
+      "BTC",
+      "XRP",
+      "XLM"
+    ],
+    "daily_rv_summary": {
+      "refresh": "Refresh on each scheduled RV collection cycle using newly collected eligible source material; retain date/time and existing on-site unverified-news notes.",
+      "no_static_claim_rule": "Do not add the removed blanket sentence about unverified RV rates/dates/redemption appointments/QFS/bond payments; the site's existing unverified-news notes remain."
+    },
+    "markz": {
+      "x_polling": "Two checks per day per X source account (stable staggered slots); each check collects all new posts since the last successful check. Do not increase polling frequency."
+    },
+    "bruces_big_call": {
+      "sources": [
+        "Big Call Universe archive",
+        "Dinar Chronicles written RV/currency summaries",
+        "X @DailyRvXrpMain voice clips",
+        "X @RVhighlights voice clips",
+        "@wideawakewire posts explicitly marked RV"
+      ],
+      "remove_broken_feed": "Remove the Dinar Revaluation / Blogspot Bruce RSS endpoint; no fallback to additional Bruce feeds."
+    },
+    "disclosure": {
+      "telegram_intake": "disabled",
+      "telegram_source": "none",
+      "label_requirement": "none"
+    }
+  },
+  "cloudflare_implementation": {
+    "current_state": "Cloudflare Worker and D1 are deployed; public feed routes enabled; WAW_RUNTIME_MODE=shadow; one-minute cron trigger is configured; Telegram publishing remains off.",
+    "target": "Complete collector parity, scheduled collection and recovery, D1 persistence and status visibility, public feed freshness, mobile/PWA checks, and safe Telegram delivery parity before retiring GitHub Actions.",
+    "cost_boundary_usd": 0,
+    "no_paid_services": true
   }
 }
