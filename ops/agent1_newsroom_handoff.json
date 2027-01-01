@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2026-12-31T23:46:34.649109-05:00",
-  "issue_count": 24,
+  "created_at_et": "2026-12-31T23:58:20.360438-05:00",
+  "issue_count": 37,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -13,6 +13,70 @@
     "After each repair, run tests and verify a successful fetch before closing the item."
   ],
   "issues": [
+    {
+      "source": "rv/RVhighlights",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/DailyRvXrpMain",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/mikebara33",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/MelaniastasiaRomanov",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/bigdad1976",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/GESARA_Show_Intel",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/GESARAShow",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "rv/ResetIntelligenceOfficial",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
     {
       "source": "rv/X @wolviechosenone",
       "status": "QUARANTINED",
@@ -68,6 +132,14 @@
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
       "last_failure": "2027-01-01T04:30:25.316431+00:00",
       "disabled_until": "2027-01-01T10:30:25.316431+00:00"
+    },
+    {
+      "source": "usa/RealDonaldoTrumpo",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
     },
     {
       "source": "usa/X @timcastIRL",
@@ -204,6 +276,38 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-31T18:45:30.085636+00:00",
       "disabled_until": "2027-01-01T18:45:30.085636+00:00"
+    },
+    {
+      "source": "rv/wideawakewire",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "usa/wideawakewire",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "world/wideawakewire",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
+    },
+    {
+      "source": "disclosure/wideawakewire",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "install.<locals>.read_telegram() got an unexpected keyword argument 'section_id'",
+      "last_failure": "2027-01-01T04:57:17.794426+00:00",
+      "disabled_until": null
     }
   ]
 }
