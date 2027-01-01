@@ -250,7 +250,14 @@
     "canonical_publication": "one WAW story record mirrored to the website and Telegram",
     "inbound_rule": "Research and classify forwarded items before publication; Disclosure/Disclosures labels route to the Disclosure desk.",
     "loop_prevention": "Ignore WAW-authored outbound posts as new intake; deduplicate by source URL, message ID and content/media fingerprint.",
-    "status": "partial: outbound website-to-Telegram publishing and selected forwarded intake exist; full shared publication identity and two-way reconciliation remain to be implemented"
+    "status": "Outbound destination pinned in the GitHub publisher and Cloudflare publisher to @breaking911_911. @Breaking_999 is excluded and must never receive posts. Cloudflare publishing remains disabled until the wider migration is approved and verified.",
+    "destination_policy": {
+      "outbound_destination": "https://t.me/breaking911_911",
+      "allowed_destination": "@breaking911_911",
+      "prohibited_destination": "@Breaking_999",
+      "prohibited_destination_type": "chat/community group",
+      "rule": "Only @breaking911_911 may receive WAW website posts and posts from other configured WAW sources. Never send, forward, or publish any WAW content to @Breaking_999 or any other destination. The publisher pins the allowed destination in code; it does not accept a destination from an environment secret."
+    }
   },
   "media_window": {
     "status": "implemented_in_docs_index_html",
