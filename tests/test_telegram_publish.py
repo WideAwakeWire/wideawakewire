@@ -25,7 +25,7 @@ class TelegramPublisherTests(unittest.TestCase):
 
     def test_ambiguous_network_failure_is_not_retried(self):
         import urllib.error
-        with patch.object(publisher, "BOT_TOKEN", "test-token"), patch.object(publisher, "CHAT_ID", "@test"):
+        with patch.object(publisher, "BOT_TOKEN", "test-token"), patch.object(publisher, "DESTINATION_CHAT_ID", "@test"):
             calls = []
             def opener(request, timeout):
                 calls.append(1)
@@ -37,7 +37,7 @@ class TelegramPublisherTests(unittest.TestCase):
     def test_explicit_429_is_retried_once(self):
         import urllib.error
         import io
-        with patch.object(publisher, "BOT_TOKEN", "test-token"), patch.object(publisher, "CHAT_ID", "@test"):
+        with patch.object(publisher, "BOT_TOKEN", "test-token"), patch.object(publisher, "DESTINATION_CHAT_ID", "@test"):
             calls, delays = [], []
             def opener(request, timeout):
                 calls.append(1)
