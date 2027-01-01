@@ -262,7 +262,14 @@
       "rule": "Publish WAW website stories to @breaking911_911 and keep that delivery active. Never send WAW posts to @Breaking_999 or any other Telegram channel or group. Posts from @wideawakewire populate the matching WAW website sections only when explicitly labeled.",
       "publication_destination": "@breaking911_911"
     },
-    "source_to_website_rule": "Only explicitly labeled posts from @wideawakewire are used to populate their matching WAW website sections. @breaking911_911 is a publication destination only; it does not send content to the WAW website."
+    "source_to_website_rule": "Only explicitly labeled posts from @wideawakewire are used to populate their matching WAW website sections. @breaking911_911 is a publication destination only; it does not send content to the WAW website.",
+    "top5_news_box": {
+      "status": "separate_daily_social_asset",
+      "website_box": "Top 5 News is stored separately from ordinary section stories and displayed in the WAW homepage Top 5 box.",
+      "social_destination": "approved WAW social-media accounts only",
+      "telegram_destination": "excluded",
+      "rule": "Do not publish the Top 5 roundup to @breaking911_911 because the five underlying website stories are already distributed there individually. Continue publishing ordinary WAW website stories to @breaking911_911. Never send WAW content to @Breaking_999."
+    }
   },
   "media_window": {
     "status": "implemented_in_docs_index_html",
