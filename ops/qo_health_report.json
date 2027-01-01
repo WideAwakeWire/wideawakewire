@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-01T05:39:16.606320-05:00",
+  "timestamp_et": "2027-01-01T05:47:04.241492-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=246s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=102s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 31",
-    "Source circuit breaker: 25 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
+    "Source circuit breaker: 26 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-01T10:35:11.095423+00:00",
-    "age_seconds": 246,
+    "updated": "2027-01-01T10:45:22.516020+00:00",
+    "age_seconds": 102,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -68,6 +68,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-31T09:45:27.659543+00:00",
       "disabled_until": "2027-01-01T09:45:27.659543+00:00"
+    },
+    {
+      "source": "usa/ABC News",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://abcnews.go.com/abcnews/topstories failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2027-01-01T10:45:22.516020+00:00",
+      "disabled_until": "2027-01-02T10:45:22.516020+00:00"
     },
     {
       "source": "usa/Newsmax",
@@ -230,6 +238,6 @@
       "disabled_until": "2027-01-01T18:45:30.085636+00:00"
     }
   ],
-  "duration_seconds": 1.58,
-  "commit": "519ecfc357d2f766bac746dd9c10282125ef551f"
+  "duration_seconds": 1.08,
+  "commit": "1f50d59682a76b3a015c0b4908cde123b8cbc719"
 }
