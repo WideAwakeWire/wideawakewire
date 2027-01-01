@@ -1,0 +1,96 @@
+name: WAW Telegram Watch Agent
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - telegram_watch.py
+      - tests/test_telegram_watch.py
+      - .github/workflows/telegram-watch.yml
+
+concurrency:
+  group: waw-telegram-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Validate watcher and regression tests
+        run: |
+          python -m py_compile telegram_watch.py fetch_news.py source_health.py
+          python -m unittest discover -s tests -v
+          python -m json.tool feeds.json > /dev/null
+          python -m json.tool docs/news.json > /dev/null
+
+      - name: Check only the WAW Telegram intake channel
+        run: python telegram_watch.py
+
+      - name: Publish changed website data
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git config user.name "wideawakewire-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/news.json source_health.json
+          if git diff --cached --quiet; then
+            echo "No new Telegram stories; no website commit required."
+            exit 0
+          fi
+          git commit -m "Publish new WAW Telegram intake posts"
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              git fetch origin main
+              git rebase origin/main
+              sleep $((attempt * 3))
+            fi
+          done
+          if [ "$pushed" != true ]; then
+            echo "::error::Could not publish Telegram website data after five attempts."
+            exit 1
+          fi
+          echo "Published the updated WAW Telegram stories to main."
+
+      - name: Verify live website when a new revision was committed
+        if: success()
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request
+          expected = json.load(open("docs/news.json", encoding="utf-8"))["updated"]
+          base = "https://wideawakewire.github.io/wideawakewire/news.json"
+          deadline = time.monotonic() + 240
+          while time.monotonic() < deadline:
+              try:
+                  request = urllib.request.Request(
+                      base + "?telegram_watch_check=" + str(time.time_ns()),
+                      headers={"Cache-Control": "no-cache", "Pragma": "no-cache",
+                               "User-Agent": "WideAwakeWire-Telegram-Watch/1.0"})
+                  with urllib.request.urlopen(request, timeout=10) as response:
+                      actual = json.loads(response.read().decode("utf-8")).get("updated")
+                  if actual == expected:
+                      print("Live WAW website matches Telegram watcher revision:", expected)
+                      break
+                  print("Waiting for GitHub Pages:", actual)
+              except Exception as error:
+                  print("Website not ready yet:", type(error).__name__, str(error)[:120])
+              time.sleep(5)
+          else:
+              raise SystemExit("Telegram watcher commit did not reach the live website within four minutes.")
+          PY
