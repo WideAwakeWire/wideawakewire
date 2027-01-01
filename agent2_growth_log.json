@@ -1,6 +1,6 @@
 {
   "project": "Wide Awake Wire",
-  "updated_at": "2026-12-26T11:00:00-05:00",
+  "updated_at": "2027-01-01T07:45:00-05:00",
   "budget_usd": 0,
   "operating_rules": {
     "publish_requires_explicit_approval": true,
@@ -157,6 +157,52 @@
       "media": "Text-only",
       "cost_usd": 0,
       "next_action": "Do not duplicate or republish. Check status after scheduled time in a later run; record platform URL only after completed status returns it."
+    },
+    {
+      "date_et": "2027-01-01",
+      "time_et": "07:45",
+      "status": "completed_draft_preparation",
+      "opportunity_and_evidence": "The generated WAW news payload now contains a separate top5 array with five distinct, complete recent stories and original source links. The homepage Top 5 box reads this field. The roundup is not part of news.sections, and telegram_publish.py reads only news.sections, preventing a second Telegram roundup.",
+      "top5_stories": [
+        {
+          "headline": "My Family Lost Its House And Freedom To The Socialism Democrats Now Preach",
+          "source": "The Federalist",
+          "url": "https://thefederalist.com/2027/01/01/my-family-lost-its-house-and-freedom-to-the-socialism-democrats-now-preach/"
+        },
+        {
+          "headline": "Trump Says No New Strikes on Iran Imminent as Tehran Warns of Retaliation",
+          "source": "Epoch Times US",
+          "url": "https://www.theepochtimes.com/world/trump-says-no-new-strikes-on-iran-imminent-as-tehran-warns-of-retaliation-6143599"
+        },
+        {
+          "headline": "California Joins Federal Scholarship Tax Credit Program",
+          "source": "Epoch Times US",
+          "url": "https://www.theepochtimes.com/us/california-joins-federal-scholarship-tax-credit-program-6143558"
+        },
+        {
+          "headline": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
+          "source": "Cointelegraph",
+          "url": "https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks"
+        },
+        {
+          "headline": "Brussels' Denials Collapse As Telegraph Counts Millions Channeled Directly Into Cuba's State",
+          "source": "ZeroHedge",
+          "url": "https://www.zerohedge.com/geopolitical/brussels-denials-collapse-telegraph-counts-millions-channeled-directly-cubas-state"
+        }
+      ],
+      "asset_or_post_url": "vidIQ draft ad9e9714-e23c-4d0d-8496-d2e9a5b0b51e; revision 6ccce29a",
+      "platform": "Facebook Page — Wide Awake Wire (1529943756864995)",
+      "status_detail": "draft saved and read back; NOT published and NOT scheduled",
+      "approval_reference_if_any": null,
+      "connected_account_check": "vidIQ account list verified Facebook Pages, YouTube, X and TikTok active with canPublish=true. Existing post history contains two completed Facebook posts, one failed Facebook scheduled attempt, and one older Facebook draft; no Top 5 post found.",
+      "email_approval_check": "WAW inbox searched for approval replies from ckris.mobile@gmail.com; no matching new APPROVE/REJECT/REVISE reply returned. No new approval email sent because Facebook previously rejected publishing to this Page with API error 368/subcode 4854002; do not request approval for a destination that currently has a known publishing block.",
+      "platform_constraints": "X publishing costs vidIQ credits, so no X publication or credit use. YouTube needs an actual video asset and TikTok needs media; no media generation/export was performed under the $0 rule. Prepare scripts for those formats in the daily run; do not create text-only video drafts.",
+      "proposed_timing_et": "Next daily social review window, approximately 08:00 AM ET; not scheduled",
+      "visibility": "Public Facebook Page post if/when Page publishing access is restored and exact content is approved",
+      "measured_results": "No publication; no post metrics. Draft creation and account list used 0 vidIQ credits.",
+      "cost_usd": 0,
+      "vidIQ_credits_used": 0,
+      "next_action": "Resolve the existing Facebook Page API restriction before asking for approval or publishing. Continue the Top 5 daily draft workflow; keep the roundup off @breaking911_911 and keep ordinary WAW website stories on that Telegram channel."
     }
   ],
   "required_run_record_fields": [
