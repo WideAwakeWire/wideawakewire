@@ -58,7 +58,19 @@ jobs:
             fi
             if [ "$attempt" -lt 5 ]; then
               git fetch origin main
-              git rebase origin/main
+              if ! git rebase origin/main; then
+                echo "Concurrent newsroom update touched the same JSON; recomputing from the latest main."
+                git rebase --abort || true
+                git reset --hard origin/main
+                python telegram_watch.py
+                git add docs/news.json source_health.json
+                if git diff --cached --quiet; then
+                  echo "The latest main already contains the Telegram update."
+                  pushed=true
+                  break
+                fi
+                git commit -m "Publish new WAW Telegram intake posts"
+              fi
               sleep $((attempt * 3))
             fi
           done
@@ -66,7 +78,7 @@ jobs:
             echo "::error::Could not publish Telegram website data after five attempts."
             exit 1
           fi
-          echo "Published the updated WAW Telegram stories to main."
+          echo "Published or verified the updated WAW Telegram stories on main."
 
       - name: Verify live website when a new revision was committed
         if: success()
