@@ -98,3 +98,14 @@ Every cycle must report:
 - unresolved errors and the next corrective action.
 
 **Completion rule:** Only report **VERIFIED** when label routing, one-post/one-card integrity, section placement, live deployment and rendered visibility all pass. Otherwise report **FAILED** or **PENDING**, with the exact failed check. Never turn a partial check into a success claim.
+
+
+### RV source attribution and title recovery — Agent 3 (mandatory)
+
+- TNT / TNT Tony is a priority RV information source, not an unknown or incidental source. The registered X account is **@THE_TNT_TEAM**; route its posts under the TNT / TNT Tony source identity and include it in the RV news source account list.
+- For every forwarded @wideawakewire RV item, inspect all available evidence before creating the headline: Telegram caption/text, forwarded-from/source attribution, link-preview title and description, destination domain/site name, embedded X author/account, media filename/type, and any accessible transcript or source-page metadata.
+- Build a concise factual headline from the strongest available identifying information. If the material identifies TNT or @THE_TNT_TEAM but has no caption, use a source-attributed title such as **“TNT / TNT Tony — RV update”** (or a more specific headline when the preview/source metadata supports it). Do not use “Video or audio post”, “Media post”, a blank title, or a made-up claim.
+- The description must say what is actually known and identify the source. Example when only source identity and media are known: “A media update attributed to TNT / TNT Tony. The Telegram post does not expose a readable caption or transcript; open the original post to review the recording.” Do not imply the recording was listened to if it was not.
+- A domain or site label such as “TNT site” is a source clue, not a complete description. Resolve it against the registered TNT source identity and inspect the source page/preview for its actual title and details. Preserve the original link and attribution.
+- If the source identity cannot be established, use a neutral source-specific headline only when the source is actually known; otherwise hold the item for editorial review rather than publishing a generic placeholder. Never invent transcript text, claims, dates, rates, or outcomes.
+- Before publication, ensure headline and 1–3 sentence description are both non-empty, factual, and attributed. Add a regression test for TNT posts with missing captions but identifiable source metadata.
