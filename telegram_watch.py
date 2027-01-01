@@ -61,6 +61,28 @@ def merge_section_groups(existing, incoming, source_name="Telegram: wideawakewir
     return sorted(retained, key=lambda g: g.get("latest", g.get("time", "")), reverse=True)[:fetch_news.MAX_GROUPS]
 
 
+
+GENERIC_MEDIA_TITLES = {"video or audio post", "media post", "video post", "audio post"}
+
+
+def validate_media_card_separation(groups):
+    """Fail the watcher if distinct generic Telegram media posts share one card."""
+    counts = {}
+    for group in groups:
+        media_links = []
+        for source in group.get("sources", []):
+            title = (source.get("title") or "").strip().lower()
+            link = source.get("link", "")
+            if title in GENERIC_MEDIA_TITLES and link.startswith("https://t.me/wideawakewire/"):
+                media_links.append(link)
+                counts[link] = counts.get(link, 0) + 1
+        if len(set(media_links)) > 1:
+            raise RuntimeError("QA: distinct generic Telegram media posts were merged into one card: " + ", ".join(sorted(set(media_links))))
+    duplicates = [link for link, count in counts.items() if count != 1]
+    if duplicates:
+        raise RuntimeError("QA: Telegram media post does not map to exactly one card: " + ", ".join(sorted(duplicates)))
+    return len(counts)
+
 def atomic_json(path, data):
     directory = os.path.dirname(path) or "."
     os.makedirs(directory, exist_ok=True)
@@ -104,6 +126,8 @@ def main():
             )
             fresh = [p for p in posts if p.get("time") and now - keep < p["time"] <= now + timedelta(minutes=5)]
             incoming = fetch_news.group(fresh)
+            media_cards = validate_media_card_separation(incoming)
+            print(f\"QA PASS {section_id}: {media_cards} generic media posts each have their own card\")
             target = next((s for s in news["sections"] if s["id"] == section_id), None)
             if target is None:
                 raise RuntimeError(f"Missing generated news section: {section_id}")
