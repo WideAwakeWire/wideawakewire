@@ -10,6 +10,8 @@ on:
       - feeds.json
       - rv_daily_summary.json
       - fetch_news.py
+      - owner_posts.py
+      - source_health.json
       - source_health.py
       - tests/test_source_health.py
       - tests/test_feed_job_errors.py
