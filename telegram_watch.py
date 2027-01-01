@@ -44,9 +44,17 @@ def merge_section_groups(existing, incoming, source_name="Telegram: wideawakewir
 
     seen = {s.get("link") for story in retained for s in story.get("sources", []) if s.get("link")}
     for story in incoming:
-        links = [s.get("link") for s in story.get("sources", []) if s.get("name") == source_name]
-        if links and all(link in seen for link in links):
+        story = dict(story)
+        sources = [s for s in story.get("sources", [])
+                   if s.get("name") != source_name or s.get("link") not in seen]
+        links = [s.get("link") for s in sources if s.get("name") == source_name]
+        if not links:
             continue
+        story["sources"] = sources
+        story["summary"] = next((s.get("summary", "") for s in sources if s.get("summary")), "")
+        story["image"] = next((s.get("image", "") for s in sources if s.get("image")), "")
+        story["bullets"] = next((s.get("bullets", []) for s in sources if s.get("bullets")), [])
+        story["tg"] = next((s.get("tg", "") for s in sources if s.get("tg")), "")
         retained.append(story)
         seen.update(link for link in links if link)
 
@@ -60,7 +68,7 @@ def atomic_json(path, data):
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             json.dump(data, handle, ensure_ascii=False)
-            handle.write("\\n")
+            handle.write("\n")
         os.replace(temporary, path)
     finally:
         if os.path.exists(temporary):
