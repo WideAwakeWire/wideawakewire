@@ -16,14 +16,14 @@
       "title": "Reconcile upgrade acceptance criteria against live repository and site",
       "owner": "Agent 1",
       "status": "in_progress",
-      "next_action": "Verify the deployed GitHub Pages homepage and Disclosure page with an accessible HTTP/browser route; confirm the Refresh control invokes load() and updates the visible timestamp/data on desktop and narrow/mobile layout. Do not close UPG-01 until observed.",
+      "next_action": "Reattempt direct live homepage and Disclosure page verification after current Pages deployment; confirm refresh click and narrow/mobile behavior in a browser-capable route. Keep open until observed.",
       "completion_evidence": [
         "Acceptance checklist",
         "Relevant tests",
         "Live endpoint/page verification"
       ],
       "scope": "defined_upgrade",
-      "last_run_evidence": "2026-12-31 08:08 ET: GitHub Pages deployment run 52969373730 completed SUCCESS at 13:02:59Z for commit a96f875d5104a984f7bdff632206fa607d6c9a01. GitHub compare API confirms the deployed commit descends from 66109eef9f9f5a352e6f463da839efbb18bcda69 (Refresh handler change), so that code is included in the deployed revision. Pages live URL and Disclosure page could not be opened by the web inspection tool; no browser-level desktop/mobile interaction evidence available. UPG-01 remains open pending direct live page/refresh/mobile verification."
+      "last_run_evidence": "2027-01-01 08:51 ET: inspected docs/index.html at commit 66fe1d4277012605823adaa6a58f7622d14d99c4. Refresh control is wired to load(); load() fetches ./news.json with a timestamp cache-buster and cache:reload, validates response/timestamp, updates DATA and render(), and displays failure state. Automated 15-minute load() is also present. Direct live homepage and Disclosure page opens failed in the browser inspection route (not accessible); therefore desktop/mobile interaction and deployed visual state remain unverified. UPG-01 remains open."
     },
     {
       "id": "UPG-02",
