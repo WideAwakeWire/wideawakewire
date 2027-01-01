@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2026-12-31T20:01:59.424067-05:00",
+  "timestamp_et": "2026-12-31T20:16:45.779916-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=85s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=84s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 31",
-    "Source circuit breaker: 23 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (23 source issue(s))"
+    "Source circuit breaker: 25 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (25 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-01T01:00:34.511327+00:00",
-    "age_seconds": 85,
+    "updated": "2027-01-01T01:15:21.766637+00:00",
+    "age_seconds": 84,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -68,6 +68,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2026-12-31T09:45:27.659543+00:00",
       "disabled_until": "2027-01-01T09:45:27.659543+00:00"
+    },
+    {
+      "source": "usa/Daily Caller",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://dailycaller.com/feed/ failed: HTTPError: HTTP Error 530: <none>",
+      "last_failure": "2027-01-01T01:15:21.766637+00:00",
+      "disabled_until": null
     },
     {
       "source": "usa/Reuters",
@@ -166,6 +174,14 @@
       "disabled_until": "2027-01-01T01:15:27.732194+00:00"
     },
     {
+      "source": "disclosure/FBI — All News, Press Releases, Speeches & Testimony (Official)",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.fbi.gov/news/rss.xml failed (ParseError: XML or text declaration not at start of entity: line 2, column 0); site fallback https://www.fbi.gov/feeds/national-press-releases also failed (HTTPError: HTTP Error 404: Not Found)",
+      "last_failure": "2027-01-01T01:15:21.766637+00:00",
+      "disabled_until": "2027-01-02T01:15:21.766637+00:00"
+    },
+    {
       "source": "rv/Dinar Revaluation — Bruce's Big Call highlights",
       "status": "QUARANTINED",
       "consecutive_failures": 5,
@@ -214,6 +230,6 @@
       "disabled_until": "2027-01-01T18:45:30.085636+00:00"
     }
   ],
-  "duration_seconds": 1.22,
-  "commit": "e768b49f110f8805b47066b98580c98788000936"
+  "duration_seconds": 1.11,
+  "commit": "65073ad8ed4943ecd1f77d2e1a2839e4e373c664"
 }
