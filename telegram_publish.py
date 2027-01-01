@@ -140,6 +140,8 @@ def record_uncertain(uncertain, story, error):
 
 
 def main():
+    print("Telegram publishing disabled by WAW destination policy: no Telegram channel or group may receive WAW posts.")
+    return 0
     if not BOT_TOKEN:
         print("Telegram publishing skipped: bot token secret is not configured.")
         return 0
