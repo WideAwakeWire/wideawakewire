@@ -108,3 +108,6 @@ A change is complete only when a commit exists, the relevant workflow succeeds, 
 - No InVideo/video-generation/export/upload actions unless a current free allowance and $0 export are verified. Script-ready is not video-exported.
 - Remaining integration blockers: X and TikTok OAuth authorization; reliable free website referral analytics; a verified $0 video-export workflow. Never claim these are complete until tested.
 - Agent 1 handoffs are recorded in `control_center.json` and `agent2_growth_log.json`; Agent 1 should inspect them during its daily repository audit.
+
+
+**TNT source requirement:** Agent 3 must treat TNT / TNT Tony (@THE_TNT_TEAM) as a priority RV source. Its source registration and mandatory title/description recovery rules are in [AGENT_OPERATING_MANUAL.md](AGENT_OPERATING_MANUAL.md) and `feeds.json`. Do not publish generic media placeholders when source metadata identifies TNT.
