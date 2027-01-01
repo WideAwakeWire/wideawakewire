@@ -309,7 +309,10 @@
             "coffee",
             "bonds",
             "timing",
-            "cottrell"
+            "cottrell",
+            "indonesian rupiah",
+            "rupiah",
+            "idr"
           ]
         },
         {
@@ -331,7 +334,10 @@
             "markz",
             "mike bara",
             "vietnamese dong",
-            "iraqi dinar"
+            "iraqi dinar",
+            "indonesian rupiah",
+            "rupiah",
+            "idr"
           ]
         },
         {
@@ -353,7 +359,9 @@
             "vnd",
             "idr",
             "revaluation",
-            "gcr"
+            "gcr",
+            "indonesian rupiah",
+            "vietnamese dong"
           ]
         }
       ],
