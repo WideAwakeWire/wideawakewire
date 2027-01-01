@@ -280,13 +280,15 @@ async function fetchTelegram(source, now) {
       if (!content && !media && !ptitle && !desc) continue;
       const display=content||ptitle||desc;
       const first=display.slice(0,160)||"Video or audio post";
-      out.push({title:first,source:"Telegram: "+chan,link:tg,time:p.time.toISOString(),kind:"alt",summary:safeLines(display.slice(first.length)||desc,2,240),image,media,tg,explicit_section_label:mine&&labels.length>0&&explicitlyRouted});
+      out.push({title:first,source:"Telegram: "+chan,link:tg,time:p.time.toISOString(),kind:"alt",summary:safeLines(display.slice(first.length)||desc,2,240),image,media,tg,explicit_section_label:mine&&labels.length>0&&explicitlyRouted,disclosure_classified:source.section_id==="disclosure"&&classifiedUnlabelled});
       continue;
     }
     const hay=norm(b), postText=norm(b.replace(/<[^>]+>/g," "));
     const classification=postText.replace(norm(config.label||chan)," ").replace(norm(chan)," ");
     if (/texas\s*snake|texassnake/i.test(classification+" "+hay)) continue;
-    const topic=chooseTopic(hay,config.topics,classification)||chooseTopic(hay,config.extra_topics,classification);
+    let topic=chooseTopic(hay,config.topics,classification)||chooseTopic(hay,config.extra_topics,classification);
+    // An explicit RV desk label on the authorized WAW intake is sufficient routing authority.
+    if (!topic && mine && source.section_id==="rv" && explicitlyRouted) topic={name:"RV update"};
     if (!topic) {
       if (config.route_unmatched&&content) out.push({title:content.slice(0,160),source:"Telegram: "+chan,link:tg,time:p.time.toISOString(),kind:"alt",summary:safeLines(content.slice(160)),image,media,tg,route_section:"usa"});
       continue;
