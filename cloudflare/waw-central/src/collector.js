@@ -244,6 +244,7 @@ async function fetchTelegram(source, now) {
     if (!pageIds.length || oldest < now.getTime()-Number(config.keep_hours||36)*3600000) break;
     url="https://t.me/s/"+chan+"?before="+Math.min(...pageIds);
   }
+  if (!blocks.length) throw new Error("Telegram public preview returned no parseable message blocks for @"+chan+"; refusing to report a healthy empty collection.");
   const labels=config.required_labels||[], notes=new Map();
   for (const p of blocks) if (labels.length && config.include_authored) {
     const hit=labelHit(p.body,labels), cleaned=clean(p.body);
@@ -297,6 +298,7 @@ async function fetchTelegram(source, now) {
     const xuser=articleLink.match(/(?:x|twitter)\.com\/([^/]+)\/status/i), tk=articleLink.match(/tiktok\.com\/(@[^/]+)\/video/i);
     const src=xuser?"X @"+xuser[1]+" via "+(config.label||chan):(tk?"TikTok "+tk[1]+" via "+(config.label||chan):(config.label||chan));
     const item=makeItem(topic,itemBody,p.time,src,articleLink,image,media||embedFor(articleLink),tg);
+    if (source.section_id === "disclosure" && classifiedUnlabelled) item.disclosure_classified = true;
     if (ptitle&&preview&&!social&&!topic.per_call) { const prefix=topic.prefix||""; item.title=(prefix&& !ptitle.slice(0,30).toLowerCase().includes(prefix.trim().toLowerCase())?prefix:"")+ptitle;item.summary=safeLines(desc); }
     out.push(item);
   }
@@ -459,7 +461,7 @@ export async function collectDueSources(env, scheduledAt) {
       const keep=Number(JSON.parse(source.config_json||"{}").keep_hours||36);
       const filtered=items.filter(item=>Date.parse(item.time)>Date.parse(now)-keep*3600000);
       if (source.section_id === "disclosure") for (const item of filtered) {
-        if (!item.explicit_section_label && !isDisclosureStory(item)) item.route_section = "usa";
+        if (!item.explicit_section_label && !item.disclosure_classified && !isDisclosureStory(item)) item.route_section = "usa";
       }
       await recordSuccess(env,source,filtered,new Date(now));
       processed++;
