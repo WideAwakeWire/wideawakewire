@@ -37,3 +37,10 @@ Keep Wide Awake Wire available, fresh, accurate, synchronized and free to operat
 
 ## Completion definition
 A repair is complete only when the change is committed, relevant tests pass, generated data is valid and fresh, deployment succeeds, live behavior is confirmed, and the incident ledger contains evidence. Otherwise report unresolved or uncertain.
+
+
+## WAW Telegram outbound destination restriction
+
+- The only permitted outbound destination for WAW website stories and configured source content is `@breaking911_911` (`https://t.me/breaking911_911`).
+- Never send, forward, or publish WAW content to `@Breaking_999`; it is a chat/community group, not a distribution channel.
+- The GitHub and Cloudflare publishers pin the allowed destination in code. Do not restore a configurable chat destination or use a `TELEGRAM_CHAT_ID` secret.
