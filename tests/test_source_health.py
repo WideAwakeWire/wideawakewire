@@ -35,6 +35,14 @@ class SourceHealthTests(unittest.TestCase):
             self.assertEqual(entry["quarantine_reason"], "ACCESS_OR_ENDPOINT")
             self.assertEqual(entry["disabled_until"], (self.now + timedelta(hours=24)).isoformat())
 
+    def test_success_records_latest_check_and_item_count_every_time(self):
+        state = {"usa/wideawakewire": {"status": "HEALTHY", "last_success": self.now.isoformat(), "last_item_count": 2}}
+        later = self.now + timedelta(minutes=5)
+        record_success(state, "usa/wideawakewire", 7, later)
+        self.assertEqual(state["usa/wideawakewire"]["last_checked"], later.isoformat())
+        self.assertEqual(state["usa/wideawakewire"]["last_item_count"], 7)
+        self.assertEqual(state["usa/wideawakewire"]["last_success"], self.now.isoformat())
+
     def test_success_resets_failure_count_and_cooldown(self):
         for _ in range(3):
             record_failure(self.state, "rv/Feed B", "503", self.now)
