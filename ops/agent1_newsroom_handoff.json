@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2027-01-01T12:32:29.588167-05:00",
+  "created_at_et": "2027-01-01T13:10:27.873990-05:00",
   "issue_count": 29,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -200,10 +200,10 @@
     {
       "source": "world/X @gatewaypundit",
       "status": "QUARANTINED",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "last_error": "HTTP Error 429: Too Many Requests",
-      "last_failure": "2026-12-31T18:00:54.789993+00:00",
-      "disabled_until": "2027-01-01T18:00:54.789993+00:00"
+      "last_failure": "2027-01-01T18:09:22.714644+00:00",
+      "disabled_until": "2027-01-02T18:09:22.714644+00:00"
     },
     {
       "source": "rv/X @THE_TNT_TEAM",
