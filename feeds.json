@@ -527,7 +527,17 @@
       "enabled": true,
       "keep_hours": 720,
       "feeds": [],
-      "telegram": [],
+      "telegram": [
+        {
+          "name": "wideawakewire",
+          "label": "Wide Awake Wire Telegram — Disclosure intake",
+          "pages": 30,
+          "required_labels": [
+            "DISCLOSURE"
+          ],
+          "include_authored": true
+        }
+      ],
       "topics": [],
       "x_accounts": [],
       "telegram_only": true
