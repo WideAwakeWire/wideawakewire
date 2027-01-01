@@ -715,11 +715,12 @@
   "world/France 24": {
     "last_success": "2026-12-31T17:30:30.289786+00:00",
     "last_item_count": 24,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
-    "disabled_until": null,
-    "last_error": null,
-    "last_failure": "2026-12-30T17:15:27.898250+00:00"
+    "consecutive_failures": 1,
+    "status": "QUARANTINED",
+    "disabled_until": "2027-01-02T06:30:30.414864+00:00",
+    "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+    "last_failure": "2027-01-01T06:30:30.414864+00:00",
+    "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "world/The Guardian": {
     "last_success": "2026-12-31T09:15:38.932264+00:00",
