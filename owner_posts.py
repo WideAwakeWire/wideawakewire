@@ -69,8 +69,8 @@ def install(fn):
         return
     original = fn.read_telegram
 
-    def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None, include_authored=False):
-        items = original(chan, label, pages, topics, cutoff, route_unmatched, required_labels, include_authored)
+    def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None, include_authored=False, section_id=None):
+        items = original(chan, label, pages, topics, cutoff, route_unmatched, required_labels, include_authored, section_id=section_id)
         if chan.lower() != CHANNEL or include_authored:
             return items
         try:
