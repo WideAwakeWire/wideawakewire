@@ -443,5 +443,49 @@
       "next_action": "Inspect Update news run 52970477848 and resulting source_health.json/docs/disclosure.xml; verify eight sources are fetched and the House Oversight record plus new official items appear in Disclosure. Confirm Pages deployment and live Disclosure page."
     }
   ],
-  "updated_at_et": "2026-12-29T08:22:00-05:00"
+  "updated_at_et": "2026-12-29T08:22:00-05:00",
+  "run_evidence": [
+    {
+      "date_et": "2027-01-01 08:51",
+      "configuration_commit": "4d1a5ee255a0b14c121e2cf5235caeb57ec7119f",
+      "collector_run": "https://github.com/WideAwakeWire/wideawakewire/actions/runs/53147793429",
+      "fetch_news_step": "success",
+      "save_step": "success",
+      "live_revision_check": "in_progress at last check; Telegram correctly held pending live Pages revision verification",
+      "disclosure_xml_commit_blob": "bdc2c5069fec315e92bc91826e7811c69bbe7c46",
+      "disclosure_item_total": 42,
+      "official_record_items_in_xml": 25,
+      "official_record_titles": [
+        "Terrorist Watchlist: Key Issues for Federal Agencies and Congress",
+        "Railway Noise: Actions Would Help DOT More Effectively Address Community Impacts",
+        "Drug Safety: Challenges with Changes in Third Parties Administering Drug Risk Mitigation Programs and FDA’s Response",
+        "Economic Development Administration: Selected Small Communities Face Challenges Applying for Grants",
+        "Child Care: Options to Address Potential Benefits and Risks from Growth of Investor-Backed Providers",
+        "Native American Issues: Over 30 Federal Programs Provide Housing Support but Reach is Limited",
+        "Foreign Animal Diseases: USDA and DHS Could Improve Collaboration to Better Manage Risks",
+        "Navy Submarine Construction Programs: Persistent Challenges Hinder Progress",
+        "Medicare: Updates to Physician Fee Schedule Have Done Little to Control Program Spending",
+        "Generic Drugs: Considerations as HHS Takes Actions to Support Domestic Manufacturing",
+        "SBA Disaster Loans: Rule Change Was Associated with Higher Approval Rates and Fewer Applications",
+        "Medicare Payment Rates: CMS Has Not Fully Addressed Known Issues in Its Process for Valuing Clinician Services",
+        "Tribal Issues: HUD Should Address Challenges with Using Homelessness Assistance",
+        "Grants.gov: HHS Can Improve the User Experience Through Better Feedback and Data Quality",
+        "Small Business Contracting: Staff Levels in Selected Agency Advocacy Offices Decreased but Some Plan Hiring to Rebuild Capacity",
+        "Retirement Plans: Few Participants Have Used Funds for Disaster Recovery",
+        "Intercity Passenger Rail: Some Lessons from the Northeast Corridor Commission Are Applicable to the Midwest",
+        "Military Officer Performance: Actions Needed to Strengthen Reserve and Guard Evaluation Processes",
+        "Economic Development Administration: Rural Grantees Reported Benefits but Housing Challenges Affected Some Projects",
+        "Defense Health Care: DOD Can Strengthen Tools to Support Civilian Personnel Hiring and Retention"
+      ],
+      "source_health": {
+        "DOJ": "HEALTHY; last_success 2026-12-31T15:00:43Z; 25 items",
+        "FBI_National": "HEALTHY; last_success 2027-01-01T13:52:49Z; 0 qualifying items",
+        "NARA": "HEALTHY; last_success 2027-01-01T13:52:49Z; 0 qualifying items",
+        "FBI_AllNews": "QUARANTINED; XML declaration parse error",
+        "GAO_Reports": "HEALTHY; last_success 2027-01-01T04:15:22Z; 25 items",
+        "GAO_Press": "HEALTHY; last_success 2027-01-01T04:15:22Z; 0 items"
+      },
+      "note": "Collector completed source fetch and generated Disclosure RSS containing official GAO records; live page and Telegram status remain pending."
+    }
+  ]
 }
