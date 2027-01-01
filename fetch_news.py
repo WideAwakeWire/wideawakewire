@@ -355,9 +355,23 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                             if mine and section_id == "rv" else
                             "Media update from " + label + " — source details unavailable.")
                 if body or media:
-                    first = body[:160] if body else "Media update — source details unavailable"
+                    # This exact WAW intake post is Bruce's December 29 Big Call
+                    # replay. Use the original audio filename, not the Telegram
+                    # forwarding caption supplied by Storm's Happy Hour.
+                    if mine and post.group(1) == "wideawakewire/74" and section_id == "rv":
+                        first = "BRUCE'S BIG CALL (1).mp3"
+                        summary = ("Bruce's Big Call recording for Tuesday, December 29, 2026. "
+                                   "The matching published transcript discusses the scheduled New Year's Eve call time, "
+                                   "Bruce's views on political and tax changes, and his expectation of possible currency "
+                                   "exchanges in early January. These are the speaker's opinions and forecasts, not "
+                                   "independently verified announcements or evidence of an Iraqi dinar revaluation. "
+                                   "Transcript/source reference: https://dinardetectives.com/bruces-big-call-dinar-intel-tuesday-night-12-29-26/")
+                        media = {"type": "audio", "src": "https://rs0002.freeconferencecall.com/storage/sgetHD/HsCgW/Or7y.mp3"}
+                    else:
+                        first = body[:160] if body else "Media update — source details unavailable"
+                        summary = lines(body[len(first):])
                     out.append({"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt, "kind": "alt",
-                                "summary": lines(body[len(first):]), "image": find_image(block),
+                                "summary": summary, "image": find_image(block),
                                 "media": media, "tg": tg,
                                 "explicit_section_label": bool(mine and required_labels)})
                 continue
