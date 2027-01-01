@@ -179,8 +179,10 @@ function render(){if(!DATA)return;
  const line=all.map(g=>{const message=tickerMessage(g);return message?`<a href="${esc((g.sources[0]&&g.sources[0].link)||"#")}" target="_blank" rel="noopener"><strong>⚡ ${esc(message)}</strong></a>`:""}).filter(Boolean).join("");
  $("#track").innerHTML=line?line+line:"Waiting for the first update…";
  const top5=(DATA.top5||[]).slice(0,5);
- const top5Item=(item,index)=>'<a class="top5-item c'+(index+1)+'" href="'+esc(item.source_link||"#")+'" target="_blank" rel="noopener"><span aria-hidden="true">✦</span>'+esc(item.headline)+'</a>';
+ const top5Item=(item,index)=>'<a class="top5-item c'+(index+1)+'" href="'+esc(item.source_link||"#")+'" target="_blank" rel="noopener noreferrer" aria-label="Open original source for '+esc(item.headline)+' in a separate window"><span aria-hidden="true">✦</span>'+esc(item.headline)+'</a>';
  const top5Row=(items)=>{const html=items.map(item=>top5Item(item,top5.indexOf(item))).join("");return html+html.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');};
+ // Keep WAW open while a Top 5 original source is viewed separately; closing that window returns the reader to this page.
+ $("#top5-box").onclick=e=>{const a=e.target.closest("a.top5-item");if(!a)return;e.preventDefault();const url=a.href;const opened=window.open(url,"_blank","popup=yes,width=1100,height=800,resizable=yes,scrollbars=yes");if(opened){try{opened.opener=null;}catch(_){}}else{window.open(url,"_blank","noopener,noreferrer");}};
  $("#top5-box").innerHTML=top5.length?'<div class="top5-card" aria-label="Top five news highlights"><div class="top5-head"><span class="top5-flash"></span>TOP 5 NEWS <span class="top5-daily">DAILY HIGHLIGHTS</span></div><div class="top5-bar"><div class="top5-run">'+top5Row(top5.slice(0,3))+'</div></div><div class="top5-bar"><div class="top5-run">'+top5Row(top5.slice(3,5))+'</div></div></div>':"";
 
  const s=secs.find(x=>x.id===cur); if(!s){$("#list").innerHTML='<p class="empty">No news yet. Run the update once (see README).</p>';return}
