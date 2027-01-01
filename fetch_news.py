@@ -255,11 +255,9 @@ def read_bruce_archive(url, cutoff):
     return out
 
 def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, required_labels=None, include_authored=False, section_id=None):
-    """Read third-party Telegram sources and explicitly labelled manual WAW forwards.
-
-    Posts authored by WAW itself are outbound distribution copies, never inbound
-    news. A manual forward into the WAW channel must carry its desk label either
-    at the start of the same post or in the immediately preceding label-only post.
+    """Read configured Telegram sources. The WAW channel is classified by desk:
+    RV and Disclosure use post content; USA and Worldwide require desk labels.
+    WAW-authored distribution copies are excluded to prevent loops.
     """
     out, url = [], f"https://t.me/s/{chan}"
     mine = chan.lower() in {"breaking911_911", "breaking911911", "wideawakewire"}
@@ -314,9 +312,39 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             number = int(post.group(1).split("/")[-1])
             adjacent_label = bool(required_labels and number - 1 in notes and dt and notes[number - 1]
                                   and abs((dt - notes[number - 1]).total_seconds()) <= 120)
-            # WAW intake is opt-in by explicit desk label only. No section may
-            # infer RV or Disclosure routing from an unlabelled WAW post.
-            if mine and not (manual_label or adjacent_label):
+            # @wideawakewire is the only website intake channel. RV and Disclosure
+            # are classified from the actual post and preview content; neither requires
+            # a manual label. USA and Worldwide continue to require their desk labels.
+            unlabelled_waw = mine and chan.lower() == "wideawakewire" and not (manual_label or adjacent_label)
+            if mine and not (manual_label or adjacent_label) and not (unlabelled_waw and section_id in {"rv", "disclosure"}):
+                continue
+            if unlabelled_waw:
+                body = clean(msg.group(1)) if msg else ""
+                body = re.sub(r"https?://\\S+", " ", body).strip()
+                pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
+                ptitle = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
+                pdesc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
+                title = clean(ptitle.group(1)) if ptitle else ""
+                description = clean(pdesc.group(1)) if pdesc else ""
+                classification = " ".join(x for x in (body, title, description) if x)
+                if section_id == "rv" and not pick_topic(norm(classification), topics, norm(classification)):
+                    continue
+                if section_id == "disclosure" and not is_disclosure_story({"title": body or title, "summary": description}):
+                    continue
+                display = body or " ".join(x for x in (title, description) if x)
+                media = find_media(block)
+                if not media and any(k in block for k in TG_MEDIA):
+                    media = {"type": "tg", "post": post.group(1)}
+                if not display and media:
+                    display = "Video or audio post"
+                if display or media:
+                    first = display[:160] if display else "Video or audio post"
+                    item = {"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt,
+                            "kind": "alt", "summary": lines(display[len(first):]), "image": find_image(block),
+                            "media": media, "tg": tg}
+                    if section_id == "disclosure":
+                        item["disclosure_classified"] = True
+                    out.append(item)
                 continue
             if not topics or required_labels:            # plain channel or explicitly labeled intake: include text, video and audio posts
                 body = clean(msg.group(1)) if msg else ""
