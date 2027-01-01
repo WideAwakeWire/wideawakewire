@@ -248,7 +248,7 @@
     "channel": "@breaking911_911",
     "direction": "bidirectional_target",
     "canonical_publication": "one WAW story record mirrored to the website and Telegram",
-    "inbound_rule": "Research and classify forwarded items before publication; Disclosure/Disclosures labels route to the Disclosure desk.",
+    "inbound_rule": "Monitor @breaking911_911 on every collection cycle. Route explicitly desk-labeled posts to the matching WAW website section; hold unlabelled or ambiguous posts for review. Do not send these inbound posts back to Telegram.",
     "loop_prevention": "Ignore WAW-authored outbound posts as new intake; deduplicate by source URL, message ID and content/media fingerprint.",
     "status": "Outbound destination pinned in the GitHub publisher and Cloudflare publisher to @breaking911_911. @Breaking_999 is excluded and must never receive posts. Cloudflare publishing remains disabled until the wider migration is approved and verified.",
     "destination_policy": {
@@ -257,6 +257,24 @@
       "prohibited_destination": "@Breaking_999",
       "prohibited_destination_type": "chat/community group",
       "rule": "Only @breaking911_911 may receive WAW website posts and posts from other configured WAW sources. Never send, forward, or publish any WAW content to @Breaking_999 or any other destination. The publisher pins the allowed destination in code; it does not accept a destination from an environment secret."
+    },
+    "inbound_monitor": {
+      "channel": "@breaking911_911",
+      "url": "https://t.me/breaking911_911",
+      "monitor_each_collection_cycle": true,
+      "pages_per_cycle": 30,
+      "route_by_explicit_section_label": {
+        "USA BREAKING": "usa",
+        "US BREAKING": "usa",
+        "WORLDWIDE": "world",
+        "WORLD WIDE": "world",
+        "RV": "rv",
+        "DISCLOSURE": "disclosure"
+      },
+      "ambiguous_or_unlabelled": "hold; do not guess a section",
+      "duplicate_prevention": "deduplicate by Telegram message URL and content fingerprint; ignore WAW-authored outbound signature posts",
+      "loop_prevention": "never forward a post from @breaking911_911 back to Telegram; website ingestion only",
+      "status": "configured_in_GitHub_collector_pending_workflow_verification"
     }
   },
   "media_window": {
