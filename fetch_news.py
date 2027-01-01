@@ -314,46 +314,9 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             number = int(post.group(1).split("/")[-1])
             adjacent_label = bool(required_labels and number - 1 in notes and dt and notes[number - 1]
                                   and abs((dt - notes[number - 1]).total_seconds()) <= 120)
-            unlabelled_waw = mine and chan.lower() == "wideawakewire" and not (manual_label or adjacent_label)
-            if mine and not (manual_label or adjacent_label) and not (unlabelled_waw and section_id in {"rv", "disclosure"}):
-                continue
-            if unlabelled_waw:
-                # @wideawakewire is the authorized newsroom intake. USA/Worldwide still
-                # require their desk labels; RV and Disclosure classify unlabelled posts
-                # from post text and Telegram link-preview metadata.
-                body = clean(msg.group(1)) if msg else ""
-                body = re.sub(r"https?://\S+", " ", body).strip()
-                pv = re.search(r'tgme_widget_message_link_preview[^>]*href="([^"]+)"', block)
-                purl = html.unescape(pv.group(1)) if pv else ""
-                preview_title = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
-                preview_desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
-                ptitle = clean(preview_title.group(1)) if preview_title else ""
-                pdesc = clean(preview_desc.group(1)) if preview_desc else ""
-                classification = " ".join(x for x in (body, ptitle, pdesc) if x)
-                if section_id == "rv" and not pick_topic(norm(classification), topics, norm(classification)):
-                    continue
-                if section_id == "disclosure" and not is_disclosure_story({"title": body or ptitle, "summary": pdesc}):
-                    continue
-                display = body or " ".join(x for x in (ptitle, pdesc) if x)
-                media = find_media(block)
-                if not media and any(k in block for k in TG_MEDIA):
-                    media = {"type": "tg", "post": post.group(1)}
-                playable = next((html.unescape(h) for h in re.findall(r'href="(https?://[^"]+)"', block)
-                                 if embed_for(html.unescape(h))), "")
-                if not media and (playable or purl):
-                    media = embed_for(playable or purl)
-                if not display and media:
-                    display = "Video or audio post"
-                if display or media:
-                    first = display[:160] if display else "Video or audio post"
-                    item = {"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt,
-                            "kind": "alt", "summary": lines(display[len(first):]), "image": find_image(block),
-                            "media": media, "tg": tg}
-                    if section_id == "disclosure":
-                        item["disclosure_classified"] = True
-                    if section_id == "disclosure":
-                        item["disclosure_classified"] = True
-                    out.append(item)
+            # WAW intake is opt-in by explicit desk label only. No section may
+            # infer RV or Disclosure routing from an unlabelled WAW post.
+            if mine and not (manual_label or adjacent_label):
                 continue
             if not topics or required_labels:            # plain channel or explicitly labeled intake: include text, video and audio posts
                 body = clean(msg.group(1)) if msg else ""
