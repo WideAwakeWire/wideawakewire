@@ -337,15 +337,19 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                         preview_desc_match = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
                         preview_title = clean(preview_title_match.group(1)) if preview_title_match else ""
                         preview_desc = clean(preview_desc_match.group(1)) if preview_desc_match else ""
-                        if not body and preview_title:
+                        # TNT is a registered priority RV source. Check the whole
+                        # Telegram preview (including its destination URL) before falling
+                        # back to a generic media description.
+                        tnt_clue = bool(re.search(r"\\bTNT\\b|THE_TNT_TEAM|TNTRAYREN98|TNT Tony",
+                                                  block + " " + purl + " " + preview_title + " " + preview_desc, re.I))
+                        if not body and tnt_clue and section_id == "rv":
+                            detail = preview_title or preview_desc
+                            body = "TNT / TNT Tony — RV update" + (". " + detail if detail else
+                                   ". The Telegram preview identifies TNT, but exposes no readable caption or transcript.")
+                        elif not body and preview_title:
                             body = preview_title + (". " + preview_desc if preview_desc else "")
                         elif not body and preview_desc:
                             body = preview_desc
-                        # TNT is a registered priority RV source. Telegram previews can
-                        # expose TNT branding even when the forwarded caption is absent.
-                        tnt_clue = bool(re.search(r"\\bTNT\\b|THE_TNT_TEAM|TNTRAYREN98|TNT Tony", block, re.I))
-                        if not body and tnt_clue and section_id == "rv":
-                            body = "TNT / TNT Tony — RV update. Source preview identifies TNT, but no readable caption or transcript was exposed."
                 if not body and media:
                     body = ("RV media update — source details unavailable. Open the original Telegram post for review."
                             if mine and section_id == "rv" else
