@@ -142,6 +142,16 @@
             "US BREAKING"
           ],
           "include_authored": true
+        },
+        {
+          "name": "breaking911_911",
+          "label": "WAW Telegram distribution channel — inbound section intake",
+          "pages": 30,
+          "required_labels": [
+            "USA BREAKING",
+            "US BREAKING"
+          ],
+          "include_authored": true
         }
       ],
       "topics": [
@@ -230,6 +240,16 @@
           "name": "wideawakewire",
           "label": "Wide Awake Wire Telegram — Worldwide intake",
           "pages": 8,
+          "required_labels": [
+            "WORLDWIDE",
+            "WORLD WIDE"
+          ],
+          "include_authored": true
+        },
+        {
+          "name": "breaking911_911",
+          "label": "WAW Telegram distribution channel — inbound section intake",
+          "pages": 30,
           "required_labels": [
             "WORLDWIDE",
             "WORLD WIDE"
@@ -413,6 +433,15 @@
             "RV"
           ],
           "include_authored": true
+        },
+        {
+          "name": "breaking911_911",
+          "label": "WAW Telegram distribution channel — inbound section intake",
+          "pages": 30,
+          "required_labels": [
+            "RV"
+          ],
+          "include_authored": true
         }
       ],
       "bruce_archive": "https://bigcalluniverse.com/callarchive/",
@@ -531,6 +560,15 @@
         {
           "name": "wideawakewire",
           "label": "Wide Awake Wire Telegram — Disclosure intake",
+          "pages": 30,
+          "required_labels": [
+            "DISCLOSURE"
+          ],
+          "include_authored": true
+        },
+        {
+          "name": "breaking911_911",
+          "label": "WAW Telegram distribution channel — inbound section intake",
           "pages": 30,
           "required_labels": [
             "DISCLOSURE"
