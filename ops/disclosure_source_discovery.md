@@ -108,3 +108,12 @@ House Oversight and Science Committees publish staff report on National Academie
 - Generated Disclosure RSS now contains 42 items, including identifiable official government record entries (GAO report titles). The current generated XML blob is `bdc2c5069fec315e92bc91826e7811c69bbe7c46`. This is collector output evidence, not yet live-page evidence.
 - Current source-health: DOJ last success Dec 31 15:00:43Z (25 items); FBI National Press Releases success Jan 1 13:52:49Z (0 qualifying items); NARA success Jan 1 13:52:49Z (0 qualifying items); GAO Reports & Testimonies success Jan 1 04:15:22Z (25 items); GAO Press Releases success Jan 1 04:15:22Z (0 items); FBI All News remains quarantined due an XML declaration parse error. Zero qualifying items is not reported as a fetch failure.
 - Browser tool still cannot open the live GitHub Pages homepage or Disclosure URL, so live page rendering remains unverified. Cost: $0.
+
+
+### Final run result — 2027-01-01 08:55 ET
+
+- Update news run 53147793429 completed **SUCCESS** at 13:54:34Z. Validation, fetch, website-data save, live `news.json` revision verification, Telegram publication and delivery-state persistence all passed. Run: https://github.com/WideAwakeWire/wideawakewire/actions/runs/53147793429.
+- Telegram published 1 new story to the only authorized WAW news channel, `@breaking911_911`: “State Prosecutors Drop Charges Against Man Who Attacked Ilhan Omar with Apple Cider Vinegar”, message ID 9947, https://t.me/breaking911_911/9947. This was not a Disclosure-specific story.
+- The collector generated a Disclosure page with 25 identifiable official GAO record entries plus the previously recorded House Oversight staff-report summary. The separate live Disclosure page has not been browser-verified. Latest Pages deployment was queued at last check: https://github.com/WideAwakeWire/wideawakewire/actions/runs/53148020766.
+- Telegram has 31 unresolved delivery outcomes held to prevent duplicates; none were resent in this run.
+- No newly discovered RV or Disclosure source was registered this run; therefore no source-addition email was sent.
