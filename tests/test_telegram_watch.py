@@ -25,7 +25,7 @@ class TelegramWatcherTests(unittest.TestCase):
         self.assertEqual([x["name"] for x in shared["sources"]], ["Other source"])
         self.assertEqual(shared["summary"], "Independent summary")
 
-    def test_does_not_reintroduce_already_seen_telegram_posts(self):
+    def test_refreshes_existing_waw_card_without_duplicate_copy(self):
         existing = [
             {"headline": "Already posted", "time": "2027-01-01T01:00:00+00:00",
              "latest": "2027-01-01T01:00:00+00:00",
@@ -36,7 +36,9 @@ class TelegramWatcherTests(unittest.TestCase):
              "latest": "2027-01-01T01:00:00+00:00",
              "sources": [{"name": "Telegram: wideawakewire", "link": "https://t.me/wideawakewire/8"}]}
         ]
-        self.assertEqual(merge_section_groups(existing, incoming), [])
+        result = merge_section_groups(existing, incoming)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["sources"][0]["link"], "https://t.me/wideawakewire/8")
 
 if __name__ == "__main__":
     unittest.main()
