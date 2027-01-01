@@ -100,3 +100,11 @@ House Oversight and Science Committees publish staff report on National Academie
 - New candidate discovery: GovInfo Congressional Hearings RSS `https://www.govinfo.gov/rss/chrg.xml`; GovInfo GAO Reports RSS `https://www.govinfo.gov/rss/gaoreports.xml`; GovInfo Federal Register RSS `https://www.govinfo.gov/rss/fr.xml`. The official GovInfo RSS directory lists these exact links. The endpoints could not be opened by the browser route in this run; they are logged as candidates, not registered/claimed healthy, pending collector-side fetch validation.
 - Official discovery pages also reviewed: NARA FOIA / Electronic Reading Room and FBI FOIPA / The Vault. These are official public record indexes, but no stable RSS/API endpoint was validated in this run.
 - Live WAW homepage and Disclosure page remain inaccessible through the available browser inspection route; no claim of live page verification. Cost: $0.
+
+
+### Collector verification update — 2027-01-01 08:51 ET
+
+- Update news push run: https://github.com/WideAwakeWire/wideawakewire/actions/runs/53147793429. Source validation, fetch and website-data save steps passed. Live revision verification was still running at the last check; Telegram publication had not yet begun and remains gated behind the live revision check.
+- Generated Disclosure RSS now contains 42 items, including identifiable official government record entries (GAO report titles). The current generated XML blob is `bdc2c5069fec315e92bc91826e7811c69bbe7c46`. This is collector output evidence, not yet live-page evidence.
+- Current source-health: DOJ last success Dec 31 15:00:43Z (25 items); FBI National Press Releases success Jan 1 13:52:49Z (0 qualifying items); NARA success Jan 1 13:52:49Z (0 qualifying items); GAO Reports & Testimonies success Jan 1 04:15:22Z (25 items); GAO Press Releases success Jan 1 04:15:22Z (0 items); FBI All News remains quarantined due an XML declaration parse error. Zero qualifying items is not reported as a fetch failure.
+- Browser tool still cannot open the live GitHub Pages homepage or Disclosure URL, so live page rendering remains unverified. Cost: $0.
