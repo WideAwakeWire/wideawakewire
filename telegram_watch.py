@@ -1,8 +1,8 @@
 """Dedicated fast watcher for the user's own WAW Telegram intake channel.
 
-This job reads only @wideawakewire. RV and Disclosure are classified from post
-content; USA Breaking and Worldwide retain their desk-label rules. It never
-publishes to Telegram.
+Every website post from @wideawakewire must be assigned by an explicit desk
+label: a label-only Telegram message immediately before the story, or a label
+at the start of the story itself. It never publishes to Telegram.
 """
 import json
 import os
