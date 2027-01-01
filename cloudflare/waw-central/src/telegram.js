@@ -1,4 +1,5 @@
 const API = "https://api.telegram.org";
+const DESTINATION_CHAT_ID = "@breaking911_911"; // Sole WAW outbound channel; never send to the community chat.
 
 function escapeHtml(value) {
   return String(value || "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
@@ -63,7 +64,7 @@ export async function importLegacyLedgersChunk(env) {
 }
 
 export async function deliverTelegramDigest(env) {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return { sent: false, reason: "telegram secrets missing" };
+  if (!env.TELEGRAM_BOT_TOKEN) return { sent: false, reason: "Telegram bot token secret missing" };
   const baseline = await env.DB.prepare("SELECT value_json FROM runtime_meta WHERE key='telegram_baseline_complete'").first();
   if (baseline?.value_json !== "true") return { sent: false, reason: "legacy ledger import not confirmed" };
 
@@ -79,7 +80,7 @@ export async function deliverTelegramDigest(env) {
       const response = await fetch(API + "/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: htmlFor(group), parse_mode: "HTML", disable_web_page_preview: false }),
+        body: JSON.stringify({ chat_id: DESTINATION_CHAT_ID, text: htmlFor(group), parse_mode: "HTML", disable_web_page_preview: false }),
         signal: AbortSignal.timeout(12000)
       });
       let result = null;
