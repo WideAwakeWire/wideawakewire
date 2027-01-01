@@ -22,7 +22,7 @@ STATE_FILE = Path("telegram_sent.json")
 UNCERTAIN_FILE = Path("telegram_uncertain.json")
 DISCARDED_FILE = Path("telegram_discarded.json")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-DESTINATION_CHAT_ID = "@breaking911_911"  # Fixed WAW outbound destination; never use the chat/community group.
+DESTINATION_CHAT_ID = "@breaking911_911"  # WAW Telegram publication destination; never use the chat/community group.
 ICONS = {"usa":"🇺🇸","worldwide":"🌎","rv":"🚐","wealth":"🏦","disclosure":"🔎","investigations":"📂"}
 
 class DeliveryUncertain(RuntimeError):
