@@ -688,6 +688,52 @@ def group(items):
     res = [g for g in res if g["big"] or any(x["kind"] == "alt" for x in g["sources"])]
     return sorted(res, key=lambda g: g["latest"], reverse=True)[:MAX_GROUPS]
 
+def build_top5(sections):
+    """Select five distinct, complete recent stories for the daily Top 5 box.
+
+    This is a separate presentation/social asset, not a news section. Telegram
+    publication deliberately reads only sections, so this roundup is not sent
+    as a second copy to @breaking911_911.
+    """
+    candidates = []
+    for section in sections:
+        if section.get("enabled") is not True:
+            continue
+        for story in section.get("groups", []):
+            headline = str(story.get("headline", "")).strip()
+            summary = str(story.get("summary", "")).strip()
+            sources = story.get("sources", [])
+            if not headline or not summary or not isinstance(sources, list) or not sources:
+                continue
+            if headline.lower() in {"video or audio post", "telegram post", "media post"}:
+                continue
+            source = next((item for item in sources if item.get("link")), None)
+            if not source:
+                continue
+            candidates.append({
+                "section_id": section.get("id", ""),
+                "section_name": section.get("name", "News"),
+                "headline": headline,
+                "summary": summary,
+                "latest": story.get("latest") or story.get("time") or "",
+                "source_name": source.get("name", "Original source"),
+                "source_link": source.get("link", ""),
+            })
+    candidates.sort(key=lambda item: item["latest"], reverse=True)
+    selected, seen_links, seen_headlines = [], set(), set()
+    for item in candidates:
+        link = item["source_link"].strip()
+        title_key = item["headline"].casefold()
+        if link in seen_links or title_key in seen_headlines:
+            continue
+        selected.append(item)
+        seen_links.add(link)
+        seen_headlines.add(title_key)
+        if len(selected) == 5:
+            break
+    return selected
+
+
 def main():
     global BIG
     cfg = json.load(open("feeds.json", encoding="utf-8"))
@@ -809,7 +855,7 @@ def main():
             rv_brief = json.load(brief_file)
     except (OSError, ValueError):
         rv_brief = None
-    json.dump({"updated": now.isoformat(), "sections": sections, "rv_brief": rv_brief},
+    json.dump({"updated": now.isoformat(), "sections": sections, "top5": build_top5(sections), "rv_brief": rv_brief},
               open("docs/news.json", "w", encoding="utf-8"), ensure_ascii=False)
     publish_page()
     publish_rss({"updated": now, "sections": sections})
