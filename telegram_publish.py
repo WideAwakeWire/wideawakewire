@@ -22,7 +22,7 @@ STATE_FILE = Path("telegram_sent.json")
 UNCERTAIN_FILE = Path("telegram_uncertain.json")
 DISCARDED_FILE = Path("telegram_discarded.json")
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
+DESTINATION_CHAT_ID = "@breaking911_911"  # Fixed WAW outbound destination; never use the chat/community group.
 ICONS = {"usa":"🇺🇸","worldwide":"🌎","rv":"🚐","wealth":"🏦","disclosure":"🔎","investigations":"📂"}
 
 class DeliveryUncertain(RuntimeError):
@@ -57,12 +57,12 @@ def validate_news(news):
 
 def send_message(message, opener=None, sleeper=time.sleep):
     """Send once; retry only an explicit Telegram rate-limit rejection."""
-    if not BOT_TOKEN or not CHAT_ID:
-        raise RuntimeError("Telegram credentials are not configured")
+    if not BOT_TOKEN:
+        raise RuntimeError("Telegram bot token is not configured")
     opener = opener or urllib.request.urlopen
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     data = urllib.parse.urlencode({
-        "chat_id": CHAT_ID, "text": message, "parse_mode": "HTML",
+        "chat_id": DESTINATION_CHAT_ID, "text": message, "parse_mode": "HTML",
         "disable_web_page_preview": "false"
     }).encode("utf-8")
     for attempt in range(2):
@@ -140,8 +140,8 @@ def record_uncertain(uncertain, story, error):
 
 
 def main():
-    if not BOT_TOKEN or not CHAT_ID:
-        print("Telegram publishing skipped: bot token or chat ID secret is not configured.")
+    if not BOT_TOKEN:
+        print("Telegram publishing skipped: bot token secret is not configured.")
         return 0
     news = validate_news(load_json(NEWS_FILE, {}))
     sent = load_json(STATE_FILE, None)
