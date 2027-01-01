@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-01T18:31:39.675701-05:00",
+  "timestamp_et": "2027-01-01T18:38:24.314927-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=56s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=60s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -15,13 +15,13 @@
     "Live RV department: PASS",
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
-    "Telegram delivery uncertainty holds: 31",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Telegram delivery uncertainty holds: 32",
+    "Source circuit breaker: 28 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-01T23:30:43.882855+00:00",
-    "age_seconds": 56,
+    "updated": "2027-01-01T23:37:24.050159+00:00",
+    "age_seconds": 60,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -68,14 +68,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2027-01-01T21:45:24.045228+00:00",
       "disabled_until": "2027-01-02T21:45:24.045228+00:00"
-    },
-    {
-      "source": "usa/Reuters",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 429: Too Many Requests",
-      "last_failure": "2027-01-01T17:31:03.837826+00:00",
-      "disabled_until": "2027-01-01T23:31:03.837826+00:00"
     },
     {
       "source": "usa/ABC News",
@@ -262,6 +254,6 @@
       "disabled_until": "2027-01-01T20:30:29.885163+00:00"
     }
   ],
-  "duration_seconds": 0.93,
-  "commit": "ba6e6db26bab912887796fef478a48d5ae9b4937"
+  "duration_seconds": 1.07,
+  "commit": "a411a0d9a55ab1fc017160f83eb4a02df4da5009"
 }
