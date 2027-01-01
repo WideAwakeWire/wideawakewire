@@ -1,5 +1,5 @@
 {
-  "generated_at_et": "2026-12-31T08:11:30-05:00",
+  "generated_at_et": "2027-01-01T08:51:24-05:00",
   "role": "Agent D — Disclosure Source Discovery & Intake",
   "provenance_legend": {
     "user_provided": "Supplied by user or prior project instruction",
@@ -96,6 +96,33 @@
       "owner": "Federal Bureau of Investigation",
       "validation": "Public FBI news RSS endpoint opened and exposes the FBI news feed, including news blog entries and linked press releases. Replaces a duplicate national-press-release URL previously mislabeled as All News.",
       "status": "registered; public endpoint verified; collector ingestion pending"
+    },
+    {
+      "name": "GovInfo Congressional Hearings RSS",
+      "url": "https://www.govinfo.gov/rss/chrg.xml",
+      "platform": "official RSS",
+      "provenance": "agent_discovered",
+      "owner": "U.S. Government Publishing Office",
+      "validation": "Exact RSS link is listed on the official GovInfo RSS directory under Congressional Hearings. Browser endpoint fetch was inaccessible in this run; collector fetch/format and freshness not tested.",
+      "status": "candidate — collector validation pending; not registered"
+    },
+    {
+      "name": "GovInfo GAO Reports RSS",
+      "url": "https://www.govinfo.gov/rss/gaoreports.xml",
+      "platform": "official RSS",
+      "provenance": "agent_discovered",
+      "owner": "U.S. Government Publishing Office",
+      "validation": "Exact RSS link is listed on the official GovInfo RSS directory under GAO Reports and Comptroller General Decisions. Browser endpoint fetch was inaccessible in this run; collector fetch/format and freshness not tested.",
+      "status": "candidate — collector validation pending; not registered"
+    },
+    {
+      "name": "GovInfo Federal Register RSS",
+      "url": "https://www.govinfo.gov/rss/fr.xml",
+      "platform": "official RSS",
+      "provenance": "agent_discovered",
+      "owner": "U.S. Government Publishing Office",
+      "validation": "Exact RSS link is listed on the official GovInfo RSS directory under Federal Register. Browser endpoint fetch was inaccessible in this run; collector fetch/format and freshness not tested.",
+      "status": "candidate — collector validation pending; not registered"
     }
   ],
   "ingested": [
