@@ -246,20 +246,22 @@
   },
   "telegram_sync": {
     "channel": "@breaking911_911",
-    "direction": "inbound_only_from_wideawakewire",
-    "canonical_publication": "one WAW story record mirrored to the website and Telegram",
-    "inbound_rule": "Only @wideawakewire is an inbound Telegram source. Its explicitly labeled posts are routed to their matching WAW website sections. @breaking911_911 is not monitored or ingested; it is a Telegram distribution channel that receives nothing from WAW and sends nothing back into WAW.",
-    "loop_prevention": "Ignore WAW-authored outbound posts as new intake; deduplicate by source URL, message ID and content/media fingerprint.",
-    "status": "Telegram-to-Telegram publishing disabled; @breaking911_911 excluded from all intake. Social-media destinations only may receive posts from WAW intake or the WAW website, subject to approval rules.",
+    "direction": "website_to_breaking911_911",
+    "canonical_publication": "WAW website stories are mirrored to the @breaking911_911 Telegram channel.",
+    "inbound_rule": "Only explicitly labeled posts from @wideawakewire are used to populate their matching WAW website sections. @breaking911_911 is a publication destination only; it does not send content to the WAW website.",
+    "loop_prevention": "Do not treat WAW-authored copies posted in @breaking911_911 as new source material; deduplicate by source URL, message ID and content/media fingerprint.",
+    "status": "WAW website stories continue to be published to @breaking911_911. @Breaking_999 is never a destination. Approved social-media destinations remain governed by their separate approval rules.",
     "destination_policy": {
-      "outbound_destination": null,
-      "allowed_destinations": "approved social-media channels only",
-      "prohibited_destinations": [
+      "outbound_destination": "@breaking911_911",
+      "allowed_destinations": [
         "@breaking911_911",
-        "@Breaking_999",
-        "all Telegram channels and groups"
+        "approved social-media channels"
       ],
-      "rule": "Do not send, forward, or publish WAW content to any Telegram channel or group. Posts from @wideawakewire may be ingested into WAW website sections only when explicitly labeled. WAW website content may be distributed only to approved social-media destinations, subject to the existing user-approval gate."
+      "prohibited_destinations": [
+        "@Breaking_999",
+        "all other Telegram channels and groups"
+      ],
+      "rule": "Publish WAW website stories to @breaking911_911 and keep that delivery active. Never send WAW posts to @Breaking_999 or any other Telegram channel or group. Posts from @wideawakewire populate the matching WAW website sections only when explicitly labeled."
     }
   },
   "media_window": {
@@ -335,8 +337,8 @@
     }
   },
   "cloudflare_implementation": {
-    "current_state": "Cloudflare Worker and D1 are deployed; public feed routes enabled; WAW_RUNTIME_MODE=shadow; one-minute cron trigger is configured; Telegram publishing remains off.",
-    "target": "Complete collector parity, scheduled collection and recovery, D1 persistence and status visibility, public feed freshness, mobile/PWA checks, and safe Telegram delivery parity before retiring GitHub Actions.",
+    "current_state": "Cloudflare Worker and D1 are deployed; public feed routes enabled; WAW_RUNTIME_MODE=shadow; one-minute cron trigger is configured; Telegram publishing through Cloudflare remains off. The GitHub Telegram publisher sends WAW website stories to @breaking911_911.",
+    "target": "Complete collector parity, scheduled collection and recovery, D1 persistence and status visibility, public feed freshness, mobile/PWA checks, and safe Telegram delivery parity before retiring GitHub Actions. Preserve the active GitHub publisher to @breaking911_911 until Cloudflare delivery is verified.",
     "cost_boundary_usd": 0,
     "no_paid_services": true
   }
