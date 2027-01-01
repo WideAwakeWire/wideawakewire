@@ -500,10 +500,12 @@
   "usa/ABC News": {
     "last_success": "2027-01-01T09:30:38.542052+00:00",
     "last_item_count": 22,
-    "consecutive_failures": 0,
-    "status": "HEALTHY",
-    "disabled_until": null,
-    "last_error": null
+    "consecutive_failures": 1,
+    "status": "QUARANTINED",
+    "disabled_until": "2027-01-02T10:45:22.516020+00:00",
+    "last_error": "configured feed https://abcnews.go.com/abcnews/topstories failed: HTTPError: HTTP Error 403: Forbidden",
+    "last_failure": "2027-01-01T10:45:22.516020+00:00",
+    "quarantine_reason": "ACCESS_OR_ENDPOINT"
   },
   "usa/NPR": {
     "last_success": "2027-01-01T09:30:38.542052+00:00",
