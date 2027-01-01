@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2027-01-01T01:16:54.608469-05:00",
-  "issue_count": 38,
+  "created_at_et": "2027-01-01T01:31:27.672404-05:00",
+  "issue_count": 39,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -188,6 +188,14 @@
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
       "last_failure": "2027-01-01T04:30:25.316431+00:00",
       "disabled_until": "2027-01-01T10:30:25.316431+00:00"
+    },
+    {
+      "source": "world/France 24",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2027-01-01T06:30:30.414864+00:00",
+      "disabled_until": "2027-01-02T06:30:30.414864+00:00"
     },
     {
       "source": "investigations/National Security Archive",

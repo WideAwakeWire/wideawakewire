@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-01T01:27:17.726378-05:00",
+  "timestamp_et": "2027-01-01T01:31:27.672404-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=54s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=57s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 31",
-    "Source circuit breaker: 38 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (38 source issue(s))"
+    "Source circuit breaker: 39 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (39 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-01T06:26:23.334663+00:00",
-    "age_seconds": 54,
+    "updated": "2027-01-01T06:30:30.414864+00:00",
+    "age_seconds": 57,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -206,6 +206,14 @@
       "disabled_until": "2027-01-01T10:30:25.316431+00:00"
     },
     {
+      "source": "world/France 24",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2027-01-01T06:30:30.414864+00:00",
+      "disabled_until": "2027-01-02T06:30:30.414864+00:00"
+    },
+    {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
       "consecutive_failures": 45,
@@ -334,6 +342,6 @@
       "disabled_until": "2027-01-01T08:15:25.387157+00:00"
     }
   ],
-  "duration_seconds": 1.47,
-  "commit": "4ec1262790a3a485743157cf39969984fe494153"
+  "duration_seconds": 1.04,
+  "commit": "27d5a168fc1257362eaed324a327255b0b1ea09b"
 }
