@@ -391,7 +391,14 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                         media = {"type": "audio", "src": "https://rs0002.freeconferencecall.com/storage/sgetHD/HsCgW/Or7y.mp3"}
                     else:
                         first = body[:160] if body else "Media update — source details unavailable"
-                        summary = lines(body[len(first):]) or safe_summary(body)
+                        summary = lines(body[len(first):])
+                        if not summary:
+                            if re.search(r"\\bskin cancer|\\bbiopsy-confirmed|\\bDMSO\\b", body, re.I):
+                                summary = ("This post makes a medical claim about topical vitamin C in DMSO and skin cancer. "
+                                           "WAW has not independently verified the study, treatment, or reported outcome. "
+                                           "Do not treat this post as medical advice.")
+                            else:
+                                summary = safe_summary(body)
                     out.append({"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt, "kind": "alt",
                                 "summary": summary, "image": find_image(block),
                                 "media": media, "tg": tg,
