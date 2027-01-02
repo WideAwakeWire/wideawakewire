@@ -1047,17 +1047,17 @@
     "disabled_until": null,
     "last_error": null,
     "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "last_checked": "2027-01-02T09:30:25.490262+00:00"
+    "last_checked": "2027-01-02T09:38:56.765601+00:00"
   },
   "usa/wideawakewire": {
     "last_success": "2027-01-02T08:00:28.955336+00:00",
-    "last_item_count": 29,
+    "last_item_count": 28,
     "consecutive_failures": 0,
     "status": "HEALTHY",
     "disabled_until": null,
     "last_error": null,
     "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "last_checked": "2027-01-02T09:30:25.490262+00:00"
+    "last_checked": "2027-01-02T09:38:56.765601+00:00"
   },
   "world/wideawakewire": {
     "last_success": "2027-01-02T08:00:28.955336+00:00",
@@ -1067,7 +1067,7 @@
     "disabled_until": null,
     "last_error": null,
     "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "last_checked": "2027-01-02T09:30:25.490262+00:00"
+    "last_checked": "2027-01-02T09:38:56.765601+00:00"
   },
   "disclosure/wideawakewire": {
     "last_success": "2027-01-02T08:00:28.955336+00:00",
@@ -1077,7 +1077,7 @@
     "disabled_until": null,
     "last_error": null,
     "last_failure": "2027-01-01T06:15:25.387157+00:00",
-    "last_checked": "2027-01-02T09:30:25.490262+00:00"
+    "last_checked": "2027-01-02T09:38:56.765601+00:00"
   },
   "rv/Dinar Chronicles — Bruce's Big Call written RV/currency summaries": {
     "last_success": "2027-01-01T11:06:53.214111+00:00",
