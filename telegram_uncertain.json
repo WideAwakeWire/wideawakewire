@@ -222,5 +222,12 @@
     "recorded_at": "2027-01-01T23:38:10.362163+00:00",
     "status": "UNCERTAIN",
     "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
+  },
+  "03ee26a35ea070a99ca94dc737104364c2b4f472a78cd5bad62ab9de59d81b13": {
+    "headline": "Jeffries Vows Binding Bill to End Iran War Minutes After Trump Announces It",
+    "link": "https://www.breitbart.com/politics/2027/01/01/jeffries-vows-binding-bill-to-end-iran-war-minutes-after-trump-announces-it/",
+    "recorded_at": "2027-01-02T01:30:57.433977+00:00",
+    "status": "UNCERTAIN",
+    "reason": "Telegram delivery is UNCERTAIN (URLError: <urlopen error [Errno 104] Connection reset by peer>); do not auto-retry this story"
   }
 }
