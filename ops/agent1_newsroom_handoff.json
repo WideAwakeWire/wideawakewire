@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2027-01-01T21:31:36.387585-05:00",
+  "created_at_et": "2027-01-01T22:02:13.713973-05:00",
   "issue_count": 29,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -136,18 +136,18 @@
     {
       "source": "investigations/National Security Archive",
       "status": "QUARANTINED",
-      "consecutive_failures": 45,
+      "consecutive_failures": 46,
       "last_error": "configured feed https://nsarchive.gwu.edu/rss.xml failed (HTTPError: HTTP Error 404: Not Found); site fallback https://nsarchive.gwu.edu/ also failed (RuntimeError: no feed found for https://nsarchive.gwu.edu/)",
-      "last_failure": "2027-01-01T03:00:30.354143+00:00",
-      "disabled_until": "2027-01-02T03:00:30.354143+00:00"
+      "last_failure": "2027-01-02T03:00:31.742416+00:00",
+      "disabled_until": "2027-01-03T03:00:31.742416+00:00"
     },
     {
       "source": "investigations/MuckRock",
       "status": "QUARANTINED",
-      "consecutive_failures": 45,
+      "consecutive_failures": 46,
       "last_error": "configured feed https://www.muckrock.com/news/feeds failed (HTTPError: HTTP Error 403: Forbidden); site fallback https://www.muckrock.com/ also failed (RuntimeError: no feed found for https://www.muckrock.com/)",
-      "last_failure": "2027-01-01T03:00:30.354143+00:00",
-      "disabled_until": "2027-01-02T03:00:30.354143+00:00"
+      "last_failure": "2027-01-02T03:00:31.742416+00:00",
+      "disabled_until": "2027-01-03T03:00:31.742416+00:00"
     },
     {
       "source": "wealth/CoinDesk",
@@ -160,10 +160,10 @@
     {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
-      "consecutive_failures": 45,
+      "consecutive_failures": 46,
       "last_error": "configured feed https://www.coinbase.com/blog/rss.xml failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2027-01-01T03:00:30.354143+00:00",
-      "disabled_until": "2027-01-02T03:00:30.354143+00:00"
+      "last_failure": "2027-01-02T03:00:31.742416+00:00",
+      "disabled_until": "2027-01-03T03:00:31.742416+00:00"
     },
     {
       "source": "rv/X @DinarWatchTeam",
