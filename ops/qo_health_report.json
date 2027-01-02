@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-02T02:28:05.225721-05:00",
+  "timestamp_et": "2027-01-02T02:31:32.396752-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=81s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=65s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 33",
-    "Source circuit breaker: 26 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (26 source issue(s))"
+    "Source circuit breaker: 27 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-02T07:26:44.239967+00:00",
-    "age_seconds": 81,
+    "updated": "2027-01-02T07:30:27.687292+00:00",
+    "age_seconds": 65,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -124,6 +124,14 @@
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
       "last_failure": "2027-01-02T05:00:38.551591+00:00",
       "disabled_until": "2027-01-02T11:00:38.551591+00:00"
+    },
+    {
+      "source": "world/France 24",
+      "status": "QUARANTINED",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://www.france24.com/en/rss failed: HTTPError: HTTP Error 403: Forbidden",
+      "last_failure": "2027-01-02T07:30:27.687292+00:00",
+      "disabled_until": "2027-01-03T07:30:27.687292+00:00"
     },
     {
       "source": "investigations/National Security Archive",
@@ -238,6 +246,6 @@
       "disabled_until": "2027-01-02T14:30:27.322289+00:00"
     }
   ],
-  "duration_seconds": 1.63,
-  "commit": "35272c1ab13e825a459ea69a61244649bf15a3b6"
+  "duration_seconds": 1.65,
+  "commit": "5391cc9a0041a9ad7a119e7cb53d79f3b271ae2e"
 }
