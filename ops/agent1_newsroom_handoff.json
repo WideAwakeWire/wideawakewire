@@ -1,7 +1,7 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2027-01-02T06:01:38.432272-05:00",
+  "created_at_et": "2027-01-02T06:19:00.734664-05:00",
   "issue_count": 27,
   "instructions": [
     "Review every listed source and its exact error.",
@@ -56,10 +56,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 64,
+      "consecutive_failures": 65,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2027-01-02T05:00:38.551591+00:00",
-      "disabled_until": "2027-01-02T11:00:38.551591+00:00"
+      "last_failure": "2027-01-02T11:15:20.567206+00:00",
+      "disabled_until": "2027-01-02T17:15:20.567206+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -104,10 +104,10 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 64,
+      "consecutive_failures": 65,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2027-01-02T05:00:38.551591+00:00",
-      "disabled_until": "2027-01-02T11:00:38.551591+00:00"
+      "last_failure": "2027-01-02T11:15:20.567206+00:00",
+      "disabled_until": "2027-01-02T17:15:20.567206+00:00"
     },
     {
       "source": "world/France 24",

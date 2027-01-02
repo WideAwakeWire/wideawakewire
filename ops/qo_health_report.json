@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-02T06:01:38.432272-05:00",
+  "timestamp_et": "2027-01-02T06:19:00.734664-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=70s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=220s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -20,8 +20,8 @@
     "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-02T11:00:28.641326+00:00",
-    "age_seconds": 70,
+    "updated": "2027-01-02T11:15:20.567206+00:00",
+    "age_seconds": 220,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -72,10 +72,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 64,
+      "consecutive_failures": 65,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2027-01-02T05:00:38.551591+00:00",
-      "disabled_until": "2027-01-02T11:00:38.551591+00:00"
+      "last_failure": "2027-01-02T11:15:20.567206+00:00",
+      "disabled_until": "2027-01-02T17:15:20.567206+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -120,10 +120,10 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 64,
+      "consecutive_failures": 65,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2027-01-02T05:00:38.551591+00:00",
-      "disabled_until": "2027-01-02T11:00:38.551591+00:00"
+      "last_failure": "2027-01-02T11:15:20.567206+00:00",
+      "disabled_until": "2027-01-02T17:15:20.567206+00:00"
     },
     {
       "source": "world/France 24",
@@ -246,6 +246,6 @@
       "disabled_until": "2027-01-02T14:30:27.322289+00:00"
     }
   ],
-  "duration_seconds": 0.76,
-  "commit": "19bd1f33d887dc30e3d3b5fd8268a117092518e3"
+  "duration_seconds": 1.09,
+  "commit": "9317a70b1413d50552e07fc242d1783cbbee165c"
 }
