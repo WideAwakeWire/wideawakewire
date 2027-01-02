@@ -1,8 +1,8 @@
 {
-  "timestamp_et": "2027-01-02T01:40:41.593968-05:00",
-  "workflow_run_id": "53261464188",
+  "timestamp_et": "2027-01-02T01:46:19.894956-05:00",
+  "workflow_run_id": "53262047041",
   "workflow_run_attempt": "1",
-  "commit": "f63be1224fa8e0302764b69712ce452c6316505a",
+  "commit": "508d2ff423eb21dfcdf2905e373310a1aea0671a",
   "agent": "QO",
   "status": "DEGRADED",
   "results": [
@@ -20,27 +20,27 @@
     {
       "stage": "live_health_verification",
       "status": "DEGRADED",
-      "source_fault_count": 27,
+      "source_fault_count": 26,
       "agent1_handoff": "OPEN"
     }
   ],
   "live_health_verification": {
     "status": "DEGRADED",
-    "timestamp_et": "2027-01-02T01:40:41.665810-05:00",
+    "timestamp_et": "2027-01-02T01:46:19.983930-05:00",
     "freshness": {
-      "updated": "2027-01-02T06:30:26.924970+00:00",
-      "age_seconds": 615,
+      "updated": "2027-01-02T06:45:18.654250+00:00",
+      "age_seconds": 61,
       "max_age_seconds": 2700,
       "stale": false
     },
     "recovery": {
       "action": "NOT_NEEDED"
     },
-    "source_fault_count": 27,
+    "source_fault_count": 26,
     "agent1_handoff": {
       "status": "OPEN",
-      "issue_count": 27,
-      "changed": false
+      "issue_count": 26,
+      "changed": true
     }
   }
 }
