@@ -55,7 +55,7 @@ def find_image(block):
 
 def x_status_preview(url):
     """Resolve public X text and media metadata; fail closed when unavailable."""
-    match = re.search(r"(?:x|twitter)\\.com/([^/?]+)/status/(\\d+)", url, re.I)
+    match = re.search(r"(?:x|twitter)\.com/([^/?]+)/status/(\d+)", url, re.I)
     if not match: return {}
     handle, status_id = match.group(1), match.group(2)
     endpoint = "https://cdn.syndication.twimg.com/tweet-result?id=" + status_id + "&lang=en"
@@ -354,7 +354,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                     elif not noted:
                         continue
                     if mine:
-                        body = re.sub(r"https?://\\S+", " ", body).strip()
+                        body = re.sub(r"https?://\S+", " ", body).strip()
                         preview_title_match = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
                         preview_desc_match = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
                         preview_title = clean(preview_title_match.group(1)) if preview_title_match else ""
@@ -362,7 +362,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                         # TNT is a registered priority RV source. Check the whole
                         # Telegram preview (including its destination URL) before falling
                         # back to a generic media description.
-                        tnt_clue = bool(re.search(r"\\bTNT\\b|THE_TNT_TEAM|TNTRAYREN98|TNT Tony",
+                        tnt_clue = bool(re.search(r"\bTNT\b|THE_TNT_TEAM|TNTRAYREN98|TNT Tony",
                                                   block + " " + purl + " " + preview_title + " " + preview_desc, re.I))
                         if not body and tnt_clue and section_id == "rv":
                             detail = preview_title or preview_desc
@@ -434,7 +434,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             purl = html.unescape(pv.group(1)) if pv else ""
             desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
             ptitle = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
-            is_x = bool(re.search(r"//(?:www\\.)?(?:x|twitter)\\.com/", purl))
+            is_x = bool(re.search(r"//(?:www\.)?(?:x|twitter)\.com/", purl))
             dtext = re.split(r"Subscribe to|PAYPAL|CashApp|To book a reading", clean(desc.group(1)) if desc else "", flags=re.I)[0].strip()
             x_preview = x_status_preview(purl) if is_x else {}
             if is_x and x_preview.get("text"):
@@ -445,7 +445,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                 body = dtext or (clean(msg.group(1)) if msg else "")
             playable = next((h for h in (html.unescape(u) for u in re.findall(r'href="(https?://[^"]+)"', block)) if embed_for(h)), "")
             link = purl if purl and "t.me" not in purl else (playable or tg)
-            link = link.split("?")[0] if re.search(r"(?:x|twitter|rumble|tiktok)\\.com", link) else link
+            link = link.split("?")[0] if re.search(r"(?:x|twitter|rumble|tiktok)\.com", link) else link
             handle = re.search(r"(?:x|twitter)\.com/([^/]+)/status", link)
             tk = re.search(r"tiktok\.com/(@[^/]+)/video", link)
             src = f"X @{handle.group(1)} via {label}" if handle else (f"TikTok {tk.group(1)} via {label}" if tk else label)
