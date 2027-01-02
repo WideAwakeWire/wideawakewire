@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-02T00:04:36.059267-05:00",
+  "timestamp_et": "2027-01-02T00:07:48.514385-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=237s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=63s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 33",
-    "Source circuit breaker: 30 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
+    "Source circuit breaker: 29 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-02T05:00:38.551591+00:00",
-    "age_seconds": 237,
+    "updated": "2027-01-02T05:06:45.699351+00:00",
+    "age_seconds": 63,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -174,14 +174,6 @@
       "disabled_until": "2027-01-03T04:15:23.789790+00:00"
     },
     {
-      "source": "wealth/Decrypt",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://decrypt.co/feed failed: TimeoutError: The read operation timed out",
-      "last_failure": "2027-01-02T05:00:38.551591+00:00",
-      "disabled_until": null
-    },
-    {
       "source": "wealth/Coinbase Blog",
       "status": "QUARANTINED",
       "consecutive_failures": 46,
@@ -270,6 +262,6 @@
       "disabled_until": "2027-01-02T14:30:27.322289+00:00"
     }
   ],
-  "duration_seconds": 0.92,
-  "commit": "a82047e300eaa51fbcb44729c2200d680b34d5ff"
+  "duration_seconds": 0.48,
+  "commit": "52401da2fcab7cb4c30832453c8e8eb6525f0973"
 }

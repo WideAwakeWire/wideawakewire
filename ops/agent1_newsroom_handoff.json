@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2027-01-02T00:04:36.059267-05:00",
-  "issue_count": 30,
+  "created_at_et": "2027-01-02T00:07:48.514385-05:00",
+  "issue_count": 29,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -156,14 +156,6 @@
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
       "last_failure": "2027-01-02T04:15:23.789790+00:00",
       "disabled_until": "2027-01-03T04:15:23.789790+00:00"
-    },
-    {
-      "source": "wealth/Decrypt",
-      "status": "FAILING",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://decrypt.co/feed failed: TimeoutError: The read operation timed out",
-      "last_failure": "2027-01-02T05:00:38.551591+00:00",
-      "disabled_until": null
     },
     {
       "source": "wealth/Coinbase Blog",
