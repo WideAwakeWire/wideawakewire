@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-02T02:31:32.396752-05:00",
+  "timestamp_et": "2027-01-02T02:36:05.169278-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=65s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=83s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 33",
-    "Source circuit breaker: 27 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
+    "Source circuit breaker: 28 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-02T07:30:27.687292+00:00",
-    "age_seconds": 65,
+    "updated": "2027-01-02T07:34:42.360824+00:00",
+    "age_seconds": 83,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -68,6 +68,14 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2027-01-01T21:45:24.045228+00:00",
       "disabled_until": "2027-01-02T21:45:24.045228+00:00"
+    },
+    {
+      "source": "usa/Reuters",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://news.google.com/rss/search?q=site:reuters.com+when:2h&hl=en-US&gl=US&ceid=US:en failed: HTTPError: HTTP Error 503: Service Unavailable",
+      "last_failure": "2027-01-02T07:34:42.360824+00:00",
+      "disabled_until": null
     },
     {
       "source": "usa/ABC News",
@@ -246,6 +254,6 @@
       "disabled_until": "2027-01-02T14:30:27.322289+00:00"
     }
   ],
-  "duration_seconds": 1.65,
-  "commit": "5391cc9a0041a9ad7a119e7cb53d79f3b271ae2e"
+  "duration_seconds": 0.58,
+  "commit": "6f2704eab0db47ace7ba5c0ff6e7e5d0459daeab"
 }
