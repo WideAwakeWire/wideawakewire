@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-01T23:46:47.322533-05:00",
+  "timestamp_et": "2027-01-02T00:04:36.059267-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=84s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=237s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 33",
-    "Source circuit breaker: 29 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (29 source issue(s))"
+    "Source circuit breaker: 30 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (30 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-02T04:45:23.310294+00:00",
-    "age_seconds": 84,
+    "updated": "2027-01-02T05:00:38.551591+00:00",
+    "age_seconds": 237,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -88,10 +88,10 @@
     {
       "source": "usa/Newsmax",
       "status": "QUARANTINED",
-      "consecutive_failures": 63,
+      "consecutive_failures": 64,
       "last_error": "configured feed https://www.newsmax.com/rss/Newsfront/16/ failed (TimeoutError: The read operation timed out); site fallback https://www.newsmax.com also failed (RuntimeError: no feed found for https://www.newsmax.com)",
-      "last_failure": "2027-01-01T22:55:12.437701+00:00",
-      "disabled_until": "2027-01-02T04:55:12.437701+00:00"
+      "last_failure": "2027-01-02T05:00:38.551591+00:00",
+      "disabled_until": "2027-01-02T11:00:38.551591+00:00"
     },
     {
       "source": "usa/X @timcastIRL",
@@ -136,10 +136,10 @@
     {
       "source": "world/Epoch Times World",
       "status": "QUARANTINED",
-      "consecutive_failures": 63,
+      "consecutive_failures": 64,
       "last_error": "configured feed https://www.theepochtimes.com/c-world/feed failed: ParseError: not well-formed (invalid token): line 2, column 110",
-      "last_failure": "2027-01-01T22:55:12.437701+00:00",
-      "disabled_until": "2027-01-02T04:55:12.437701+00:00"
+      "last_failure": "2027-01-02T05:00:38.551591+00:00",
+      "disabled_until": "2027-01-02T11:00:38.551591+00:00"
     },
     {
       "source": "world/France 24",
@@ -172,6 +172,14 @@
       "last_error": "configured feed https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml failed: HTTPError: HTTP Error 429: Too Many Requests",
       "last_failure": "2027-01-02T04:15:23.789790+00:00",
       "disabled_until": "2027-01-03T04:15:23.789790+00:00"
+    },
+    {
+      "source": "wealth/Decrypt",
+      "status": "FAILING",
+      "consecutive_failures": 1,
+      "last_error": "configured feed https://decrypt.co/feed failed: TimeoutError: The read operation timed out",
+      "last_failure": "2027-01-02T05:00:38.551591+00:00",
+      "disabled_until": null
     },
     {
       "source": "wealth/Coinbase Blog",
@@ -262,6 +270,6 @@
       "disabled_until": "2027-01-02T14:30:27.322289+00:00"
     }
   ],
-  "duration_seconds": 1.04,
-  "commit": "37f855399fc3dfd9d82d0be8c46866bc81221fbc"
+  "duration_seconds": 0.92,
+  "commit": "a82047e300eaa51fbcb44729c2200d680b34d5ff"
 }
