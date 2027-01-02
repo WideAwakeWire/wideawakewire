@@ -1,8 +1,8 @@
 {
   "owner": "Agent 1 — WAW Newsroom & Site Operations",
   "status": "OPEN",
-  "created_at_et": "2027-01-02T04:16:57.372963-05:00",
-  "issue_count": 28,
+  "created_at_et": "2027-01-02T06:01:38.432272-05:00",
+  "issue_count": 27,
   "instructions": [
     "Review every listed source and its exact error.",
     "For HTTP 429, respect the rate limit; do not retry aggressively or bypass access controls. Adjust cadence/backoff or use a legitimate alternate public source.",
@@ -52,14 +52,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2027-01-01T21:45:24.045228+00:00",
       "disabled_until": "2027-01-02T21:45:24.045228+00:00"
-    },
-    {
-      "source": "usa/ABC News",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://abcnews.go.com/abcnews/topstories failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2027-01-01T10:45:22.516020+00:00",
-      "disabled_until": "2027-01-02T10:45:22.516020+00:00"
     },
     {
       "source": "usa/Newsmax",

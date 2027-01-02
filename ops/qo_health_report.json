@@ -1,13 +1,13 @@
 {
   "agent": "QO-repairman",
-  "timestamp_et": "2027-01-02T05:59:34.562464-05:00",
+  "timestamp_et": "2027-01-02T06:01:38.432272-05:00",
   "result": "DEGRADED",
   "repaired": false,
   "checks": [
     "Python syntax: PASS",
     "JSON data files: PASS",
     "Website JavaScript syntax and ticker fallback regression check: PASS",
-    "Live news.json HTTP and structure: PASS; age=853s; stale=False",
+    "Live news.json HTTP and structure: PASS; age=70s; stale=False",
     "Freshness threshold (45 minutes): PASS",
     "Live homepage HTTP and content: PASS",
     "Live PWA manifest: PASS",
@@ -16,12 +16,12 @@
     "Live RSS feed: PASS",
     "Live sitemap: PASS",
     "Telegram delivery uncertainty holds: 33",
-    "Source circuit breaker: 28 source(s) failing or quarantined",
-    "Agent 1 newsroom repair handoff: OPEN (28 source issue(s))"
+    "Source circuit breaker: 27 source(s) failing or quarantined",
+    "Agent 1 newsroom repair handoff: OPEN (27 source issue(s))"
   ],
   "freshness": {
-    "updated": "2027-01-02T10:45:21.438628+00:00",
-    "age_seconds": 853,
+    "updated": "2027-01-02T11:00:28.641326+00:00",
+    "age_seconds": 70,
     "max_age_seconds": 2700,
     "stale": false
   },
@@ -68,14 +68,6 @@
       "last_error": "HTTP Error 429: Too Many Requests",
       "last_failure": "2027-01-01T21:45:24.045228+00:00",
       "disabled_until": "2027-01-02T21:45:24.045228+00:00"
-    },
-    {
-      "source": "usa/ABC News",
-      "status": "QUARANTINED",
-      "consecutive_failures": 1,
-      "last_error": "configured feed https://abcnews.go.com/abcnews/topstories failed: HTTPError: HTTP Error 403: Forbidden",
-      "last_failure": "2027-01-01T10:45:22.516020+00:00",
-      "disabled_until": "2027-01-02T10:45:22.516020+00:00"
     },
     {
       "source": "usa/Newsmax",
@@ -254,6 +246,6 @@
       "disabled_until": "2027-01-02T14:30:27.322289+00:00"
     }
   ],
-  "duration_seconds": 0.78,
-  "commit": "51f3c0202f880f334374fc0ab10e6b76325b633d"
+  "duration_seconds": 0.76,
+  "commit": "19bd1f33d887dc30e3d3b5fd8268a117092518e3"
 }
