@@ -53,6 +53,28 @@ def find_image(block):
         return "https:" + u if u.startswith("//") else u
     return ""
 
+def x_status_preview(url):
+    """Resolve public X text and media metadata; fail closed when unavailable."""
+    match = re.search(r"(?:x|twitter)\\.com/([^/?]+)/status/(\\d+)", url, re.I)
+    if not match: return {}
+    handle, status_id = match.group(1), match.group(2)
+    endpoint = "https://cdn.syndication.twimg.com/tweet-result?id=" + status_id + "&lang=en"
+    try:
+        request = urllib.request.Request(endpoint, headers=UA)
+        with urllib.request.urlopen(request, timeout=10) as response:
+            data = json.loads(response.read().decode("utf-8", "replace"))
+        user = data.get("user") or {}
+        images = []
+        for media in data.get("mediaDetails") or []:
+            image = media.get("media_url_https") or media.get("media_url") or media.get("poster")
+            if image and image not in images: images.append(image)
+        return {"text": clean(data.get("text") or ""), "author": user.get("screen_name") or handle,
+                "image": images[0] if images else ""}
+    except Exception as error:
+        print("X preview unavailable:", status_id, type(error).__name__)
+        return {}
+
+
 def find_media(block):
     """Telegram shows small videos and voice/audio clips with a direct file address."""
     # Never extract or re-host publisher media files.
@@ -369,7 +391,7 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
                         media = {"type": "audio", "src": "https://rs0002.freeconferencecall.com/storage/sgetHD/HsCgW/Or7y.mp3"}
                     else:
                         first = body[:160] if body else "Media update — source details unavailable"
-                        summary = lines(body[len(first):])
+                        summary = lines(body[len(first):]) or safe_summary(body)
                     out.append({"title": first, "source": "Telegram: " + chan, "link": tg, "time": dt, "kind": "alt",
                                 "summary": summary, "image": find_image(block),
                                 "media": media, "tg": tg,
@@ -412,21 +434,27 @@ def read_telegram(chan, label, pages, topics, cutoff, route_unmatched=False, req
             purl = html.unescape(pv.group(1)) if pv else ""
             desc = re.search(r'link_preview_description[^>]*>(.*?)</div>', block, re.S)
             ptitle = re.search(r'link_preview_title[^>]*>(.*?)</div>', block, re.S)
-            is_x = bool(re.search(r"//(?:www\.)?(?:x|twitter|tiktok)\.com/", purl))   # their preview text is the post caption
+            is_x = bool(re.search(r"//(?:www\\.)?(?:x|twitter)\\.com/", purl))
             dtext = re.split(r"Subscribe to|PAYPAL|CashApp|To book a reading", clean(desc.group(1)) if desc else "", flags=re.I)[0].strip()
-            if ptitle and purl and not is_x:            # video / website link: its own title is the headline
+            x_preview = x_status_preview(purl) if is_x else {}
+            if is_x and x_preview.get("text"):
+                body = x_preview["text"]
+            elif ptitle and purl and not is_x:
                 body = clean(ptitle.group(1)) + ". " + dtext if dtext else clean(ptitle.group(1))
             else:
                 body = dtext or (clean(msg.group(1)) if msg else "")
             playable = next((h for h in (html.unescape(u) for u in re.findall(r'href="(https?://[^"]+)"', block)) if embed_for(h)), "")
             link = purl if purl and "t.me" not in purl else (playable or tg)
-            link = link.split("?")[0] if re.search(r"(?:x|twitter|rumble|tiktok)\.com", link) else link
+            link = link.split("?")[0] if re.search(r"(?:x|twitter|rumble|tiktok)\\.com", link) else link
             handle = re.search(r"(?:x|twitter)\.com/([^/]+)/status", link)
             tk = re.search(r"tiktok\.com/(@[^/]+)/video", link)
             src = f"X @{handle.group(1)} via {label}" if handle else (f"TikTok {tk.group(1)} via {label}" if tk else label)
             media = find_media(block) or embed_for(link) or (
                 {"type": "tg", "post": post.group(1)} if any(k in block for k in TG_MEDIA) else None)
-            it = build_item(topic, body, hay, dt, src, link, find_image(block), media, tg)
+            image = find_image(block) or x_preview.get("image", "")
+            it = build_item(topic, body, hay, dt, src, link, image, media, tg)
+            if is_x and x_preview.get("text") and (not it.get("summary") or it["summary"].startswith("The public preview contains")):
+                it["summary"] = "X post by @" + x_preview.get("author", "original author") + ": " + lines(x_preview["text"], 2, 240)
             if ptitle and purl and not is_x and not topic.get("per_call"):
                 t, pre = clean(ptitle.group(1)), topic.get("prefix", "")
                 it["title"] = ((pre if pre.strip(" :").lower() not in t[:30].lower() else "") + t)[:160]
